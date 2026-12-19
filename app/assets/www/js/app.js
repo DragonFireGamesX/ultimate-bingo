@@ -399,7 +399,7 @@
   const PUSHER_CHANCE = 1 / 8, PUSHER_FREE = 6, PUSHER_COIN = 10, PUSHER_PACK = 5, PUSHER_MAX_BUY = 20;
   async function coinPusher() {
     const go = await dialog(`<div class="big">🎰</div><h2>Bonus: Coin Pusher!</h2><p>You've got <b>${PUSHER_FREE} free coins</b> to drop.
-      Every coin pushed off the front is yours: ★ coins pay ${PUSHER_COIN}, golden coins pay ${PUSHER_COIN * 5}.</p>
+      Every coin pushed off the front is yours: ★ coins pay ${PUSHER_COIN}, golden coins pay ${PUSHER_COIN * 5}, and a coin stack pays for every coin in it.</p>
       <p style="font-size:13px;opacity:.8">You can add more of your own coins once you're out. Turn this bonus off any time in Settings.</p>`,
       [{ label: 'Skip', cls: 'ghost', value: false }, { label: 'Play!', cls: 'pink', value: true }]);
     if (!go) return;
@@ -446,7 +446,7 @@
       const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
       model.step(dt);
       model.takeEvents().forEach(ev => {
-        if (ev.t === 'win') { A.play(ev.coin.v > 1 ? 'golden' : 'coin'); if (ev.coin.v > 1) vibrate('ability'); ui(); }
+        if (ev.t === 'win') { const big = model.value(ev.coin) > 1; A.play(big ? 'golden' : 'coin'); if (big) vibrate('ability'); ui(); }
       });
       view.draw(left && !ending ? aim : null);
       requestAnimationFrame(frame);

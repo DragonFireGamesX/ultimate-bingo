@@ -1,8 +1,8 @@
 {
-  "version": "1.0.7",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.7.apk",
-  "sha256": "4ace7417696d8f0d05a5d833120c63c9b7738614dab4330d56ae93c8ace5c749",
+  "version": "1.0.8",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.8.apk",
+  "sha256": "522053cf7d59a036b70febf82fb96691b067d5c4426c7979eff622212225f8e6",
   "size": 2811944,
-  "notes": "New Coin Pusher bonus! After about 1 in 8 games you can play the coin pusher with 6 free coins, and buy more with your own coins if you like. Turn it off in Settings.",
+  "notes": "Coin stacks on the Coin Pusher! Push a stack off the front and every coin in it is yours.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

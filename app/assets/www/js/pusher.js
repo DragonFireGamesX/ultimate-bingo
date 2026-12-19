@@ -12,9 +12,12 @@
     gutter: 14,          // width of each side gutter at the front edge (coins that fall here are lost)
     frontRow: 97,        // y of the front row of coins at the start (100 = the edge)
     fill: 0.97,          // share of the packed starting layout that has a coin
-    goldenEvery: 14,     // about 1 in N table coins is a golden coin
+    goldenEvery: 20,     // about 1 in N table coins is a golden coin
     goldenValue: 5,      // a golden coin pays this many coins' worth
     iters: 10,            // collision relaxation passes per step
+    stacks: 3,           // coin stacks placed on the table at the start
+    stackMin: 3, stackMax: 5,   // coins in each stack (a stack pays for every coin in it)
+    stackYMin: 62, stackYMax: 86, // where stacks start (away from the edge so they take some pushing)
   };
 
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -46,17 +49,27 @@
       for (let x = r + (row % 2 ? dx / 2 : 0); x <= 100 - r; x += dx) {
         if (this.rnd() > c.fill) continue;
         this.coins.push({ x: x + (this.rnd() - 0.5) * 0.4, y: y + (this.rnd() - 0.5) * 0.4,
-          v: this.rnd() < 1 / c.goldenEvery ? c.goldenValue : 1, id: Math.floor(this.rnd() * 1e9) });
+          v: this.rnd() < 1 / c.goldenEvery ? c.goldenValue : 1, h: 1, id: Math.floor(this.rnd() * 1e9) });
       }
     }
+    // turn a few plain coins in the middle of the table into stacks
+    const spots = this.coins.filter(o => o.v === 1 && o.y >= c.stackYMin && o.y <= c.stackYMax && o.x > c.gutter + r && o.x < 100 - c.gutter - r);
+    for (let k = 0; k < c.stacks && spots.length; k++) {
+      const o = spots.splice(Math.floor(this.rnd() * spots.length), 1)[0];
+      o.h = c.stackMin + Math.floor(this.rnd() * (c.stackMax - c.stackMin + 1));
+      // keep stacks apart so they don't all move as one
+      for (let i = spots.length - 1; i >= 0; i--) if (Math.hypot(spots[i].x - o.x, spots[i].y - o.y) < 6 * r) spots.splice(i, 1);
+    }
   };
+  /** Value of a coin or stack, in pusher coins. */
+  PusherModel.prototype.value = function (o) { return o.v * (o.h || 1); };
 
   /** Drop a coin at table x (0..100). It lands just in front of the pusher. */
   PusherModel.prototype.drop = function (x) {
     const c = this.cfg, r = c.coinR;
     x = Math.max(r, Math.min(100 - r, x));
     const y = this.front() + r + 1 + this.rnd() * 6;
-    const coin = { x: x + (this.rnd() - 0.5) * 3, y, v: 1, id: Math.floor(this.rnd() * 1e9), fresh: 0.35 };
+    const coin = { x: x + (this.rnd() - 0.5) * 3, y, v: 1, h: 1, id: Math.floor(this.rnd() * 1e9), fresh: 0.35 };
     this.coins.push(coin);
     this.dropped++;
     this.events.push({ t: 'drop', coin });
@@ -88,6 +101,9 @@
           const aStuck = a.y <= f + r + 0.01, bStuck = b.y <= f + r + 0.01;
           // the coin further back is being shoved, so the one in front gives way most
           let wa = ny > 0 ? 0.2 : 0.8, wb = 1 - wa;
+          // a stack is heavier, so it moves less than a single coin it bumps into
+          const ma = a.h || 1, mb = b.h || 1;
+          if (ma !== mb) { const ka = wa / ma, kb = wb / mb; wa = ka / (ka + kb); wb = 1 - wa; }
           if (aStuck && !bStuck) { wa = 0; wb = 1; } else if (bStuck && !aStuck) { wa = 1; wb = 0; }
           a.x -= nx * push * wa; a.y -= ny * push * wa;
           b.x += nx * push * wb; b.y += ny * push * wb;
@@ -100,7 +116,8 @@
       if (o.y > 100) {
         cs.splice(i, 1);
         const won = o.x > c.gutter && o.x < 100 - c.gutter;
-        if (won) { this.won += o.v; this.wonCount++; } else this.lost++;
+        const n = o.h || 1;
+        if (won) { this.won += this.value(o); this.wonCount += n; } else this.lost += n;
         this.falling.push({ c: o, won, age: 0 });
         this.events.push({ t: won ? 'win' : 'lost', coin: o });
       }
@@ -135,7 +152,29 @@
   // screen x at the drop line -> table x
   PusherView.prototype.tableX = function (sx) { return 50 + (sx - this.w / 2) / this.backW * 100; };
 
-  PusherView.prototype.coin = function (x, y, v, alpha, lift) {
+  PusherView.prototype.coin = function (x, y, v, alpha, lift, h) {
+    h = h || 1;
+    if (h > 1) {   // a stack: coin edges piled up, the top coin drawn as a normal face
+      const p = this.P(x, y), R = this.m.cfg.coinR * p.s, step = R * 0.36, ctx = this.ctx;
+      ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+      for (let k = 0; k < h - 1; k++) {
+        const yy = p.y - (lift || 0) - k * step;
+        ctx.fillStyle = k % 2 ? '#d99400' : '#c47f00';
+        ctx.beginPath(); ctx.ellipse(p.x, yy + R * 0.18, R, R * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(110,60,0,.6)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(p.x, yy + R * 0.18, R, R * 0.62, 0, 0, Math.PI); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      this.coin(x, y, v, alpha, (lift || 0) + (h - 1) * step, 1);
+      // badge with how many coins are in the stack
+      const by = p.y - (lift || 0) - (h - 1) * step - R * 1.05;
+      ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+      ctx.fillStyle = '#ff2d87'; ctx.beginPath(); ctx.arc(p.x + R * 0.8, by, Math.max(7, R * 0.42), 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.max(9, R * 0.5)}px Fredoka, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('×' + h, p.x + R * 0.8, by + 0.5);
+      ctx.globalAlpha = 1;
+      return;
+    }
     const ctx = this.ctx, p = this.P(x, y), R = this.m.cfg.coinR * p.s, ry = R * 0.62;
     const yy = p.y - (lift || 0);
     ctx.globalAlpha = alpha === undefined ? 1 : alpha;
@@ -205,15 +244,15 @@
     ctx.beginPath(); ctx.moveTo(s3.x, s3.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
     ctx.fillStyle = '#ff2d87';
     ctx.fillRect(s3.x, s3.y, s2.x - s3.x, Math.max(4, (this.bot - this.top) * 0.02));
-    cs.forEach(o => this.coin(o.x, o.y, o.v, 1, o.fresh ? o.fresh * 60 : 0));
+    cs.forEach(o => this.coin(o.x, o.y, o.v, 1, o.fresh ? o.fresh * 60 : 0, o.h));
     // coins falling over the front edge
     m.falling.forEach(fl => {
       const o = fl.c, k = fl.age / 0.8;
-      this.coin(o.x, 100 + k * 10, o.v, 1 - k, -k * k * 60);
+      this.coin(o.x, 100 + k * 10, o.v, 1 - k, -k * k * 60, o.h);
       if (fl.won) {
         const p = this.P(o.x, 100);
         ctx.globalAlpha = 1 - k; ctx.fillStyle = '#ffe066'; ctx.font = '700 16px Fredoka, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('+' + o.v, p.x, p.y - 20 - k * 30); ctx.globalAlpha = 1;
+        ctx.fillText('+' + m.value(o), p.x, p.y - 20 - k * 30); ctx.globalAlpha = 1;
       }
     });
     // front tray
