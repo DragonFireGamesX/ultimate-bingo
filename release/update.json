@@ -1,8 +1,8 @@
 {
-  "version": "1.0.5",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.5.apk",
-  "sha256": "8c094907e004f953765cc85ebe36b5e2e43866632c8703a3a1d4810f568b5600",
-  "size": 2803683,
-  "notes": "Talent rebalance: Peek can send a ball to the bottom, Bomb has a fuse, Line Blast hits a square you pick, more energy with fewer cards, Lucky Purse and Coin Magnet pay more, Meteor and Sleight of Hand toned down, Extra Balls and Redraw stronger on the Big Board.",
+  "version": "1.0.6",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.6.apk",
+  "sha256": "94aa9ea5a5f912ee65ae21c647a9990d0f796e3c044c290fb7323b79c3105801",
+  "size": 2807779,
+  "notes": "Talents have been rebalanced, so everyone's talents are reset once and every coin spent on them is refunded. Choose again!",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

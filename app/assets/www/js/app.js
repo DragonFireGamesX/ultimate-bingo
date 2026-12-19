@@ -46,6 +46,8 @@
 
   // ---------- profile ----------
   const PKEY = 'ub.profile', GKEY = 'ub.game';
+  // Bump when talents are rebalanced: every player's talents are reset once and all coins spent on them refunded.
+  const TALENT_RESET = 1; // 1.0.6: talent rebalance
   function freshProfile() {
     return {
       name: '', avatar: '', avatarSmall: '', coins: 0, level: 1, xp: 0, l1games: 0,
@@ -55,7 +57,7 @@
         goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, cardsPlayed: 0, gamesWithBingo: 0, redraws: 0, bestGameCoins: 0, classicGames: 0 },
       lastLogin: '', streak: 0, cardPref: 4,
       settings: { music: true, sound: true, vibrate: true, autoDaub: false },
-      guide: { home: false, game: false }, created: Date.now(),
+      guide: { home: false, game: false }, created: Date.now(), talentReset: TALENT_RESET,
     };
   }
   let P;
@@ -63,6 +65,16 @@
     const f = freshProfile();
     try { P = JSON.parse(localStorage.getItem(PKEY) || 'null'); } catch (e) { P = null; }
     if (!P) P = f;
+    if ((P.talentReset || 0) < TALENT_RESET) {
+      // One-time talent reset: refund every coin spent and let the player choose again.
+      let refund = 0;
+      for (let k = 0; k < (P.purchases || 0); k++) refund += D.talentCost(k);
+      if (refund > 0) P.resetNotice = refund;
+      P.coins = (P.coins || 0) + refund;
+      P.talents = {}; P.purchases = 0; P.loadout = [];
+      P.talentReset = TALENT_RESET;
+      try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {}
+    }
     for (const k in f) if (P[k] === undefined) P[k] = f[k];
     for (const k in f.stats) if (P.stats[k] === undefined) P.stats[k] = f.stats[k];
     for (const k in f.settings) if (P.settings[k] === undefined) P.settings[k] = f.settings[k];
@@ -958,6 +970,11 @@
     A.setMusic(P.settings.music); A.setSound(P.settings.sound);
     show('home');
     if (!P.name) await askName(true);
+    if (P.resetNotice) {
+      const refund = P.resetNotice;
+      delete P.resetNotice; save();
+      await dialog(`<div class="big">🔄</div><h2>Talents reset!</h2><p>The talents have been rebalanced, so yours have been reset and every coin you spent on them has come back: <b>${fmt(refund)} coins</b>.</p><p>Open Talents to choose again.</p>`, [{ label: 'Great!', cls: 'pink', value: true }]);
+    }
     await daily();
     checkAch();
     renderHome();
