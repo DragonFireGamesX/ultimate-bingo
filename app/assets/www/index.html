@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ultimate Bingo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section class="screen" id="home">
+  <div class="home-head">
+    <div class="pill" data-guide="coins"><span class="coinicon"></span><span id="hCoins">0</span></div>
+    <div class="who">
+      <div class="name" id="hName"></div>
+      <div class="lvlbar"><i id="hLvlBar"></i></div>
+      <div class="lvltxt" id="hLvlTxt"></div>
+    </div>
+    <button class="avatar sq" id="hAvatar" data-guide="profile" aria-label="Profile and stats"></button>
+  </div>
+  <div class="scroll">
+    <div class="logo"><img src="img/logo.png" alt=""><h1>ULTIMATE<br>BINGO</h1></div>
+
+    <div class="playcard" id="resumeCard" style="display:none">
+      <h3>Game in progress</h3>
+      <p id="resumeTxt"></p>
+      <div class="seg"><button class="bigbtn green" id="btnResume">RESUME</button></div>
+      <button class="btn ghost" id="btnAbandon" style="width:100%">Finish it now and collect</button>
+    </div>
+
+    <div class="playcard" data-guide="classic">
+      <h3>Classic 5×5</h3>
+      <p id="classicInfo">Numbers 1–99 · 55 balls · rows, columns and diagonals all count</p>
+      <div class="seg" id="cardCount" data-guide="cardcount">
+        <button data-n="1">1 card</button><button data-n="2">2 cards</button><button data-n="4">4 cards</button>
+      </div>
+      <button class="bigbtn" id="btnClassic">PLAY</button>
+    </div>
+    <div class="playcard" data-guide="big">
+      <h3>Big Board 13×13</h3>
+      <p id="bigInfo">Numbers 1–350, scattered · 235 balls · huge coin rewards</p>
+      <button class="bigbtn alt" id="btnBig">PLAY BIG</button>
+    </div>
+
+    <div class="navgrid">
+      <button data-go="talents" data-guide="talents"><b>🌳</b>Talents</button>
+      <button data-go="skins" data-guide="skins"><b>🎨</b>Skins</button>
+      <button data-go="achievements" data-guide="achievements"><b>🏆</b>Achievements</button>
+      <button data-go="leaderboard" data-guide="leaderboard"><b>🥇</b>Leaderboard</button>
+      <button data-go="profile" data-guide="stats"><b>📊</b>Profile &amp; Stats</button>
+      <button data-go="settings" data-guide="settings"><b>⚙️</b>Settings</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="screen" id="game">
+  <div class="gtop">
+    <button class="iconbtn" id="gBack">⏸</button>
+    <div class="pill" id="gBingos">🎉 0</div>
+    <div class="spacer"></div>
+    <div class="pill"><span class="coinicon"></span><span id="gCoins">0</span></div>
+  </div>
+  <div class="ballzone">
+    <button class="wheel ready" id="wheel" data-guide="wheel"><span>DRAW</span></button>
+    <canvas class="cage" id="cage" aria-hidden="true"></canvas>
+    <div class="ballinfo">
+      <div class="curball">
+        <div class="ball" id="curBall">?</div>
+        <div class="ballmeta"><b id="ballsLeft">55</b> balls left<br><span id="ballNote"></span></div>
+      </div>
+      <div class="recent" id="recent"></div>
+      <div class="peek" id="peekRow"></div>
+    </div>
+  </div>
+  <div class="cards" id="cards" data-guide="cards"></div>
+  <div class="hint" id="hint"></div>
+  <div class="energywrap" data-guide="energy">
+    <div class="energy" id="energy"><i></i><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div><span>0%</span></div>
+  </div>
+  <div class="abilities" id="abilities" data-guide="abilities"></div>
+  <div class="targetbar" id="targetBar"><span id="targetTxt"></span><button id="targetBtn">Cancel</button></div>
+</section>
+
+<!-- TALENTS -->
+<section class="screen" id="talents">
+  <div class="topbar"><button class="iconbtn back">←</button><h2>Talents</h2><div class="pill"><span class="coinicon"></span><span class="coinsTxt"></span></div></div>
+  <div class="scroll" id="talentList"></div>
+</section>
+
+<!-- SKINS -->
+<section class="screen" id="skins">
+  <div class="topbar"><button class="iconbtn back">←</button><h2>Skins</h2><div class="pill"><span class="coinicon"></span><span class="coinsTxt"></span></div></div>
+  <div class="scroll"><div class="skingrid" id="skinList"></div></div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="screen" id="achievements">
+  <div class="topbar"><button class="iconbtn back">←</button><h2>Achievements</h2><div class="pill" id="achCount"></div></div>
+  <div class="scroll"><div class="tabs" id="achTabs"><button data-f="all" class="on">All</button><button data-f="todo">To do</button><button data-f="done">Done</button></div><div id="achList"></div></div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="screen" id="leaderboard">
+  <div class="topbar"><button class="iconbtn back">←</button><h2>Leaderboard</h2><button class="iconbtn" id="lbRefresh">⟳</button></div>
+  <div class="scroll">
+    <div class="tabs" id="lbTabs"><button data-f="level" class="on">Level</button><button data-f="bingos">Bingos</button><button data-f="coinsEarned">Coins</button></div>
+    <div id="lbList"></div>
+  </div>
+</section>
+
+<!-- PROFILE & STATS -->
+<section class="screen" id="profile">
+  <div class="topbar"><button class="iconbtn back">←</button><h2>Profile &amp; Stats</h2></div>
+  <div class="scroll">
+    <div class="row">
+      <label class="avatar" id="pAvatar" style="width:80px;height:80px;font-size:36px">
+        <input type="file" accept="image/*" id="pFile" style="display:none">
+      </label>
+      <div class="grow">
+        <div class="t" id="pName" style="font-size:22px"></div>
+        <div class="s" id="pLevel"></div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn" id="pEditName">Change name</button>
+          <button class="btn ghost" id="pEditPic">Change picture</button>
+        </div>
+      </div>
+    </div>
+    <div class="section">📊 Stats</div>
+    <div class="statgrid" id="statGrid"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="screen" id="settings">
+  <div class="topbar"><button class="iconbtn back">←</button><h2>Settings</h2></div>
+  <div class="scroll" id="settingsList"></div>
+</section>
+
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<div id="toasts"></div>
+<canvas id="confetti"></canvas>
+<div id="fx"></div>
+<div id="guide"><div class="hole"></div><div class="tip"><h4></h4><p></p><div class="gbtns"><small></small><span><button class="btn ghost" id="gSkip" style="color:#5b1aa8;background:#eee2f5">Skip</button> <button class="btn pink" id="gNext">Next</button></span></div></div></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/online.js"></script>
+<script src="js/cage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
