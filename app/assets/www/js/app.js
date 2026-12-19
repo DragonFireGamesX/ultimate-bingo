@@ -54,9 +54,9 @@
       talents: {}, purchases: 0, skins: ['candy'], skin: 'candy', skinOff: [], loadout: [], ach: {},
       stats: { games: 0, bingos: 0, coinsEarned: 0, coinSquares: 0, goldenHits: 0, blackouts: 0, bigGames: 0, bigBingos: 0, bestGameBingos: 0,
         abilities: 0, bombs: 0, strikes: 0, meteors: 0, loginDays: 0, bestStreak: 0, purseProcs: 0, jackpots: 0, fullHouses: 0, doubleBingos: 0,
-        goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, cardsPlayed: 0, gamesWithBingo: 0, redraws: 0, bestGameCoins: 0, classicGames: 0 },
+        goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, cardsPlayed: 0, gamesWithBingo: 0, redraws: 0, bestGameCoins: 0, classicGames: 0, pusherRounds: 0, pusherWon: 0 },
       lastLogin: '', streak: 0, cardPref: 4,
-      settings: { music: true, sound: true, vibrate: true, autoDaub: false },
+      settings: { music: true, sound: true, vibrate: true, autoDaub: false, pusher: true },
       guide: { home: false, game: false }, created: Date.now(), talentReset: TALENT_RESET,
     };
   }
@@ -395,6 +395,76 @@
     e.target.value = '';
   };
 
+  // ---------- coin pusher bonus ----------
+  const PUSHER_CHANCE = 1 / 8, PUSHER_FREE = 6, PUSHER_COIN = 10, PUSHER_PACK = 5, PUSHER_MAX_BUY = 20;
+  async function coinPusher() {
+    const go = await dialog(`<div class="big">🎰</div><h2>Bonus: Coin Pusher!</h2><p>You've got <b>${PUSHER_FREE} free coins</b> to drop.
+      Every coin pushed off the front is yours: ★ coins pay ${PUSHER_COIN}, golden coins pay ${PUSHER_COIN * 5}.</p>
+      <p style="font-size:13px;opacity:.8">You can add more of your own coins once you're out. Turn this bonus off any time in Settings.</p>`,
+      [{ label: 'Skip', cls: 'ghost', value: false }, { label: 'Play!', cls: 'pink', value: true }]);
+    if (!go) return;
+    const U = window.UBPusher;
+    const model = new U.PusherModel();
+    show('pusher');
+    const cv = $('#puCanvas'), view = new U.PusherView(cv, model);
+    let left = PUSHER_FREE, bought = 0, spent = 0, aim = 50, lastDrop = -10, running = true, lastT = performance.now(), ending = false;
+    const ui = () => {
+      $('#puWon span:last-child').textContent = fmt(model.won * PUSHER_COIN);
+      $('#puLeft').textContent = left ? `${left} coin${left > 1 ? 's' : ''} to drop` : 'Out of coins';
+      const canBuy = !left && bought < PUSHER_MAX_BUY && P.coins >= PUSHER_PACK * PUSHER_COIN;
+      $('#puBuy').style.display = left || bought >= PUSHER_MAX_BUY ? 'none' : '';
+      $('#puBuy').disabled = !canBuy;
+      $('#puDone').textContent = left ? 'Leave' : 'Collect';
+    };
+    const tableX = e => { const r = cv.getBoundingClientRect(); return Math.max(5, Math.min(95, view.tableX(e.clientX - r.left))); };
+    cv.onpointermove = e => { aim = tableX(e); };
+    cv.onpointerdown = e => {
+      aim = tableX(e);
+      if (!left || ending || model.t - lastDrop < 0.25) return;
+      model.drop(aim); left--; lastDrop = model.t; A.play('click'); ui();
+    };
+    $('#puBuy').onclick = async () => {
+      if (left || bought >= PUSHER_MAX_BUY) return;
+      const cost = PUSHER_PACK * PUSHER_COIN;
+      if (P.coins < cost) { toast('Not enough coins', '🪙'); return; }
+      P.coins -= cost; spent += cost; bought += PUSHER_PACK; left += PUSHER_PACK; save(); A.play('buy'); ui();
+    };
+    const finished = new Promise(res => {
+      $('#puDone').onclick = async () => {
+        if (ending) return;
+        if (left) {
+          const v = await dialog(`<h2>Leave now?</h2><p>You still have ${left} coin${left > 1 ? 's' : ''} to drop.</p>`, [{ label: 'Keep playing', cls: 'ghost', value: false }, { label: 'Leave', cls: 'pink', value: true }]);
+          if (!v) return;
+        }
+        ending = true; $('#puHint').textContent = 'Letting the last coins settle…';
+        const wait = Math.max(0, 3 - (model.t - lastDrop));
+        setTimeout(res, wait * 1000 + 300);
+      };
+    });
+    const frame = now => {
+      if (!running) return;
+      const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+      model.step(dt);
+      model.takeEvents().forEach(ev => {
+        if (ev.t === 'win') { A.play(ev.coin.v > 1 ? 'golden' : 'coin'); if (ev.coin.v > 1) vibrate('ability'); ui(); }
+      });
+      view.draw(left && !ending ? aim : null);
+      requestAnimationFrame(frame);
+    };
+    ui(); requestAnimationFrame(t => { lastT = t; view.resize(); frame(t); });
+    const onResize = () => view.resize(); window.addEventListener('resize', onResize);
+    await finished;
+    running = false; window.removeEventListener('resize', onResize);
+    const won = model.won * PUSHER_COIN;
+    P.coins += won; P.stats.pusherRounds++; P.stats.pusherWon += won;
+    P.stats.coinsEarned += Math.max(0, won - spent);
+    save();
+    A.play(won ? 'bingo' : 'coin');
+    await dialog(`<div class="big">${won ? '💰' : '🪙'}</div><h2>${won ? 'You won ' + fmt(won) + ' coins!' : 'No luck this time'}</h2>
+      <p>${model.wonCount} coin${model.wonCount === 1 ? '' : 's'} fell off the front${spent ? `, and you put in ${fmt(spent)} of your own` : ''}.</p>`, [{ label: 'Nice!', cls: 'pink', value: 1 }]);
+    $('#puHint').textContent = 'Tap the machine to drop a coin where you tap';
+  }
+
   // ---------- settings ----------
   function renderSettings() {
     const tog = (k, label, sub) => `<div class="row"><div class="grow"><div class="t">${label}</div><div class="s">${sub}</div></div><button class="toggle ${P.settings[k] ? 'on' : ''}" data-set="${k}"></button></div>`;
@@ -403,6 +473,7 @@
       tog('sound', '🔊 Sound effects', 'Draws, daubs, bingos and abilities') +
       tog('vibrate', '📳 Vibration', 'Buzz on bingos, abilities, explosions and level-ups') +
       tog('autoDaub', '🤖 Auto-daub', 'Mark drawn numbers for you. Off = find and tap them yourself') +
+      tog('pusher', '🎰 Coin Pusher bonus', 'Sometimes pops up after a game with free coins to play. Off = never show it') +
       `<div class="row"><div class="grow"><div class="t">📖 How to play</div><div class="s">Rules, energy and every talent</div></div><button class="btn" id="sHow">Open</button></div>
        <div class="row"><div class="grow"><div class="t">🧭 Quick guide</div><div class="s">Show where everything is again</div></div><button class="btn" id="sGuide">Show</button></div>
        <div class="row"><div class="grow"><div class="t">⬆️ Updates</div><div class="s" id="sUpd">You have version ${esc(Native.version())}</div></div><button class="btn pink" id="sCheck">Check</button></div>
@@ -862,6 +933,7 @@
         await dialog(`<div class="big">⭐</div><h2>Level ${P.level}!</h2><p>You levelled up${P.level - before > 1 ? ` ${P.level - before} times` : ''}!</p><p style="font-size:24px">+${coin(lvlCoins)}</p>
           ${P.level === 100 || P.level === 200 ? `<p><b>Heads up:</b> from now on games have fewer balls (${D.ballsFor('classic', P.level)} classic, ${D.ballsFor('big', P.level)} Big Board).</p>` : ''}`, [{ label: 'Awesome!', cls: 'pink', value: 1 }]);
       }
+      if (P.settings.pusher && Math.random() < PUSHER_CHANCE) await coinPusher();
       checkAch();
       pushScore();
       game = null;
@@ -955,6 +1027,7 @@
     if (modalOpen()) { const c = JSON.parse($('#modal').dataset.cancel || 'null'); close(c); return true; }
     if (target) { $('#targetBtn').click(); return true; }
     if (screen === 'game') { $('#gBack').click(); return true; }
+    if (screen === 'pusher') { $('#puDone').click(); return true; }
     if (screen !== 'home') { show('home'); return true; }
     return false;
   };
@@ -981,6 +1054,6 @@
     maybeGuide('home');
     pushScore();
   }
-  window.UBApp = { get profile() { return P; }, get game() { return game; }, save, show, startGame, finishGame, refresh, runGuide };
+  window.UBApp = { get profile() { return P; }, get game() { return game; }, save, show, startGame, finishGame, refresh, runGuide, coinPusher };
   boot();
 })();

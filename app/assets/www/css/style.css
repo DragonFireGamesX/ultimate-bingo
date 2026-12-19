@@ -318,3 +318,12 @@ input { font-family: inherit; user-select: text; -webkit-user-select: text; }
 
 .ball.small.bury { cursor: pointer; outline: 2px dashed rgba(255,255,255,.7); outline-offset: 2px; }
 .peekhint { font-size: 11px; opacity: .85; margin-left: 6px; }
+
+/* ---------- coin pusher ---------- */
+#pusher .topbar h2 { text-align: left; }
+.pustat { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px 4px; font-weight: 700; font-size: 18px; }
+.pustat .pu-sub { font-size: 12px; opacity: .8; font-weight: 500; }
+#puCanvas { flex: 1; width: 100%; min-height: 0; touch-action: none; }
+.pubar { display: flex; gap: 10px; padding: 8px 14px 4px; }
+.pubar .btn { flex: 1; font-size: 16px; padding: 12px 10px; }
+.pu-hint { text-align: center; font-size: 13px; opacity: .8; padding: 2px 0 12px; }
