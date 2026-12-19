@@ -7,8 +7,7 @@
 //
 // The player auto-daubs, uses an active ability as soon as it has the energy for it, and makes
 // reasonable choices (Sleight of Hand / Chain Reaction target the squares closest to a bingo,
-// level-2 bombs pick whichever shape daubs more). Peek has no direct effect here: the sim can't
-// "use" what it sees except through the extra energy at levels 4-5.
+// level-2 bombs pick whichever shape daubs more, Peek buries the peeked ball that helps least).
 'use strict';
 const path = require('path');
 const WWW = path.join(__dirname, '..', 'app', 'assets', 'www', 'js');
@@ -21,6 +20,8 @@ function rng(seed) { // mulberry32
 }
 
 let NO_CORNERS = false;
+if (process.env.BOMBS) Game.BOMBS_PER_USE = +process.env.BOMBS;
+if (process.env.LINE_LEVELS) Game.LINE_LEVELS = JSON.parse(process.env.LINE_LEVELS);
 const origLines = Game.prototype._lines;
 Game.prototype._lines = function () {
   const L = origLines.call(this);
@@ -58,9 +59,33 @@ function useAbility(g, id) {
     g.cards.forEach(cd => { let v = 0; cd.cells.forEach(x => { if (!x.marked) v += cellValue(g, cd, x.i); }); if (v > bv) { bv = v; best = cd.id; } });
     params = { card: best };
   } else if (id === 'line') {
-    params = { dirs: ['h', 'v'] }; // direction is picked before the target is known
+    // pick the square + direction that daubs the most useful squares
+    const LL = Game.LINE_LEVELS[lvl], reach = LL.reach, shots = LL.shots, blasts = [], used = new Set();
+    const DIRS = { h: [[0, -1], [0, 1]], v: [[-1, 0], [1, 0]], d1: [[-1, -1], [1, 1]], d2: [[-1, 1], [1, -1]] };
+    for (let s2 = 0; s2 < shots; s2++) {
+      let best = null, bv = -1;
+      g.cards.forEach(cd => cd.cells.forEach(x => Object.keys(DIRS).forEach(dir => {
+        if (!LL.choose && dir !== 'h') return; // random direction: score as if a row
+        const hit = LL.self === false ? [] : [x];
+        DIRS[dir].forEach(([dr, dc]) => { for (let k = 1; k <= reach; k++) { const y = g.at(cd, x.r + dr * k, x.c + dc * k); if (y) hit.push(y); } });
+        let v = 0; hit.forEach(y => { if (!y.marked && !used.has(cd.id + ':' + y.i)) v += 1 + cellValue(g, cd, y.i); });
+        if (v > bv) { bv = v; best = { card: cd.id, i: x.i, dir, hit: hit.map(y => cd.id + ':' + y.i) }; }
+      })));
+      if (!best) break;
+      best.hit.forEach(h => used.add(h));
+      blasts.push({ card: best.card, i: best.i, dir: best.dir });
+    }
+    params = { blasts };
   }
+  if (id === 'line' && !Game.LINE_LEVELS[lvl].choose) params.blasts.forEach(b => { b.dir = null; });
   const r = g.use(id, params);
+  if (r.ok && id === 'peek' && r.peek && r.peek.length) {
+    // bury the peeked ball that helps least (ideally one that hits nothing)
+    const worth = n => g.hitsFor(n).reduce((v, h) => v + 1 + cellValue(g, g.cards[h.card], h.i), 0);
+    let worst = r.peek[0];
+    r.peek.forEach(n => { if (worth(n) < worth(worst)) worst = n; });
+    if (worth(worst) < 1000) g.bury(worst); // never bury a ball that completes a bingo
+  }
   if (r.ok && id === 'sleight') {
     while (g.sleight > 0) { const c = bestCells(g, 1)[0]; if (!c) { g.sleight = 0; break; } g.tap(c.card, c.i); }
   }

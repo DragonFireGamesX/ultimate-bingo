@@ -1,8 +1,8 @@
 {
-  "version": "1.0.4",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.4.apk",
-  "sha256": "021f4e856f0acfaed4d76816c168b9e481bc6bcf8a4e73f14771779843991d5c",
+  "version": "1.0.5",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.5.apk",
+  "sha256": "8c094907e004f953765cc85ebe36b5e2e43866632c8703a3a1d4810f568b5600",
   "size": 2803683,
-  "notes": "The four corners now count as a bingo, in Classic and on the Big Board.",
+  "notes": "Talent rebalance: Peek can send a ball to the bottom, Bomb has a fuse, Line Blast hits a square you pick, more energy with fewer cards, Lucky Purse and Coin Magnet pay more, Meteor and Sleight of Hand toned down, Extra Balls and Redraw stronger on the Big Board.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

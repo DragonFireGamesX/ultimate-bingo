@@ -315,3 +315,6 @@ input { font-family: inherit; user-select: text; -webkit-user-select: text; }
 #guide .tip .gbtns { display: flex; justify-content: space-between; align-items: center; }
 #guide .tip small { opacity: .6; }
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 44; }
+
+.ball.small.bury { cursor: pointer; outline: 2px dashed rgba(255,255,255,.7); outline-offset: 2px; }
+.peekhint { font-size: 11px; opacity: .85; margin-left: 6px; }

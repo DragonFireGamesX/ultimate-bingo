@@ -440,7 +440,7 @@
       <p><b>Every full line is a bingo</b>: rows, columns and both diagonals. <b>The four corners</b> count as a bingo too. A card keeps playing after a bingo, so one card can win many times. Fill a whole card for a <b>Blackout</b> bonus.</p>
       <p><b>Classic</b>: numbers 1–99, ${D.ballsFor('classic', P.level)} balls, 1, 2 or 4 cards. <b>Big Board</b>: 13×13, numbers 1–350 placed anywhere, ${D.ballsFor('big', P.level)} balls. Rarer bingos, but each one pays 2,000 coins, and every 5 in a row pays a little too. From level 100 and 200 there are fewer balls.</p>
       <p>🪙 <b>Coin squares</b>: 3 on every card pay coins when daubed.</p>
-      <p>⚡ <b>Energy</b>: every number you daub from a real ball adds 5%. 20 hits fills the bar. Light talents cost 50%, strong ones 75%, ultimates 100%. Save it up or spend it whenever you like. Before each game you pick up to 4 active talents to bring; passives are always on.</p>
+      <p>⚡ <b>Energy</b>: every number you daub from a real ball adds energy: 10% with 1 card, 7% with 2 cards, 5% with 4 cards or the Big Board. Light talents cost 50%, strong ones 75%, ultimates 100%. Save it up or spend it whenever you like. Before each game you pick up to 4 active talents to bring; passives are always on.</p>
       <p>🎨 <b>Skins</b>: every skin you own goes into a pool, and each card gets a random one every game.</p>
       <p>⭐ <b>Levels</b>: play 3 games to reach level 2. After that each level needs the next prime number of bingos: 2, 3, 5, 7, 11, 13…</p>
       <p>🎁 100 coins every day you play. Coins buy talents and skins. No real money, ever.</p>
@@ -480,7 +480,7 @@
     A.music(game.track || 'game1', true);
     try { Native.keepAwake(true); } catch (e) {}
     $('#cards').innerHTML = '';
-    $('#peekRow').innerHTML = '';
+    renderPeek();
     $('#recent').innerHTML = game.drawn.slice(-9, -1).reverse().map(n => `<div class="ball small" style="--bc:${ballColor(n)}">${n}</div>`).join('');
     const cb = $('#curBall');
     if (game.lastBall) { cb.textContent = game.lastBall; cb.style.setProperty('--bc', ballColor(game.lastBall)); } else { cb.textContent = '?'; cb.style.removeProperty('--bc'); }
@@ -584,7 +584,6 @@
     busy = true;
     const w = $('#wheel'); w.classList.remove('spin'); void w.offsetWidth; w.classList.add('spin');
     A.play('draw');
-    const peekWas = $('#peekRow').innerHTML;
     const c = cage();
     (c ? c.spin(650) : new Promise(r => setTimeout(r, 420))).then(async () => {
       const ev = game.draw();
@@ -592,11 +591,7 @@
       const first = ev.find(e => e.t === 'ball');
       if (c && first) { c.setLeft(game.ballsLeft(), game.ballsTotal); await c.release(ballColor(first.n), first.n, $('#curBall')); }
       busy = false;
-      if (peekWas) {
-        const shown = Array.from($('#peekRow').querySelectorAll('.ball')).map(b => +b.textContent);
-        const rest = shown.filter(n => !game.called[n]);
-        $('#peekRow').innerHTML = rest.length ? '👀 Next: ' + rest.map(n => `<div class="ball small" style="--bc:${ballColor(n)}">${n}</div>`).join('') : '';
-      }
+      renderPeek();
       play(ev);
     });
   };
@@ -669,6 +664,7 @@
         case 'full': at(t, () => { A.play('full'); vibrate('full'); toast('Energy full! Pick a talent or hold it.', '⚡'); }); break;
         case 'bomb': at(t, () => { fxAt(e.card, e.i, 'boom', '💥', 650); A.play('bomb'); vibrate('big'); }); t += 250; break;
         case 'shrapnel': t += 150; break;
+        case 'fuse': at(t, () => toast('A bomb\'s fuse ran out!', '💣')); break;
         case 'bombset': at(t, () => { drawCell(e.card, e.i); cellEls[e.card][e.i].classList.add('flash'); }); t += 120; break;
         case 'lightning': at(t, () => { flash(); A.play('lightning'); vibrate('big'); e.hits.forEach(h => fxAt(h.card, h.i, 'bolt', '⚡', 600)); }); t += 300; break;
         case 'meteor': at(t, () => { fxAt(e.card, e.i, 'meteorfx', '☄️', 750); A.play('meteor'); }); t += 700;
@@ -710,6 +706,7 @@
     if (!game || busy) return;
     if (target && target.kind === 'card') { pickCard(k); return; }
     if (target && target.kind === 'chain') { chainTap(k, i); return; }
+    if (target && target.kind === 'line') { lineTap(k, i); return; }
     const x = game.cards[k].cells[i];
     if (x.marked) return;
     const r = game.tap(k, i);
@@ -727,6 +724,7 @@
   }
   $('#targetBtn').onclick = () => {
     if (target && target.kind === 'chain' && target.pairs.length) { const pairs = target.pairs; setTarget(null); finishAbility('chain', { pairs }); return; }
+    if (target && target.kind === 'line' && target.blasts.length) { const blasts = target.blasts; setTarget(null); finishAbility('line', { blasts }); return; }
     if (target && target.kind === 'chain' && target.first) { drawCell(target.first.card, target.first.i); }
     setTarget(null); refresh();
   };
@@ -736,23 +734,34 @@
     A.play('click');
     const lvl = game.talents[id];
     if (id === 'bomb') {
-      if (game.cardCount > 1) { setTarget({ kind: 'card', id }, '💣 Tap the card to plant 2 bombs on'); return; }
+      if (game.cardCount > 1) { setTarget({ kind: 'card', id }, '💣 Tap the card to plant a bomb on'); return; }
       return finishAbility('bomb', { card: 0 });
     }
-    if (id === 'line' && lvl >= 2) {
-      const choose = lvl >= 4 ? 2 : 1, dirs = [];
-      for (let k = 0; k < choose; k++) {
-        const d = await dialog(`<div class="big">💥</div><h2>Line Blast ${choose > 1 ? k + 1 + ' of ' + choose : ''}</h2><p>Which way should it blast from the next number you daub?</p>`,
-          [{ label: '↔ Row', cls: 'pink', value: 'h' }, { label: '↕ Column', cls: 'pink', value: 'v' }, { label: '↘ Diagonal', cls: 'pink', value: 'd1' }, { label: '↙ Diagonal', cls: 'pink', value: 'd2' }, { label: 'Cancel', cls: 'ghost', value: null }]);
-        if (!d) return;
-        dirs.push(d);
-      }
-      return finishAbility('line', { dirs });
+    if (id === 'line') {
+      const max = lvl >= 4 ? 2 : 1;
+      setTarget({ kind: 'line', blasts: [], max, lvl }, `💥 Tap a square to blast${max > 1 ? ' (1/' + max + ')' : ''}`, 'Cancel');
+      return;
     }
     if (id === 'chain') { setTarget({ kind: 'chain', pairs: [], max: lvl, first: null }, `🔗 Tap two open numbers to link them (0/${lvl} pairs)`, 'Cancel'); return; }
     finishAbility(id, {});
   }
   function pickCard(k) { setTarget(null); finishAbility('bomb', { card: k }); }
+  async function lineTap(k, i) {
+    const t = target;
+    if (t.asking) return;
+    let dir = null;
+    if (Game.LINE_LEVELS[t.lvl].choose) {
+      t.asking = true;
+      dir = await dialog(`<div class="big">💥</div><h2>Line Blast</h2><p>Which way should it blast?</p>`,
+        [{ label: '↔ Row', cls: 'pink', value: 'h' }, { label: '↕ Column', cls: 'pink', value: 'v' }, { label: '↘ Diagonal', cls: 'pink', value: 'd1' }, { label: '↙ Diagonal', cls: 'pink', value: 'd2' }, { label: 'Pick another square', cls: 'ghost', value: null }]);
+      t.asking = false;
+      if (target !== t || !dir) return;
+    }
+    t.blasts.push({ card: k, i, dir });
+    A.play('click');
+    if (t.blasts.length >= t.max) { const blasts = t.blasts; setTarget(null); finishAbility('line', { blasts }); }
+    else setTarget(t, `💥 Tap a square to blast (${t.blasts.length + 1}/${t.max})`, 'Done');
+  }
   function chainTap(k, i) {
     const x = game.cards[k].cells[i];
     if (x.marked || x.link >= 0) { A.play('miss'); return; }
@@ -767,12 +776,26 @@
     if (t.pairs.length >= t.max) { const pairs = t.pairs; setTarget(null); finishAbility('chain', { pairs }); }
     else setTarget(t, `🔗 Tap two open numbers to link them (${t.pairs.length}/${t.max} pairs)`, 'Done');
   }
+  // Peek: shows the next balls; while a bury is left, tapping one sends it to the bottom of the pile.
+  function renderPeek() {
+    const row = $('#peekRow');
+    const shown = (game && game.peekShown) || [];
+    if (!shown.length) { row.innerHTML = ''; return; }
+    const canBury = game.buryLeft > 0;
+    row.innerHTML = '👀 Next: ' + shown.map(n => `<div class="ball small${canBury ? ' bury' : ''}" data-n="${n}" style="--bc:${ballColor(n)}">${n}</div>`).join('') +
+      (canBury ? '<span class="peekhint">Tap one to send it to the bottom</span>' : '');
+    if (canBury) row.querySelectorAll('.ball').forEach(b => b.onclick = () => {
+      if (busy) return;
+      const n = +b.dataset.n;
+      if (game.bury(n)) { A.play('click'); toast(`${n} sent to the bottom of the pile`, '👀'); saveGame(); renderPeek(); }
+    });
+  }
   function finishAbility(id, params) {
     const r = game.use(id, params);
     if (!r.ok) { refresh(); return; }
     const t = D.TALENT[id];
     toast(`${t.name}!`, t.icon);
-    if (r.peek) $('#peekRow').innerHTML = '👀 Next: ' + r.peek.map(n => `<div class="ball small" style="--bc:${ballColor(n)}">${n}</div>`).join('');
+    if (r.peek) renderPeek();
     play(r.ev);
     saveGame();
   }
@@ -887,7 +910,7 @@
     game: [
       ['wheel', 'Draw a ball', 'Tap the wheel to draw. No timer, so go at your own pace.'],
       ['cards', 'Your cards', 'Tap the drawn number on your cards to daub it. Rows, columns and diagonals are all bingos, and cards keep going after a bingo. 🪙 squares pay coins!'],
-      ['energy', 'Energy', 'Each number you daub from a ball adds 5%. At 50%, 75% and 100% you can use stronger talents, or hold it for later.'],
+      ['energy', 'Energy', 'Each number you daub from a ball adds energy: 10% with 1 card, 7% with 2 cards, 5% with 4 cards or the Big Board. At 50%, 75% and 100% you can use stronger talents, or hold it for later.'],
       ['abilities', 'Your talents', 'The 4 abilities you picked for this game appear here, plus your passives. Glowing ones are ready to use.'],
     ],
   };

@@ -1,74 +1,72 @@
-# Talent balance report (1.0.4, 19 Dec 2026)
+# Talent balance report (1.0.5, 19 Dec 2026)
 
-**How it was tested:** `node tools/sim.js --matrix --games 100000` plays the real game engine.
-324 setups (every talent at every level, alone, in each mode, plus four all-maxed loadouts),
-100,000 games each in Classic and 20,000 on Big Board: about 26 million games.
-Player level 1 (55 / 235 balls), auto-daub on, abilities used as soon as there is energy,
-smart targets for Sleight of Hand, Chain Reaction and level-2 Bombs. Raw numbers: `docs/sim-results-1.0.4.json`.
+**How it was tested:** `node tools/sim.js --matrix --games 30000` plays the real game engine:
+324 setups (every talent at every level alone, in 1/2/4-card Classic and on the Big Board, plus all-maxed loadouts).
+Player level 1, auto-daub, abilities used as soon as there is energy, and sensible choices
+(Sleight / Chain / Line Blast aim for the squares closest to a bingo, Peek buries the least useful ball).
+"Old" = 1.0.4 (`docs/sim-results-1.0.4.json`, 100,000 games per setup). New raw numbers: `docs/sim-results-1.0.5.json`.
 
-Numbers below are **extra bingos per game** a talent adds on its own (4 cards unless stated).
-Baseline with no talents: 1 card 0.84, 2 cards 1.69, 4 cards 3.36, Big Board 0.35.
+Baseline with no talents (four corners included): 1 card 0.84, 2 cards 1.67, 4 cards 3.36, Big Board 0.34 bingos a game.
 
-## Four corners (new in 1.0.4)
+## What changed in 1.0.5
 
-| Mode | Bingos/game before | After |
-|---|---|---|
-| Classic, 1 card | 0.75 | 0.84 (+11%) |
-| Classic, 4 cards | 3.00 | 3.36 (+12%) |
-| Big Board | 0.15 | 0.35 (x2.3) |
+| Talent | Change |
+|---|---|
+| Energy | Per daubed number: 10% with 1 card, 7% with 2 cards, 5% with 4 cards and the Big Board |
+| Peek | See the next 1/2/3/4/5 balls and send one of them to the bottom of the pile |
+| Sleight of Hand | Refund chance 20/35/50% at L2-4; L5 = two swaps + 20% refund |
+| Meteor | Chance halved: 0.5 / 0.75 / 1 / 1.25 / 1.5% |
+| Bomb | **1 bomb per use** (was 2), 6-draw fuse so it always goes off; shrapnel L3 1, L4 2, L5 4 |
+| Line Blast | Goes off straight away on a square you pick; random direction; 1/2/3 each side, L4-5 two blasts (2 / 3 each side) |
+| Lucky Purse | Always +1 coin square per card per level (L5 = 8) |
+| Coin Magnet | 5 draws; pulled coins pay x2 / x2.5 / x3 / x3.5 / x4 |
+| Big Board | Extra Balls x5 (+5 to +25), Redraw x3 |
 
-On the Big Board, four corners is far easier than any 13-square line, so most Big Board bingos now come from corners.
+Tuning notes from the simulator:
+- **Bomb with 2 bombs and a fuse was far too strong** (L5 +12.7 bingos on 4 cards, more than any talent), so it plants 1 bomb. That keeps L5 where it was (+6.1) with a smooth climb from L1.
+- **Choosing Line Blast's direction on a square you pick was too strong** (L2 alone matched maxed Chain Reaction), because you can always finish a nearly complete line. With a random direction it now sits level with Chain Reaction.
+- **Sleight L5 with a 50% refund jumped to +10**, so L5 keeps a 20% refund instead.
+- **Coin Magnet lasting longer did nothing** (coin squares run out within 5 draws), so its levels raise the payout instead.
 
-## Bingo talents, level 1 -> 5 (4 cards)
+### Extra bingos per game (4 cards), level 1 -> 5, new (old in brackets)
 
-| Talent | L1 | L2 | L3 | L4 | L5 | Big Board L5 |
-|---|---|---|---|---|---|---|
-| Sleight of Hand (75) | 2.85 | 3.71 | 5.38 | **9.45** | 5.39 | 3.29 (L4: 5.83) |
-| Wild Daub (50) | 2.31 | 3.67 | 5.11 | 6.55 | 8.14 | 2.79 |
-| Bomb (100) | 0.87 | 1.41 | 2.14 | 4.17 | 6.24 | **5.56** |
-| Meteor (passive) | 2.24 | 3.25 | 4.27 | 5.16 | 6.09 | 1.72 |
-| Chain Reaction (75) | 1.44 | 2.53 | 3.46 | 4.30 | 5.06 | 2.65 |
-| Lightning (100) | 1.40 | 1.95 | 2.52 | 3.19 | 3.90 | 1.11 |
-| Line Blast (75) | 0.67 | 0.88 | 1.53 | 1.71 | 2.39 | 0.47 |
-| Extra Balls (passive) | 0.29 | 0.60 | 0.95 | 1.29 | 1.68 | 0.07 |
-| Redraw (passive) | 0.29 | 0.45 | 0.61 | 0.77 | 0.95 | 0.04 |
-| Peek (50) | 0.00 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Talent | L1 | L2 | L3 | L4 | L5 | 1 card L5 | Big Board L5 |
+|---|---|---|---|---|---|---|---|
+| Sleight of Hand | 2.9 (2.8) | 3.5 (3.7) | 4.3 (5.4) | 5.3 (9.5) | 6.6 (5.4) | 2.2 (0.8) | 3.99 (3.29) |
+| Wild Daub | 2.3 (2.3) | 3.7 (3.7) | 5.1 (5.1) | 6.6 (6.6) | 8.1 (8.1) | 6.3 (2.3) | 2.77 (2.79) |
+| Bomb | 1.9 (0.9) | 2.6 (1.4) | 4.3 (2.1) | 4.9 (4.2) | 6.1 (6.2) | 4.0 (0.0) | 1.41 (5.56) |
+| Chain Reaction | 1.4 (1.4) | 2.5 (2.5) | 3.4 (3.5) | 4.3 (4.3) | 5.1 (5.1) | 1.6 (0.2) | 2.66 (2.65) |
+| Line Blast | 1.3 (0.7) | 2.2 (0.9) | 2.6 (1.5) | 4.3 (1.7) | 5.1 (2.4) | 1.7 (0.1) | 2.13 (0.47) |
+| Lightning Storm | 1.4 (1.4) | 2.0 (2.0) | 2.5 (2.5) | 3.2 (3.2) | 3.9 (3.9) | 2.9 (0.0) | 1.12 (1.11) |
+| Meteor | 1.1 (2.2) | 1.7 (3.3) | 2.2 (4.3) | 2.8 (5.2) | 3.3 (6.1) | 0.8 (1.6) | 0.74 (1.72) |
+| Peek | 0.3 (-0.0) | 1.0 (0.0) | 1.3 (0.0) | 1.5 (0.0) | 1.6 (-0.0) | 0.2 (-0.0) | 0.17 (-0.00) |
+| Extra Balls | 0.3 (0.3) | 0.6 (0.6) | 1.0 (0.9) | 1.3 (1.3) | 1.7 (1.7) | 0.4 (0.4) | 0.51 (0.07) |
+| Redraw | 0.3 (0.3) | 0.4 (0.4) | 0.6 (0.6) | 0.8 (0.8) | 0.9 (0.9) | 0.2 (0.2) | 0.14 (0.04) |
 
-All talents maxed, best loadout (e.g. Wild + Lightning + Bomb + Chain): 23.7 bingos/game on 4 cards, 5.9 on 1 card, 7.4 on Big Board.
-
-## Coin talents, extra coins per game at L5
+### Extra coins per game at L5, new (old)
 
 | Talent | 1 card | 4 cards | Big Board |
 |---|---|---|---|
-| Golden Ball (passive) | 139 | 556 | 171 |
-| Midas Touch (50) | 34 | 391 | 2,346 |
-| Patience Pays (passive) | 0 | 249 | 2,161 |
-| Coin Magnet (75) | 5 | 125 | 80 |
-| Lucky Purse (passive) | 8 | 34 | 39 |
+| Golden Ball | 139 (139) | 553 (556) | 169 (171) |
+| Midas Touch | 83 (34) | 392 (391) | 2356 (2346) |
+| Coin Magnet | 73 (5) | 321 (125) | 234 (80) |
+| Patience Pays | 28 (-0) | 248 (249) | 2181 (2161) |
+| Lucky Purse | 28 (8) | 112 (34) | 112 (39) |
 
-For scale, a Classic bingo pays 50 coins, so Wild Daub L5 is worth about 430 coins a game on 4 cards.
+### All talents maxed, best loadout (Wild + Lightning + Bomb + Chain)
 
-## Problems found
+| Mode | New | Old |
+|---|---|---|
+| 1 card | 9.3 | 5.9 |
+| 2 cards | 13.5 | 11.6 |
+| 4 cards | 21.5 | 23.7 |
+| Big Board | 10.4 | 7.4 |
 
-1. **Peek does nothing.** Seeing the next balls can't be acted on, so it adds 0 bingos at every level (levels 4-5 only give back a little energy).
-2. **Sleight of Hand level 5 is a downgrade.** L5 swaps the 75% energy refund for a second swap: 9.45 -> 5.39 bingos. L4 is also the strongest talent in the game.
-3. **Meteor is a passive that rivals the best actives** (6.1 at L5) and stacks on top of any loadout for free.
-4. **1-card games can't use big abilities.** A card has 24 numbers, so 55 balls give about 13 hits = 65 energy. Bomb and Lightning are never usable, 75-energy talents fire in only 30% of games, and Patience Pays never triggers.
-5. **Bomb's curve is lopsided:** weak at L1-3, then shrapnel at L4-5 triples it (Big Board 0.58 -> 5.56, the best Big Board talent).
-6. **Line Blast is the weakest destroyer,** and its "you choose the direction" levels add almost nothing, because you choose before you know which square it will hit.
-7. **Coin Magnet and Lucky Purse are weak** next to Golden Ball and Midas Touch.
-8. **Extra Balls and Redraw do almost nothing on the Big Board** (+5 balls on 235).
+## Still worth watching
 
-## Suggested changes (not made yet)
+- Wild Daub is the strongest all-round talent (+8.1 on 4 cards, +6.3 on 1 card at L5). Fine as a 50% ability, but it's the obvious pick.
+- Peek levels 3-5 add little over level 2 (seeing more balls rarely gives a better one to bury).
+- Lucky Purse is still the weakest coin talent (coin squares only pay 10 in Classic).
+- The Big Board with everything maxed rose from 7.4 to 10.4 bingos a game (mainly Line Blast and Extra Balls), and four corners make up most of its bingos.
 
-1. Peek: rework so it can be acted on, e.g. "See the next N balls and send one you don't want to the bottom of the pile".
-2. Sleight of Hand: refunds 20/35/50% at L2-4, and L5 = two swaps plus the 50% refund. Re-simulate to land L5 near Wild Daub L5.
-3. Meteor: halve the chances (0.5% -> 1.5%), or shrink the blast from 5x5 to 3x3.
-4. Energy per hit by card count: 1 card 10, 2 cards 7, 4 cards 5 (Big Board 5), so every talent can be used in every mode.
-5. Bomb: smooth the curve, e.g. L3 all 8 + 1 shrapnel, L4 + 2, L5 + 3.
-6. Line Blast: choose the direction when it goes off, and hit 2 squares each way.
-7. Coin Magnet: 2 coin squares per draw, or 8 draws. Lucky Purse: +1 coin square per level instead of a chance to double.
-8. Big Board: Extra Balls and Redraw at 3x strength there.
-9. Big Board corners: keep, or pay a smaller corner bingo (e.g. 500 coins) so lines stay the big prize.
-
-Every suggestion can be re-simulated with `tools/sim.js` before it ships.
+Re-run any of this with `tools/sim.js` before changing numbers.

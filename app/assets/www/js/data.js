@@ -6,11 +6,17 @@
     classic: { size: 5, maxNum: 99, balls: 55, coinSquare: 10, bingo: 50, blackout: 500 },
     big:     { size: 13, maxNum: 350, balls: 235, randomPlace: true, coinSquare: 25, bingo: 2000, blackout: 10000, segment: 3 },
     coinSquaresPerCard: 3,        // doubled to 6 when Lucky Purse triggers on a card
-    energyPerHit: 5,
+    energyPerHit: 5,              // Big Board and 4 cards; fewer cards charge faster (energyPerHitFor)
     maxActive: 4,                 // active talents you can take into one game              // 20 natural hits = full bar
     dailyCoins: 100,
     levelUpCoins: (lvl) => 50 + 10 * lvl,
   };
+
+  // Energy per daubed number: fewer cards means fewer hits, so each hit charges more.
+  function energyPerHitFor(mode, cards) {
+    if (mode === 'big') return RULES.energyPerHit;
+    return cards >= 4 ? 5 : cards === 2 ? 7 : 10;
+  }
 
   // From level 100 and level 200 the draws shrink so higher players slow down.
   function ballsFor(mode, level) {
@@ -31,9 +37,9 @@
   // tier: energy needed (and spent) to use it. 0 = passive.
   const TALENTS = [
     { row: 'coin', id: 'purse', name: 'Lucky Purse', icon: '👛', tier: 0,
-      levels: ['10% chance per card of 6 coin squares instead of 3', '20% chance of 6 coin squares', '30% chance of 6 coin squares', '40% chance of 6 coin squares', '50% chance of 6 coin squares'] },
+      levels: ['Every card gets 4 coin squares instead of 3', '5 coin squares per card', '6 coin squares per card', '7 coin squares per card', '8 coin squares per card'] },
     { row: 'coin', id: 'magnet', name: 'Coin Magnet', icon: '🧲', tier: 75,
-      levels: ['For the next 5 draws, each draw pulls in a coin square anywhere on your cards (the square stays open)', 'Magnet coins +20%', 'Magnet coins +40%', 'Magnet coins +60%', 'Magnet coins +80%'] },
+      levels: ['For the next 5 draws, each draw pulls in a coin square anywhere on your cards and pays it double (the square stays open)', 'Pulled coins pay x2.5', 'Pulled coins pay x3', 'Pulled coins pay x3.5', 'Pulled coins pay x4'] },
     { row: 'coin', id: 'golden', name: 'Golden Ball', icon: '🌟', tier: 0,
       levels: ['One golden square on every card pays 50 coins', 'Golden square pays 100', 'Golden square pays 150', 'Golden square pays 200', 'Golden square pays 250'] },
     { row: 'coin', id: 'patience', name: 'Patience Pays', icon: '⏳', tier: 0,
@@ -42,26 +48,26 @@
       levels: ['Your next 5 daubs each pay a coin square', 'Next 6 daubs pay coins', 'Next 7 daubs pay coins', 'Next 8 daubs pay coins', 'Next 9 daubs pay coins'] },
 
     { row: 'manip', id: 'extra', name: 'Extra Balls', icon: '➕', tier: 0,
-      levels: ['+1 ball every game', '+2 balls every game', '+3 balls every game', '+4 balls every game', '+5 balls every game'] },
+      levels: ['+1 ball every game (+5 on the Big Board)', '+2 balls (+10 on the Big Board)', '+3 balls (+15 on the Big Board)', '+4 balls (+20 on the Big Board)', '+5 balls (+25 on the Big Board)'] },
     { row: 'manip', id: 'peek', name: 'Peek', icon: '👀', tier: 50,
-      levels: ['See the next ball', 'See the next 2 balls', 'See the next 3 balls', 'See 3, and peeked numbers you hit charge energy x1.5', 'See 3, and peeked numbers you hit charge energy x2'] },
+      levels: ['See the next ball, and send it to the bottom of the pile if you don\'t want it', 'See the next 2 balls and send one to the bottom', 'See the next 3 balls and send one to the bottom', 'See the next 4 balls and send one to the bottom', 'See the next 5 balls and send one to the bottom'] },
     { row: 'manip', id: 'wild', name: 'Wild Daub', icon: '🎯', tier: 50,
       levels: ['Daubs 2 random open squares across your cards', 'Daubs 3 squares', 'Daubs 4 squares', 'Daubs 5 squares', 'Daubs 6 squares'] },
     { row: 'manip', id: 'redraw', name: 'Redraw', icon: '🔁', tier: 0,
-      levels: ['If a ball hits nothing, draw again for free (once a game)', 'Once, plus a 50% chance of a second redraw', '2 redraws a game', '2 redraws, plus a 50% chance of a third', '3 redraws a game'] },
+      levels: ['If a ball hits nothing, draw again for free (once a game, 3 times on the Big Board)', 'Once, plus a 50% chance of a second redraw (all x3 on the Big Board)', '2 redraws a game (6 on the Big Board)', '2 redraws, plus a 50% chance of a third (all x3 on the Big Board)', '3 redraws a game (9 on the Big Board)'] },
     { row: 'manip', id: 'sleight', name: 'Sleight of Hand', icon: '🃏', tier: 75,
-      levels: ['Swap the last ball for any number on your cards', '25% chance your energy comes back', '50% chance your energy comes back', '75% chance your energy comes back', 'Two swaps for one use'] },
+      levels: ['Swap the last ball for any number on your cards', '20% chance your energy comes back', '35% chance your energy comes back', '50% chance your energy comes back', 'Two swaps for one use, and a 20% chance your energy comes back'] },
 
     { row: 'destroy', id: 'bomb', name: 'Bomb', icon: '💣', tier: 100,
-      levels: ['Plants 2 bombs on a card you pick. When one is daubed it blasts 4 random squares around it', 'When a bomb goes off, you pick the blast: + shape or X shape', 'Blasts all 8 squares around it', 'All 8, plus shrapnel hits 3 random squares on any card', 'All 8, plus shrapnel hits 5 random squares'] },
+      levels: ['Plants a bomb on a card you pick. When it is daubed, or after 6 draws, it blasts 4 random squares around it', 'When a bomb goes off, you pick the blast: + shape or X shape', 'Blasts all 8 squares around it, plus shrapnel hits 1 random square', 'All 8, plus shrapnel hits 2 random squares', 'All 8, plus shrapnel hits 4 random squares'] },
     { row: 'destroy', id: 'lightning', name: 'Lightning Storm', icon: '⚡', tier: 100,
       levels: ['3 lightning strikes on random squares across your cards', '4 strikes', '5 strikes', '6 strikes', '7 strikes'] },
     { row: 'destroy', id: 'line', name: 'Line Blast', icon: '💥', tier: 75,
-      levels: ['The next number daubed blasts its 2 neighbours in a random line', 'You choose the line direction', 'Next 2 numbers (the 2nd is random)', 'Next 2 numbers, you choose both', 'Next 3 numbers (the 3rd is random)'] },
+      levels: ['Pick a square: the square on each side of it, in a random line, is daubed', '2 squares each side', '3 squares each side', 'Two blasts, 2 squares each side', 'Two blasts, 3 squares each side'] },
     { row: 'destroy', id: 'chain', name: 'Chain Reaction', icon: '🔗', tier: 75,
       levels: ['Link 1 pair of numbers: when one is daubed so is the other', 'Link 2 pairs', 'Link 3 pairs', 'Link 4 pairs', 'Link 5 pairs'] },
     { row: 'destroy', id: 'meteor', name: 'Meteor', icon: '☄️', tier: 0,
-      levels: ['1% chance per daubed number that a meteor smashes everything within 2 squares', '1.5% chance', '2% chance', '2.5% chance', '3% chance'] },
+      levels: ['0.5% chance per daubed number that a meteor smashes everything within 2 squares', '0.75% chance', '1% chance', '1.25% chance', '1.5% chance'] },
   ];
   const ROWS = [
     { id: 'coin', name: 'Coin Master', color: '#ffc531' },
@@ -165,7 +171,7 @@
   // chance-driven and hard specials
   a('quick15', 'Quick Draw', 'Get a bingo within the first 15 balls', 'quick15', 1, 300);
   a('quick10', 'Lightning Reflexes', 'Get a bingo within the first 10 balls', 'quick10', 1, 1000);
-  a('purseproc', 'Lucky Purse!', 'Start a card with 6 coin squares', 'purseProcs', 1, 100);
+  a('purseproc', 'Lucky Purse!', 'Start a game with Lucky Purse coin squares', 'purseProcs', 1, 100);
   a('jackpot', 'Jackpot', 'Collect every coin square on one card', 'jackpots', 1, 400);
   a('fullhouse', 'Full House', 'Get a bingo on all 4 cards in one game', 'fullHouses', 1, 1000);
   a('double', 'Double Trouble', 'Get two bingos from a single ball', 'doubleBingos', 1, 300);
@@ -174,7 +180,7 @@
   a('bullseye', 'Bullseye', 'A meteor lands on the centre square of a 5x5 card', 'bullseye', 1, 2500);
   if (ACH.length !== 100) console.warn('Achievements: expected 100, have ' + ACH.length);
 
-  const api = { RULES, ballsFor, PRIMES, winsForLevel, TALENTS, TALENT, ROWS, talentCost, SKINS, SKIN, ACH };
+  const api = { RULES, energyPerHitFor, ballsFor, PRIMES, winsForLevel, TALENTS, TALENT, ROWS, talentCost, SKINS, SKIN, ACH };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.UBData = api;
 })(typeof window !== 'undefined' ? window : globalThis);

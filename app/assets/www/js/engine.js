@@ -12,6 +12,7 @@
 
   const DIRS = { h: [[0, -1], [0, 1]], v: [[-1, 0], [1, 0]], d1: [[-1, -1], [1, 1]], d2: [[-1, 1], [1, -1]] };
   const DIR_KEYS = ['h', 'v', 'd1', 'd2'];
+  const BOMB_FUSE = 6; // draws before an untouched bomb goes off by itself
   const NEIGH8 = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
   const PLUS = [[-1, 0], [1, 0], [0, -1], [0, 1]], CROSS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
 
@@ -37,7 +38,8 @@
     this.cardCount = opts.mode === 'big' ? 1 : (opts.cards || 1);
     this.talents = Object.assign({}, T);
     this.autoDaub = !!opts.autoDaub;
-    this.ballsTotal = D.ballsFor(opts.mode, opts.level || 1) + (T.extra || 0);
+    // Big Board has far more balls, so Extra Balls and Redraw are stronger there (x5 and x3).
+    this.ballsTotal = D.ballsFor(opts.mode, opts.level || 1) + (T.extra || 0) * (opts.mode === 'big' ? 5 : 1);
     this.ballsUsed = 0;
     this.pool = shuffle(Array.from({ length: R.maxNum }, (_, i) => i + 1), rnd);
     this.drawn = [];
@@ -51,15 +53,18 @@
     this.midas = 0;
     this.pendingBombs = [];   // level-2 bombs that went off and wait for the player to pick + or X
     this.lineBlasts = [];     // pending: 'h' | 'v' | 'd1' | 'd2' | null (random)
-    this.peeked = {};         // number -> energy multiplier
+    this.peeked = {};         // number -> energy multiplier (old saves)
+    this.peekShown = [];      // numbers Peek is showing
+    this.buryLeft = 0;        // Peek: balls the player may still send to the bottom
+    this.energyPerHit = D.energyPerHitFor(opts.mode, this.cardCount);
     this.sleight = 0;         // swaps waiting for a square tap
     this.over = false;
     this.stats = { coinSquares: 0, goldenHits: 0, bombs: 0, strikes: 0, meteors: 0, abilities: 0, purseProcs: 0,
       jackpots: 0, doubleBingos: 0, goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, fullHouses: 0, blackouts: 0, redraws: 0 };
     // Redraw budget
     const rl = T.redraw || 0;
-    this.redraws = [0, 1, 1 + (rnd() < 0.5 ? 1 : 0), 2, 2 + (rnd() < 0.5 ? 1 : 0), 3][rl];
-    this.meteorChance = [0, 0.01, 0.015, 0.02, 0.025, 0.03][T.meteor || 0];
+    this.redraws = [0, 1, 1 + (rnd() < 0.5 ? 1 : 0), 2, 2 + (rnd() < 0.5 ? 1 : 0), 3][rl] * (opts.mode === 'big' ? 3 : 1);
+    this.meteorChance = [0, 0.005, 0.0075, 0.01, 0.0125, 0.015][T.meteor || 0];
 
     this.cards = [];
     for (let k = 0; k < this.cardCount; k++) this.cards.push(this._makeCard(k, rnd, R, T));
@@ -87,8 +92,9 @@
     }
     const card = { id: k, cells, lines: {}, segs: {}, bingos: 0, coinTotal: 0, coinGot: 0, blackout: false };
     const open = cells.filter(x => !x.free);
-    let coinCount = D.RULES.coinSquaresPerCard;
-    if (T.purse && rnd() < T.purse * 0.1) { coinCount *= 2; card.purse = true; this.stats.purseProcs++; }
+    // Lucky Purse: +1 coin square per card per level
+    let coinCount = D.RULES.coinSquaresPerCard + (T.purse || 0);
+    if (T.purse) { card.purse = true; this.stats.purseProcs++; }
     const picks = sample(open, coinCount + (T.golden ? 1 : 0), rnd);
     picks.slice(0, coinCount).forEach(x => { x.coin = R.coinSquare; });
     card.coinTotal = coinCount;
@@ -132,6 +138,13 @@
     }
     this.ballsUsed++;
     this._drawOne(ev, false);
+    // Bombs whose fuse has run out go off on their own
+    this.cards.forEach(cd => cd.cells.forEach(x => {
+      if (x.bomb && !x.marked && x.bomb.fuse && x.bomb.fuse <= this.ballsUsed) {
+        ev.push({ t: 'fuse', card: cd.id, i: x.i });
+        this.daub(cd.id, x.i, 'bomb', ev);
+      }
+    }));
     if (this.ballsLeft() === 0) ev.push({ t: 'lastball' });
     return ev;
   };
@@ -141,6 +154,10 @@
     this.drawn.push(num);
     this.called[num] = true;
     this.lastBall = num;
+    if (this.peekShown && this.peekShown.length) {
+      this.peekShown = this.peekShown.filter(n => n !== num);
+      if (!this.peekShown.length) this.buryLeft = 0;
+    }
     ev.push({ t: 'ball', n: num, redraw: isRedraw });
     const hits = this.hitsFor(num);
     // Coin Magnet pulls one coin square per draw without daubing it
@@ -149,7 +166,7 @@
       const coins = this.openCells().filter(x => x.coin > 0);
       if (coins.length) {
         const x = pick(coins, this.rnd);
-        const pay = Math.ceil(x.coin * (1 + this.magnetMult));
+        const pay = Math.ceil(x.coin * (1 + this.magnetMult)); // L1 pays double ... L5 x4
         this.coins += pay; x.coin = 0; this.cards[x._card].coinGot++;
         this.stats.coinSquares++;
         ev.push({ t: 'magnet', card: x._card, i: x.i, coins: pay });
@@ -220,7 +237,7 @@
     if (source === 'draw') {
       const mult = this.peeked[x.n] || 1;
       const was = this.energy;
-      this.energy = Math.min(100, this.energy + D.RULES.energyPerHit * mult);
+      this.energy = Math.min(100, this.energy + (this.energyPerHit || D.RULES.energyPerHit) * mult);
       if (was < 100 && this.energy >= 100) ev.push({ t: 'full' });
     }
     if (x.coin > 0) {
@@ -380,7 +397,7 @@
 
   /**
    * Uses an active talent. params depend on the talent:
-   *  bomb: { card }  (level 2 bombs ask for + or X when they go off: see detonate)   line: { dirs: [...] }   chain: { pairs: [[{card,i},{card,i}], ...] }
+   *  bomb: { card }  (level 2 bombs ask for + or X when they go off: see detonate)   line: { blasts: [{card,i,dir}, ...] }   chain: { pairs: [[{card,i},{card,i}], ...] }
    * Returns { ok, ev, ...extra }.
    */
   Game.prototype.use = function (id, params) {
@@ -394,10 +411,10 @@
     ev.push({ t: 'ability', id });
     switch (id) {
       case 'peek': {
-        const k = Math.min(lvl >= 3 ? 3 : lvl, this.pool.length);
+        const k = Math.min(lvl, this.pool.length);
         out.peek = this.pool.slice(-k).reverse();
-        const mult = lvl === 4 ? 1.5 : lvl === 5 ? 2 : 1;
-        out.peek.forEach(n => { this.peeked[n] = mult; });
+        this.peekShown = out.peek.slice();
+        this.buryLeft = 1;
         break;
       }
       case 'wild': {
@@ -407,10 +424,10 @@
         break;
       }
       case 'midas': this.midas += 4 + lvl; break;
-      case 'magnet': this.magnet = 5; this.magnetMult = [0, 0, 0.2, 0.4, 0.6, 0.8][lvl]; break;
+      case 'magnet': this.magnet = 5; this.magnetMult = [0, 1, 1.5, 2, 2.5, 3][lvl]; break;
       case 'sleight': {
         this.sleight = lvl >= 5 ? 2 : 1;
-        const refund = [0, 0, 0.25, 0.5, 0.75, 0][lvl];
+        const refund = [0, 0, 0.2, 0.35, 0.5, 0.2][lvl];
         if (refund && this.rnd() < refund) { this.energy += t.tier; out.refund = true; ev.push({ t: 'refund', id }); }
         break;
       }
@@ -423,10 +440,19 @@
         break;
       }
       case 'line': {
-        const d = params.dirs || [];
-        const plan = [[null], [d[0] || null], [d[0] || null, null], [d[0] || null, d[1] || null], [d[0] || null, d[1] || null, null]][lvl - 1];
-        if (lvl === 1) plan[0] = null;
-        this.lineBlasts = this.lineBlasts.concat(plan);
+        // Goes off now on squares the player picks: L1 1 each side (random way), L2 you pick the way,
+        // L3 2 each side, L4 two blasts (1 each side), L5 two blasts (2 each side).
+        const L = Game.LINE_LEVELS[lvl], shots = L.shots, reach = L.reach;
+        (params.blasts || []).slice(0, shots).forEach(b => {
+          const card = this.cards[b.card], x = card && card.cells[b.i];
+          if (!x) return;
+          const dir = !L.choose || DIR_KEYS.indexOf(b.dir) < 0 ? pick(DIR_KEYS, this.rnd) : b.dir;
+          ev.push({ t: 'lineblast', card: card.id, i: x.i, dir });
+          if (L.self !== false) this.daub(card.id, x.i, 'line', ev);
+          DIRS[dir].forEach(([dr, dc]) => {
+            for (let k = 1; k <= reach; k++) { const y = this.at(card, x.r + dr * k, x.c + dc * k); if (y) this.daub(card.id, y.i, 'line', ev); }
+          });
+        });
         break;
       }
       case 'chain': {
@@ -443,13 +469,26 @@
       case 'bomb': {
         const card = this.cards[params.card || 0];
         const pattern = lvl === 1 ? 'rand' : lvl === 2 ? 'choose' : 'all';
-        const shrapnel = lvl === 4 ? 3 : lvl === 5 ? 5 : 0;
-        const spots = sample(card.cells.filter(x => !x.marked && !x.bomb), 2, this.rnd);
-        spots.forEach(x => { x.bomb = { pattern, shrapnel }; ev.push({ t: 'bombset', card: card.id, i: x.i }); });
+        const shrapnel = [0, 0, 0, 1, 2, 4][lvl];
+        const fuse = this.ballsUsed + BOMB_FUSE;
+        const spots = sample(card.cells.filter(x => !x.marked && !x.bomb), Game.BOMBS_PER_USE, this.rnd);
+        spots.forEach(x => { x.bomb = { pattern, shrapnel, fuse }; ev.push({ t: 'bombset', card: card.id, i: x.i }); });
         break;
       }
     }
     return out;
+  };
+
+  /** Peek: send one of the peeked balls to the bottom of the pile. */
+  Game.prototype.bury = function (num) {
+    if (!this.buryLeft) return false;
+    const k = this.pool.indexOf(num);
+    if (k < 0 || this.peekShown.indexOf(num) < 0) return false;
+    this.pool.splice(k, 1);
+    this.pool.unshift(num); // pool is drawn from the end, so index 0 is the bottom
+    this.buryLeft--;
+    this.peekShown = this.peekShown.filter(n => n !== num);
+    return true;
   };
 
   /** Ends the game and returns a summary. */
@@ -478,6 +517,12 @@
   };
 
   Game.DIR_KEYS = DIR_KEYS;
+  Game.BOMBS_PER_USE = 1;
+  // Line Blast per level: blasts per use, squares each side, whether the player picks the direction
+  Game.LINE_LEVELS = [null,
+    { shots: 1, reach: 1, choose: false, self: false }, { shots: 1, reach: 2, choose: false, self: false },
+    { shots: 1, reach: 3, choose: false, self: false }, { shots: 2, reach: 2, choose: false, self: false },
+    { shots: 2, reach: 3, choose: false, self: false }];
   const api = { Game, shuffle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.UBEngine = api;
