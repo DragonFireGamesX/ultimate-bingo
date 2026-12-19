@@ -1,0 +1,6482 @@
+{
+ "games": 100000,
+ "when": "2026-12-19T09:57:42.279Z",
+ "results": [
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {},
+   "label": "none",
+   "tlevel": 0,
+   "seed": 1,
+   "bingos": 0.84105,
+   "se": 0.003236023636347547,
+   "coins": 58.7036,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.53019
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 3
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 3,
+   "seed": 5,
+   "bingos": 0.8428,
+   "se": 0.003246364366487533,
+   "coins": 63.7858,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.5295
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "magnet": 2
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 2,
+   "seed": 9,
+   "bingos": 0.84677,
+   "se": 0.0032478463127124718,
+   "coins": 61.994,
+   "blackouts": 0,
+   "uses": 0.29224,
+   "anyBingo": 0.53296
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "golden": 1
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 1,
+   "seed": 13,
+   "bingos": 0.84241,
+   "se": 0.0032301012242652704,
+   "coins": 86.5262,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.53092
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "golden": 5
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 5,
+   "seed": 17,
+   "bingos": 0.84484,
+   "se": 0.003242383959989933,
+   "coins": 197.5348,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.53108
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "patience": 4
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 4,
+   "seed": 21,
+   "bingos": 0.84384,
+   "se": 0.003252220863348613,
+   "coins": 58.8819,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.53015
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "midas": 3
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 3,
+   "seed": 25,
+   "bingos": 0.84414,
+   "se": 0.003243343429857529,
+   "coins": 92.3456,
+   "blackouts": 0,
+   "uses": 0.96579,
+   "anyBingo": 0.53029
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "extra": 2
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 2,
+   "seed": 29,
+   "bingos": 0.99856,
+   "se": 0.0035547403933339494,
+   "coins": 67.2636,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.58781
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "peek": 1
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 1,
+   "seed": 33,
+   "bingos": 0.84561,
+   "se": 0.0032492671910755505,
+   "coins": 58.9532,
+   "blackouts": 0,
+   "uses": 0.96668,
+   "anyBingo": 0.53199
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "peek": 5
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 5,
+   "seed": 37,
+   "bingos": 0.84072,
+   "se": 0.003229504422663019,
+   "coins": 58.7181,
+   "blackouts": 0,
+   "uses": 0.97562,
+   "anyBingo": 0.52984
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "wild": 4
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 4,
+   "seed": 41,
+   "bingos": 2.56778,
+   "se": 0.005385374519566861,
+   "coins": 149.5793,
+   "blackouts": 0.00001,
+   "uses": 0.9648,
+   "anyBingo": 0.90369
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "redraw": 3
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 3,
+   "seed": 45,
+   "bingos": 0.99491,
+   "se": 0.0035432528725734495,
+   "coins": 67.0035,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.58765
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "sleight": 2
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 2,
+   "seed": 49,
+   "bingos": 1.35741,
+   "se": 0.005245558208522712,
+   "coins": 84.9771,
+   "blackouts": 0.00002,
+   "uses": 0.37031,
+   "anyBingo": 0.57164
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "bomb": 1
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 1,
+   "seed": 53,
+   "bingos": 0.84107,
+   "se": 0.003240727163924788,
+   "coins": 58.7304,
+   "blackouts": 0,
+   "uses": 0.00133,
+   "anyBingo": 0.52995
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "bomb": 5
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 5,
+   "seed": 57,
+   "bingos": 0.84762,
+   "se": 0.0032644147034345985,
+   "coins": 59.1061,
+   "blackouts": 0.00008,
+   "uses": 0.00132,
+   "anyBingo": 0.53131
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "lightning": 4
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 4,
+   "seed": 61,
+   "bingos": 0.84928,
+   "se": 0.0034841978726817455,
+   "coins": 59.8562,
+   "blackouts": 0.00138,
+   "uses": 0.00138,
+   "anyBingo": 0.5292
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "line": 3
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 3,
+   "seed": 65,
+   "bingos": 0.92664,
+   "se": 0.0037222013787542446,
+   "coins": 63.162,
+   "blackouts": 0,
+   "uses": 0.29235,
+   "anyBingo": 0.53679
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "chain": 2
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 2,
+   "seed": 69,
+   "bingos": 0.96273,
+   "se": 0.004196356690153972,
+   "coins": 64.8604,
+   "blackouts": 0,
+   "uses": 0.28958,
+   "anyBingo": 0.52786
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "meteor": 1
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 1,
+   "seed": 73,
+   "bingos": 1.41604,
+   "se": 0.006637432273402118,
+   "coins": 91.7717,
+   "blackouts": 0.00674,
+   "uses": 0,
+   "anyBingo": 0.58719
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "meteor": 5
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 5,
+   "seed": 77,
+   "bingos": 2.3919,
+   "se": 0.009522769759896538,
+   "coins": 149.0673,
+   "blackouts": 0.02059,
+   "uses": 0,
+   "anyBingo": 0.66927
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "bomb",
+    "lightning",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: bomb+lightning+line+chain",
+   "tlevel": 5,
+   "seed": 81,
+   "bingos": 3.58612,
+   "se": 0.010455402118330981,
+   "coins": 408.1866,
+   "blackouts": 0.03153,
+   "uses": 0.45002,
+   "anyBingo": 0.83959
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 2
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 2,
+   "seed": 85,
+   "bingos": 1.68103,
+   "se": 0.004608001887043885,
+   "coins": 124.1134,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77665
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "magnet": 1
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 1,
+   "seed": 89,
+   "bingos": 1.68293,
+   "se": 0.0046262691394902645,
+   "coins": 143.6871,
+   "blackouts": 0,
+   "uses": 1.17218,
+   "anyBingo": 0.77501
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "magnet": 5
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 5,
+   "seed": 93,
+   "bingos": 1.68811,
+   "se": 0.004590113972332277,
+   "coins": 175.54528,
+   "blackouts": 0,
+   "uses": 1.17473,
+   "anyBingo": 0.78001
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "golden": 4
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 4,
+   "seed": 97,
+   "bingos": 1.68407,
+   "se": 0.004619586816047514,
+   "coins": 339.9533,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77459
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "patience": 3
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 3,
+   "seed": 101,
+   "bingos": 1.68558,
+   "se": 0.004591709990406624,
+   "coins": 165.0011,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77724
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "midas": 2
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 2,
+   "seed": 105,
+   "bingos": 1.6893,
+   "se": 0.004650769301954248,
+   "coins": 230.3541,
+   "blackouts": 0,
+   "uses": 2.1663,
+   "anyBingo": 0.77593
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "extra": 1
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 1,
+   "seed": 109,
+   "bingos": 1.82841,
+   "se": 0.004844467846833127,
+   "coins": 125.3216,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.80025
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "extra": 5
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 5,
+   "seed": 113,
+   "bingos": 2.52013,
+   "se": 0.005717652300638786,
+   "coins": 162.3282,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.88927
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "peek": 4
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 4,
+   "seed": 117,
+   "bingos": 1.68573,
+   "se": 0.004619983081246078,
+   "coins": 117.5703,
+   "blackouts": 0,
+   "uses": 2.30313,
+   "anyBingo": 0.77675
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "wild": 3
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 3,
+   "seed": 121,
+   "bingos": 3.99387,
+   "se": 0.007671631132360316,
+   "coins": 239.9852,
+   "blackouts": 0.00047,
+   "uses": 1.9868,
+   "anyBingo": 0.96626
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "redraw": 2
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 2,
+   "seed": 125,
+   "bingos": 1.91309,
+   "se": 0.004947339337361042,
+   "coins": 129.9273,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.81711
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "sleight": 1
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 1,
+   "seed": 129,
+   "bingos": 2.68579,
+   "se": 0.005910027136908933,
+   "coins": 168.653,
+   "blackouts": 0,
+   "uses": 1.14059,
+   "anyBingo": 0.95378
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "sleight": 5
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 5,
+   "seed": 133,
+   "bingos": 3.52241,
+   "se": 0.006946940183922705,
+   "coins": 211.307,
+   "blackouts": 0.00003,
+   "uses": 1.10998,
+   "anyBingo": 0.99973
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "bomb": 4
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 4,
+   "seed": 137,
+   "bingos": 3.3416,
+   "se": 0.010230185452864478,
+   "coins": 204.9103,
+   "blackouts": 0.0025,
+   "uses": 0.99156,
+   "anyBingo": 0.8349
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "lightning": 3
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 3,
+   "seed": 141,
+   "bingos": 3.09884,
+   "se": 0.006122949170456995,
+   "coins": 192.9974,
+   "blackouts": 0.00001,
+   "uses": 0.99124,
+   "anyBingo": 0.94033
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "line": 2
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 2,
+   "seed": 145,
+   "bingos": 1.99279,
+   "se": 0.005115699381218564,
+   "coins": 133.9067,
+   "blackouts": 0,
+   "uses": 1.1443,
+   "anyBingo": 0.82919
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "chain": 1
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 1,
+   "seed": 149,
+   "bingos": 2.21171,
+   "se": 0.005706074724274121,
+   "coins": 144.4835,
+   "blackouts": 0.00001,
+   "uses": 1.16102,
+   "anyBingo": 0.81411
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "chain": 5
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 5,
+   "seed": 153,
+   "bingos": 3.57264,
+   "se": 0.00804979715918358,
+   "coins": 215.0004,
+   "blackouts": 0.00033,
+   "uses": 1.10585,
+   "anyBingo": 0.91049
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "meteor": 4
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 4,
+   "seed": 157,
+   "bingos": 4.29411,
+   "se": 0.012509096413370554,
+   "coins": 271.0134,
+   "blackouts": 0.03745,
+   "uses": 0,
+   "anyBingo": 0.8768
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "peek",
+    "midas",
+    "magnet",
+    "wild"
+   ],
+   "label": "ALL L5: peek+midas+magnet+wild",
+   "tlevel": 5,
+   "seed": 161,
+   "bingos": 6.71915,
+   "se": 0.014286557765081136,
+   "coins": 950.1986,
+   "blackouts": 0.06611,
+   "uses": 2.27671,
+   "anyBingo": 0.97197
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 1
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 1,
+   "seed": 165,
+   "bingos": 3.3739,
+   "se": 0.0066216152032566805,
+   "coins": 242.0066,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94867
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 5
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 5,
+   "seed": 169,
+   "bingos": 3.37679,
+   "se": 0.006634997585455476,
+   "coins": 268.9521,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94843
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "magnet": 4
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 4,
+   "seed": 173,
+   "bingos": 3.3524,
+   "se": 0.006594538831487764,
+   "coins": 340.98852,
+   "blackouts": 0,
+   "uses": 3.05352,
+   "anyBingo": 0.94704
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "golden": 3
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 3,
+   "seed": 177,
+   "bingos": 3.36959,
+   "se": 0.006617411300425567,
+   "coins": 568.5266,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.9477
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "patience": 2
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 2,
+   "seed": 181,
+   "bingos": 3.38536,
+   "se": 0.006631830569608967,
+   "coins": 442.5646,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.9492
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "midas": 1
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 1,
+   "seed": 185,
+   "bingos": 3.36629,
+   "se": 0.006627549800567326,
+   "coins": 462.2248,
+   "blackouts": 0,
+   "uses": 4.88672,
+   "anyBingo": 0.94689
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "midas": 5
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 5,
+   "seed": 189,
+   "bingos": 3.37076,
+   "se": 0.0065997250112409984,
+   "coins": 626.1188,
+   "blackouts": 0,
+   "uses": 4.88984,
+   "anyBingo": 0.94864
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "extra": 4
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 4,
+   "seed": 193,
+   "bingos": 4.65092,
+   "se": 0.007888537984696532,
+   "coins": 304.0168,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.98244
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "peek": 3
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 3,
+   "seed": 197,
+   "bingos": 3.36585,
+   "se": 0.006606060685083054,
+   "coins": 234.8904,
+   "blackouts": 0,
+   "uses": 4.88921,
+   "anyBingo": 0.94857
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "wild": 2
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 2,
+   "seed": 201,
+   "bingos": 7.02785,
+   "se": 0.01081551403193579,
+   "coins": 428.9734,
+   "blackouts": 0.00005,
+   "uses": 4.43216,
+   "anyBingo": 0.9963
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "redraw": 1
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 1,
+   "seed": 205,
+   "bingos": 3.65133,
+   "se": 0.0069264559704801405,
+   "coins": 250.346,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.95827
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "redraw": 5
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 5,
+   "seed": 209,
+   "bingos": 4.3115,
+   "se": 0.007563945894835581,
+   "coins": 285.8506,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.97617
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "sleight": 4
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 4,
+   "seed": 213,
+   "bingos": 12.81263,
+   "se": 0.015559930103666915,
+   "coins": 748.9833,
+   "blackouts": 0.06505,
+   "uses": 10.5898,
+   "anyBingo": 1
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "bomb": 3
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 3,
+   "seed": 217,
+   "bingos": 5.50594,
+   "se": 0.010308193205601068,
+   "coins": 348.4274,
+   "blackouts": 0.0057,
+   "uses": 2.02856,
+   "anyBingo": 0.97774
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "lightning": 2
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 2,
+   "seed": 221,
+   "bingos": 5.31463,
+   "se": 0.008422611212147926,
+   "coins": 339.2885,
+   "blackouts": 0.00002,
+   "uses": 2.00616,
+   "anyBingo": 0.99089
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "line": 1
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 1,
+   "seed": 225,
+   "bingos": 4.03092,
+   "se": 0.007258335865472197,
+   "coins": 270.4164,
+   "blackouts": 0,
+   "uses": 3.01609,
+   "anyBingo": 0.9709
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "line": 5
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 5,
+   "seed": 229,
+   "bingos": 5.75106,
+   "se": 0.008760781287305374,
+   "coins": 360.9126,
+   "blackouts": 0.00002,
+   "uses": 2.95116,
+   "anyBingo": 0.99253
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "chain": 4
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 4,
+   "seed": 233,
+   "bingos": 7.66611,
+   "se": 0.012151455660907466,
+   "coins": 456.291,
+   "blackouts": 0.0007,
+   "uses": 2.99105,
+   "anyBingo": 0.99197
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "meteor": 3
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 3,
+   "seed": 237,
+   "bingos": 7.63506,
+   "se": 0.016436021050242056,
+   "coins": 485.4241,
+   "blackouts": 0.05991,
+   "uses": 0,
+   "anyBingo": 0.98091
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "sleight",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: wild+sleight+line+chain",
+   "tlevel": 5,
+   "seed": 241,
+   "bingos": 23.64186,
+   "se": 0.02396034134573212,
+   "coins": 2295.2088,
+   "blackouts": 0.25886,
+   "uses": 4.06824,
+   "anyBingo": 1
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {},
+   "label": "none (no corners)",
+   "tlevel": 0,
+   "noCorners": true,
+   "seed": 245,
+   "bingos": 0.15,
+   "se": 0.0026972207918522354,
+   "coins": 514.4878,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.1412
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 4
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 4,
+   "seed": 249,
+   "bingos": 0.3489,
+   "se": 0.003999179853419949,
+   "coins": 932.0651,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3061
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "magnet": 3
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 3,
+   "seed": 253,
+   "bingos": 0.3522,
+   "se": 0.0040395244769650795,
+   "coins": 970.0906,
+   "blackouts": 0,
+   "uses": 7.0299,
+   "anyBingo": 0.3071
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "golden": 2
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 2,
+   "seed": 257,
+   "bingos": 0.35655,
+   "se": 0.004057844855954945,
+   "coins": 994.15475,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.31015
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "patience": 1
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 1,
+   "seed": 261,
+   "bingos": 0.3533,
+   "se": 0.004016709536424062,
+   "coins": 2807.52145,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3092
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "patience": 5
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 5,
+   "seed": 265,
+   "bingos": 0.35665,
+   "se": 0.004047534913376288,
+   "coins": 3073.50975,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.311
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "midas": 4
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 4,
+   "seed": 269,
+   "bingos": 0.3564,
+   "se": 0.004030998883651544,
+   "coins": 3001.9182,
+   "blackouts": 0,
+   "uses": 10.8303,
+   "anyBingo": 0.3116
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "extra": 3
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 3,
+   "seed": 273,
+   "bingos": 0.3932,
+   "se": 0.0042743055576315555,
+   "coins": 1012.41965,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.33515
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "peek": 2
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 2,
+   "seed": 277,
+   "bingos": 0.35565,
+   "se": 0.004007886459843891,
+   "coins": 925.47215,
+   "blackouts": 0,
+   "uses": 10.83375,
+   "anyBingo": 0.31245
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "wild": 1
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 1,
+   "seed": 281,
+   "bingos": 0.8015,
+   "se": 0.006228955570559162,
+   "coins": 1917.62105,
+   "blackouts": 0,
+   "uses": 9.9405,
+   "anyBingo": 0.5583
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "wild": 5
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 5,
+   "seed": 285,
+   "bingos": 3.1341,
+   "se": 0.014792425747658834,
+   "coins": 6803.86705,
+   "blackouts": 0,
+   "uses": 8.4325,
+   "anyBingo": 0.92635
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "redraw": 4
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 4,
+   "seed": 289,
+   "bingos": 0.38385,
+   "se": 0.004197673030977997,
+   "coins": 991.465,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3311
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "sleight": 3
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 3,
+   "seed": 293,
+   "bingos": 3.58085,
+   "se": 0.009582701282780345,
+   "coins": 7466.67385,
+   "blackouts": 0,
+   "uses": 13.32435,
+   "anyBingo": 0.9983
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "bomb": 2
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 2,
+   "seed": 297,
+   "bingos": 0.6907,
+   "se": 0.005884018652247799,
+   "coins": 1671.711,
+   "blackouts": 0,
+   "uses": 4.9946,
+   "anyBingo": 0.50055
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "lightning": 1
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 1,
+   "seed": 301,
+   "bingos": 0.66355,
+   "se": 0.005649121159525612,
+   "coins": 1616.4183,
+   "blackouts": 0,
+   "uses": 4.9548,
+   "anyBingo": 0.49255
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "lightning": 5
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 5,
+   "seed": 305,
+   "bingos": 1.4579,
+   "se": 0.009386766189694938,
+   "coins": 3310.1009,
+   "blackouts": 0,
+   "uses": 4.44465,
+   "anyBingo": 0.72545
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "line": 4
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 4,
+   "seed": 309,
+   "bingos": 0.677,
+   "se": 0.005757477746374709,
+   "coins": 1645.01115,
+   "blackouts": 0,
+   "uses": 6.59235,
+   "anyBingo": 0.4967
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "chain": 3
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 3,
+   "seed": 313,
+   "bingos": 2.14765,
+   "se": 0.010363275248443417,
+   "coins": 4612.21685,
+   "blackouts": 0,
+   "uses": 6.81915,
+   "anyBingo": 0.8818
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "meteor": 2
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 2,
+   "seed": 317,
+   "bingos": 1.086,
+   "se": 0.009094514830379903,
+   "coins": 2525.40515,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.59355
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "lightning",
+    "bomb",
+    "chain"
+   ],
+   "label": "ALL L5: wild+lightning+bomb+chain",
+   "tlevel": 5,
+   "seed": 321,
+   "bingos": 7.40435,
+   "se": 0.027100416119960228,
+   "coins": 15820.12295,
+   "blackouts": 0.0001,
+   "uses": 7.40865,
+   "anyBingo": 0.9941
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {},
+   "label": "none (no corners)",
+   "tlevel": 0,
+   "noCorners": true,
+   "seed": 2,
+   "bingos": 0.75463,
+   "se": 0.002886561212065318,
+   "coins": 54.4127,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.51319
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 4
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 4,
+   "seed": 6,
+   "bingos": 0.84067,
+   "se": 0.0032446324153900703,
+   "coins": 65.3201,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52839
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "magnet": 3
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 3,
+   "seed": 10,
+   "bingos": 0.8367,
+   "se": 0.0032232795566006995,
+   "coins": 61.97278,
+   "blackouts": 0,
+   "uses": 0.28984,
+   "anyBingo": 0.5281
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "golden": 2
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 2,
+   "seed": 14,
+   "bingos": 0.8412,
+   "se": 0.003250665408804788,
+   "coins": 114.4267,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52852
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "patience": 1
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 1,
+   "seed": 18,
+   "bingos": 0.83929,
+   "se": 0.003223976265266232,
+   "coins": 58.5775,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52896
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "patience": 5
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 5,
+   "seed": 22,
+   "bingos": 0.83681,
+   "se": 0.003244285782572183,
+   "coins": 58.4548,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52704
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "midas": 4
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 4,
+   "seed": 26,
+   "bingos": 0.84465,
+   "se": 0.0032568948056392612,
+   "coins": 92.7386,
+   "blackouts": 0,
+   "uses": 0.96621,
+   "anyBingo": 0.52809
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "extra": 3
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 3,
+   "seed": 30,
+   "bingos": 1.07124,
+   "se": 0.003688041299118002,
+   "coins": 71.1673,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.61328
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "peek": 2
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 2,
+   "seed": 34,
+   "bingos": 0.84642,
+   "se": 0.0032416865727580763,
+   "coins": 58.9806,
+   "blackouts": 0,
+   "uses": 0.96633,
+   "anyBingo": 0.53109
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "wild": 1
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 1,
+   "seed": 38,
+   "bingos": 1.34069,
+   "se": 0.004061305607683322,
+   "coins": 85.5947,
+   "blackouts": 0.00014,
+   "uses": 0.96571,
+   "anyBingo": 0.70255
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "wild": 5
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 5,
+   "seed": 42,
+   "bingos": 3.13744,
+   "se": 0.005796110977543479,
+   "coins": 179.0588,
+   "blackouts": 0.00003,
+   "uses": 0.96457,
+   "anyBingo": 0.93902
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "redraw": 4
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 4,
+   "seed": 46,
+   "bingos": 1.03918,
+   "se": 0.0036182660593162574,
+   "coins": 69.3842,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.60263
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "sleight": 3
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 3,
+   "seed": 50,
+   "bingos": 1.56307,
+   "se": 0.006420640291357241,
+   "coins": 95.8394,
+   "blackouts": 0.00076,
+   "uses": 0.52092,
+   "anyBingo": 0.57621
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "bomb": 2
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 2,
+   "seed": 54,
+   "bingos": 0.83824,
+   "se": 0.0032268462969283185,
+   "coins": 58.5707,
+   "blackouts": 0,
+   "uses": 0.00135,
+   "anyBingo": 0.52895
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "lightning": 1
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 1,
+   "seed": 58,
+   "bingos": 0.84908,
+   "se": 0.003384439619198428,
+   "coins": 59.1573,
+   "blackouts": 0.00004,
+   "uses": 0.00124,
+   "anyBingo": 0.52898
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "lightning": 5
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 5,
+   "seed": 62,
+   "bingos": 0.86013,
+   "se": 0.0035321188868722977,
+   "coins": 60.4554,
+   "blackouts": 0.00147,
+   "uses": 0.00147,
+   "anyBingo": 0.531
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "line": 4
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 4,
+   "seed": 66,
+   "bingos": 0.92509,
+   "se": 0.0037558733896392196,
+   "coins": 62.999,
+   "blackouts": 0,
+   "uses": 0.29157,
+   "anyBingo": 0.53395
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "chain": 3
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 3,
+   "seed": 70,
+   "bingos": 1.0004,
+   "se": 0.004442409076165769,
+   "coins": 66.877,
+   "blackouts": 0.00001,
+   "uses": 0.29247,
+   "anyBingo": 0.53175
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "meteor": 2
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 2,
+   "seed": 74,
+   "bingos": 1.68527,
+   "se": 0.0076765194112305875,
+   "coins": 107.5337,
+   "blackouts": 0.01047,
+   "uses": 0,
+   "anyBingo": 0.60755
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "lightning",
+    "bomb",
+    "chain"
+   ],
+   "label": "ALL L5: wild+lightning+bomb+chain",
+   "tlevel": 5,
+   "seed": 78,
+   "bingos": 5.93361,
+   "se": 0.011386897017142118,
+   "coins": 605.5687,
+   "blackouts": 0.12566,
+   "uses": 0.87555,
+   "anyBingo": 0.99
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {},
+   "label": "none",
+   "tlevel": 0,
+   "seed": 82,
+   "bingos": 1.68507,
+   "se": 0.004617368401048372,
+   "coins": 117.6165,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77616
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 3
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 3,
+   "seed": 86,
+   "bingos": 1.68313,
+   "se": 0.0046177303982584345,
+   "coins": 127.4985,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77613
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "magnet": 2
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 2,
+   "seed": 90,
+   "bingos": 1.6942,
+   "se": 0.004624571720711012,
+   "coins": 152.14604,
+   "blackouts": 0,
+   "uses": 1.17313,
+   "anyBingo": 0.77988
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "golden": 1
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 1,
+   "seed": 94,
+   "bingos": 1.6899,
+   "se": 0.00461024727102571,
+   "coins": 173.6846,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77767
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "golden": 5
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 5,
+   "seed": 98,
+   "bingos": 1.67756,
+   "se": 0.0046079848593501265,
+   "coins": 394.5908,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77462
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "patience": 4
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 4,
+   "seed": 102,
+   "bingos": 1.68932,
+   "se": 0.0046292309702584515,
+   "coins": 167.4516,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77696
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "midas": 3
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 3,
+   "seed": 106,
+   "bingos": 1.68594,
+   "se": 0.004625371678470823,
+   "coins": 245.2317,
+   "blackouts": 0,
+   "uses": 2.16384,
+   "anyBingo": 0.77618
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "extra": 2
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 2,
+   "seed": 110,
+   "bingos": 1.98044,
+   "se": 0.005018622725808347,
+   "coins": 133.5405,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.82723
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "peek": 1
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 1,
+   "seed": 114,
+   "bingos": 1.68336,
+   "se": 0.004595170410768245,
+   "coins": 117.4974,
+   "blackouts": 0,
+   "uses": 2.16465,
+   "anyBingo": 0.7762
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "peek": 5
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 5,
+   "seed": 118,
+   "bingos": 1.69163,
+   "se": 0.004621534315679156,
+   "coins": 117.9059,
+   "blackouts": 0,
+   "uses": 2.51619,
+   "anyBingo": 0.78016
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "wild": 4
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 4,
+   "seed": 122,
+   "bingos": 4.82075,
+   "se": 0.008198865432180234,
+   "coins": 283.5309,
+   "blackouts": 0.00163,
+   "uses": 1.96899,
+   "anyBingo": 0.97725
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "redraw": 3
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 3,
+   "seed": 126,
+   "bingos": 1.97941,
+   "se": 0.005042822673761195,
+   "coins": 133.4755,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.82561
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "sleight": 2
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 2,
+   "seed": 130,
+   "bingos": 2.96273,
+   "se": 0.006401156885360645,
+   "coins": 182.7761,
+   "blackouts": 0.00005,
+   "uses": 1.49358,
+   "anyBingo": 0.96664
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "bomb": 1
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 1,
+   "seed": 134,
+   "bingos": 1.98671,
+   "se": 0.005369425831408793,
+   "coins": 133.3271,
+   "blackouts": 0,
+   "uses": 0.99158,
+   "anyBingo": 0.80606
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "bomb": 5
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 5,
+   "seed": 138,
+   "bingos": 4.30163,
+   "se": 0.01436626233336284,
+   "coins": 259.701,
+   "blackouts": 0.01341,
+   "uses": 0.99075,
+   "anyBingo": 0.83377
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "lightning": 4
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 4,
+   "seed": 142,
+   "bingos": 3.45971,
+   "se": 0.006404339712960268,
+   "coins": 211.9873,
+   "blackouts": 0.00002,
+   "uses": 0.99092,
+   "anyBingo": 0.95646
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "line": 3
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 3,
+   "seed": 146,
+   "bingos": 2.22196,
+   "se": 0.00541709678554851,
+   "coins": 146.0625,
+   "blackouts": 0,
+   "uses": 1.12149,
+   "anyBingo": 0.86217
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "chain": 2
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 2,
+   "seed": 150,
+   "bingos": 2.62152,
+   "se": 0.0064782813226966305,
+   "coins": 165.5652,
+   "blackouts": 0.00004,
+   "uses": 1.14444,
+   "anyBingo": 0.8509
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "meteor": 1
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 1,
+   "seed": 154,
+   "bingos": 2.80049,
+   "se": 0.009334112576940562,
+   "coins": 182.1649,
+   "blackouts": 0.01397,
+   "uses": 0,
+   "anyBingo": 0.82552
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "meteor": 5
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 5,
+   "seed": 158,
+   "bingos": 4.75433,
+   "se": 0.013244431377412921,
+   "coins": 298.861,
+   "blackouts": 0.04573,
+   "uses": 0,
+   "anyBingo": 0.89072
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "bomb",
+    "lightning",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: bomb+lightning+line+chain",
+   "tlevel": 5,
+   "seed": 162,
+   "bingos": 7.66429,
+   "se": 0.014456275037470752,
+   "coins": 856.2527,
+   "blackouts": 0.07271,
+   "uses": 1.23447,
+   "anyBingo": 0.98945
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 2
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 2,
+   "seed": 166,
+   "bingos": 3.372,
+   "se": 0.006628993890478403,
+   "coins": 248.5815,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94764
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "magnet": 1
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 1,
+   "seed": 170,
+   "bingos": 3.37049,
+   "se": 0.006643980102242931,
+   "coins": 288.4834,
+   "blackouts": 0,
+   "uses": 3.05351,
+   "anyBingo": 0.94787
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "magnet": 5
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 5,
+   "seed": 174,
+   "bingos": 3.36942,
+   "se": 0.00660772946147162,
+   "coins": 359.68086,
+   "blackouts": 0,
+   "uses": 3.05412,
+   "anyBingo": 0.94817
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "golden": 4
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 4,
+   "seed": 178,
+   "bingos": 3.36221,
+   "se": 0.0066041758879515,
+   "coins": 679.4254,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94718
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "patience": 3
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 3,
+   "seed": 182,
+   "bingos": 3.36396,
+   "se": 0.006620357330537377,
+   "coins": 461.3543,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94669
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "midas": 2
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 2,
+   "seed": 186,
+   "bingos": 3.36285,
+   "se": 0.006630392052887974,
+   "coins": 504.5586,
+   "blackouts": 0,
+   "uses": 4.88891,
+   "anyBingo": 0.94615
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "extra": 1
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 1,
+   "seed": 190,
+   "bingos": 3.65036,
+   "se": 0.00690878561716891,
+   "coins": 250.4095,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.95869
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "extra": 5
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 5,
+   "seed": 194,
+   "bingos": 5.04326,
+   "se": 0.0082024560787608,
+   "coins": 324.9441,
+   "blackouts": 0.00001,
+   "uses": 0,
+   "anyBingo": 0.98753
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "peek": 4
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 4,
+   "seed": 198,
+   "bingos": 3.36605,
+   "se": 0.006616069375014141,
+   "coins": 234.9107,
+   "blackouts": 0,
+   "uses": 5.60643,
+   "anyBingo": 0.94799
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "wild": 3
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 3,
+   "seed": 202,
+   "bingos": 8.47514,
+   "se": 0.012637136534990833,
+   "coins": 504.6332,
+   "blackouts": 0.00028,
+   "uses": 4.28065,
+   "anyBingo": 0.99848
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "redraw": 2
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 2,
+   "seed": 206,
+   "bingos": 3.81189,
+   "se": 0.0070854531456357814,
+   "coins": 259.0513,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.96336
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "sleight": 1
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 1,
+   "seed": 210,
+   "bingos": 6.21171,
+   "se": 0.007394179383745027,
+   "coins": 379.9007,
+   "blackouts": 0.00007,
+   "uses": 3.01286,
+   "anyBingo": 0.99998
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "sleight": 5
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 5,
+   "seed": 214,
+   "bingos": 8.75692,
+   "se": 0.00779859738260671,
+   "coins": 509.7665,
+   "blackouts": 0.0004,
+   "uses": 2.98112,
+   "anyBingo": 1
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "bomb": 4
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 4,
+   "seed": 218,
+   "bingos": 7.53655,
+   "se": 0.015361772064934434,
+   "coins": 460.5024,
+   "blackouts": 0.01613,
+   "uses": 2.01214,
+   "anyBingo": 0.98175
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "lightning": 3
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 3,
+   "seed": 222,
+   "bingos": 5.88408,
+   "se": 0.008777848571033793,
+   "coins": 369.4597,
+   "blackouts": 0.00002,
+   "uses": 2.00136,
+   "anyBingo": 0.99473
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "line": 2
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 2,
+   "seed": 226,
+   "bingos": 4.23861,
+   "se": 0.007415615461915483,
+   "coins": 281.0985,
+   "blackouts": 0,
+   "uses": 3.01234,
+   "anyBingo": 0.97675
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "chain": 1
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 1,
+   "seed": 230,
+   "bingos": 4.79846,
+   "se": 0.008693354719784531,
+   "coins": 308.1214,
+   "blackouts": 0.00002,
+   "uses": 3.0361,
+   "anyBingo": 0.9687
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "chain": 5
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 5,
+   "seed": 234,
+   "bingos": 8.41902,
+   "se": 0.0129602169116107,
+   "coins": 495.4898,
+   "blackouts": 0.00099,
+   "uses": 2.98032,
+   "anyBingo": 0.99548
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "meteor": 4
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 4,
+   "seed": 238,
+   "bingos": 8.51999,
+   "se": 0.017551649609053845,
+   "coins": 539.6721,
+   "blackouts": 0.07733,
+   "uses": 0,
+   "anyBingo": 0.98319
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "peek",
+    "midas",
+    "magnet",
+    "wild"
+   ],
+   "label": "ALL L5: peek+midas+magnet+wild",
+   "tlevel": 5,
+   "seed": 242,
+   "bingos": 13.29791,
+   "se": 0.020074112591071114,
+   "coins": 1975.0235,
+   "blackouts": 0.13477,
+   "uses": 4.98994,
+   "anyBingo": 0.99903
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 1
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 1,
+   "seed": 246,
+   "bingos": 0.34855,
+   "se": 0.004002267466699346,
+   "coins": 916.08625,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.30505
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 5
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 5,
+   "seed": 250,
+   "bingos": 0.356,
+   "se": 0.004051320772291427,
+   "coins": 951.39315,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.31015
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "magnet": 4
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 4,
+   "seed": 254,
+   "bingos": 0.35325,
+   "se": 0.003996651332678396,
+   "coins": 986.2812,
+   "blackouts": 0,
+   "uses": 7.0363,
+   "anyBingo": 0.3109
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "golden": 3
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 3,
+   "seed": 258,
+   "bingos": 0.3495,
+   "se": 0.00400593153960474,
+   "coins": 1013.8515,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.306
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "patience": 2
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 2,
+   "seed": 262,
+   "bingos": 0.3464,
+   "se": 0.004008160675422082,
+   "coins": 2917.5418,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.30245
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "midas": 1
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 1,
+   "seed": 266,
+   "bingos": 0.3469,
+   "se": 0.003983468275259638,
+   "coins": 2223.23335,
+   "blackouts": 0,
+   "uses": 10.8295,
+   "anyBingo": 0.30445
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "midas": 5
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 5,
+   "seed": 270,
+   "bingos": 0.3597,
+   "se": 0.004080538628661662,
+   "coins": 3258.46285,
+   "blackouts": 0,
+   "uses": 10.83795,
+   "anyBingo": 0.3125
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "extra": 4
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 4,
+   "seed": 274,
+   "bingos": 0.4097,
+   "se": 0.004376904785347746,
+   "coins": 1048.7546,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.345
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "peek": 3
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 3,
+   "seed": 278,
+   "bingos": 0.35745,
+   "se": 0.004050799288412103,
+   "coins": 929.45005,
+   "blackouts": 0,
+   "uses": 10.84155,
+   "anyBingo": 0.31185
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "wild": 2
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 2,
+   "seed": 282,
+   "bingos": 1.1917,
+   "se": 0.007819050805564574,
+   "coins": 2753.1293,
+   "blackouts": 0,
+   "uses": 9.53025,
+   "anyBingo": 0.6915
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "redraw": 1
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 1,
+   "seed": 286,
+   "bingos": 0.3654,
+   "se": 0.0041041615465281095,
+   "coins": 948.8615,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3175
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "redraw": 5
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 5,
+   "seed": 290,
+   "bingos": 0.3912,
+   "se": 0.0042359329550879345,
+   "coins": 1007.8126,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3359
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "sleight": 4
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 4,
+   "seed": 294,
+   "bingos": 6.17715,
+   "se": 0.01669006871990046,
+   "coins": 12746.27245,
+   "blackouts": 0,
+   "uses": 24.68965,
+   "anyBingo": 1
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "bomb": 3
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 3,
+   "seed": 298,
+   "bingos": 0.93185,
+   "se": 0.007073915385060809,
+   "coins": 2204.1627,
+   "blackouts": 0,
+   "uses": 4.9473,
+   "anyBingo": 0.5965
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "lightning": 2
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 2,
+   "seed": 302,
+   "bingos": 0.8271,
+   "se": 0.006257018419343194,
+   "coins": 1972.176,
+   "blackouts": 0,
+   "uses": 4.8959,
+   "anyBingo": 0.57355
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "line": 1
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 1,
+   "seed": 306,
+   "bingos": 0.46415,
+   "se": 0.004689961500375029,
+   "coins": 1179.7994,
+   "blackouts": 0,
+   "uses": 6.8688,
+   "anyBingo": 0.3796
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "line": 5
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 5,
+   "seed": 310,
+   "bingos": 0.8184,
+   "se": 0.006345161306066222,
+   "coins": 1960.1187,
+   "blackouts": 0,
+   "uses": 6.3127,
+   "anyBingo": 0.5641
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "chain": 4
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 4,
+   "seed": 314,
+   "bingos": 2.57455,
+   "se": 0.011685337602097766,
+   "coins": 5499.6896,
+   "blackouts": 0,
+   "uses": 6.7089,
+   "anyBingo": 0.9178
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "meteor": 3
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 3,
+   "seed": 318,
+   "bingos": 1.38925,
+   "se": 0.0106000812202077,
+   "coins": 3170.6418,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.66525
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "sleight",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: wild+sleight+line+chain",
+   "tlevel": 5,
+   "seed": 322,
+   "bingos": 7.3954,
+   "se": 0.027310033723889827,
+   "coins": 15802.3892,
+   "blackouts": 0.0001,
+   "uses": 7.40385,
+   "anyBingo": 0.9929
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 1
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 1,
+   "seed": 3,
+   "bingos": 0.83687,
+   "se": 0.0032180096381148396,
+   "coins": 60.158,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52928
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 5
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 5,
+   "seed": 7,
+   "bingos": 0.84328,
+   "se": 0.003236694056595402,
+   "coins": 67.1676,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.53164
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "magnet": 4
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 4,
+   "seed": 11,
+   "bingos": 0.84306,
+   "se": 0.003240107770429866,
+   "coins": 62.8474,
+   "blackouts": 0,
+   "uses": 0.29246,
+   "anyBingo": 0.52991
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "golden": 3
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 3,
+   "seed": 15,
+   "bingos": 0.8438,
+   "se": 0.0032469702185268044,
+   "coins": 142.6158,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52892
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "patience": 2
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 2,
+   "seed": 19,
+   "bingos": 0.83967,
+   "se": 0.003237134984982863,
+   "coins": 58.6221,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52929
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "midas": 1
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 1,
+   "seed": 23,
+   "bingos": 0.83752,
+   "se": 0.003254044021828838,
+   "coins": 89.7958,
+   "blackouts": 0,
+   "uses": 0.96502,
+   "anyBingo": 0.52522
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "midas": 5
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 5,
+   "seed": 27,
+   "bingos": 0.83792,
+   "se": 0.003247937920589,
+   "coins": 92.3346,
+   "blackouts": 0,
+   "uses": 0.96653,
+   "anyBingo": 0.52704
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "extra": 4
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 4,
+   "seed": 31,
+   "bingos": 1.16584,
+   "se": 0.0038694664934587563,
+   "coins": 76.1346,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.64229
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "peek": 3
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 3,
+   "seed": 35,
+   "bingos": 0.84343,
+   "se": 0.0032506243017303613,
+   "coins": 58.8911,
+   "blackouts": 0,
+   "uses": 0.96579,
+   "anyBingo": 0.52885
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "wild": 2
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 2,
+   "seed": 39,
+   "bingos": 1.68128,
+   "se": 0.004487067596548998,
+   "coins": 103.4582,
+   "blackouts": 0.00005,
+   "uses": 0.96475,
+   "anyBingo": 0.78471
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "redraw": 1
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 1,
+   "seed": 43,
+   "bingos": 0.91821,
+   "se": 0.003401000435019084,
+   "coins": 62.8902,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.55939
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "redraw": 5
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 5,
+   "seed": 47,
+   "bingos": 1.07656,
+   "se": 0.0036998088685768617,
+   "coins": 71.4153,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.61439
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "sleight": 4
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 4,
+   "seed": 51,
+   "bingos": 1.91808,
+   "se": 0.008675487948006152,
+   "coins": 118.8838,
+   "blackouts": 0.01077,
+   "uses": 0.82085,
+   "anyBingo": 0.57382
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "bomb": 3
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 3,
+   "seed": 55,
+   "bingos": 0.83689,
+   "se": 0.0032388348644226987,
+   "coins": 58.5261,
+   "blackouts": 0.00003,
+   "uses": 0.0014,
+   "anyBingo": 0.5278
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "lightning": 2
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 2,
+   "seed": 59,
+   "bingos": 0.85879,
+   "se": 0.0035241590995583614,
+   "coins": 60.3808,
+   "blackouts": 0.00142,
+   "uses": 0.00142,
+   "anyBingo": 0.53109
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "line": 1
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 1,
+   "seed": 63,
+   "bingos": 0.88727,
+   "se": 0.003485687804580324,
+   "coins": 61.1364,
+   "blackouts": 0,
+   "uses": 0.29334,
+   "anyBingo": 0.53298
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "line": 5
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 5,
+   "seed": 67,
+   "bingos": 0.92728,
+   "se": 0.0038051436261986224,
+   "coins": 63.2139,
+   "blackouts": 0.00001,
+   "uses": 0.2904,
+   "anyBingo": 0.53345
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "chain": 4
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 4,
+   "seed": 71,
+   "bingos": 1.03666,
+   "se": 0.004678179180407694,
+   "coins": 68.9698,
+   "blackouts": 0.0003,
+   "uses": 0.29495,
+   "anyBingo": 0.53765
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "meteor": 3
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 3,
+   "seed": 75,
+   "bingos": 1.9077,
+   "se": 0.008333967068569446,
+   "coins": 120.3332,
+   "blackouts": 0.01301,
+   "uses": 0,
+   "anyBingo": 0.62736
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "sleight",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: wild+sleight+line+chain",
+   "tlevel": 5,
+   "seed": 79,
+   "bingos": 5.90842,
+   "se": 0.011358148222135513,
+   "coins": 603.1592,
+   "blackouts": 0.12404,
+   "uses": 0.87607,
+   "anyBingo": 0.98932
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {},
+   "label": "none (no corners)",
+   "tlevel": 0,
+   "noCorners": true,
+   "seed": 83,
+   "bingos": 1.49965,
+   "se": 0.00412150443103001,
+   "coins": 108.2949,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.7574
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 4
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 4,
+   "seed": 87,
+   "bingos": 1.68448,
+   "se": 0.0046047661499798226,
+   "coins": 130.8547,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77535
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "magnet": 3
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 3,
+   "seed": 91,
+   "bingos": 1.68836,
+   "se": 0.004622510692686389,
+   "coins": 159.7259,
+   "blackouts": 0,
+   "uses": 1.1759,
+   "anyBingo": 0.77648
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "golden": 2
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 2,
+   "seed": 95,
+   "bingos": 1.6861,
+   "se": 0.004626344982813106,
+   "coins": 228.6011,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77617
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "patience": 1
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 1,
+   "seed": 99,
+   "bingos": 1.6839,
+   "se": 0.004632732228393954,
+   "coins": 154.0067,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77496
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "patience": 5
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 5,
+   "seed": 103,
+   "bingos": 1.68367,
+   "se": 0.004626970208570615,
+   "coins": 168.5657,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77609
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "midas": 4
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 4,
+   "seed": 107,
+   "bingos": 1.68098,
+   "se": 0.004615112392564237,
+   "coins": 258.6837,
+   "blackouts": 0,
+   "uses": 2.16372,
+   "anyBingo": 0.77637
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "extra": 3
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 3,
+   "seed": 111,
+   "bingos": 2.14507,
+   "se": 0.005248680496181873,
+   "coins": 142.4163,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.84951
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "peek": 2
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 2,
+   "seed": 115,
+   "bingos": 1.67558,
+   "se": 0.004597773008316091,
+   "coins": 117.1224,
+   "blackouts": 0,
+   "uses": 2.16404,
+   "anyBingo": 0.77587
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "wild": 1
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 1,
+   "seed": 119,
+   "bingos": 2.70772,
+   "se": 0.006368337617934526,
+   "coins": 172.207,
+   "blackouts": 0,
+   "uses": 2.05011,
+   "anyBingo": 0.90302
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "wild": 5
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 5,
+   "seed": 123,
+   "bingos": 5.75269,
+   "se": 0.008606641484284097,
+   "coins": 332.8152,
+   "blackouts": 0.00373,
+   "uses": 1.95092,
+   "anyBingo": 0.98052
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "redraw": 4
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 4,
+   "seed": 127,
+   "bingos": 2.07071,
+   "se": 0.005154444776986169,
+   "coins": 138.4105,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.83973
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "sleight": 3
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 3,
+   "seed": 131,
+   "bingos": 3.5225,
+   "se": 0.007444698617136895,
+   "coins": 211.733,
+   "blackouts": 0.00069,
+   "uses": 2.19057,
+   "anyBingo": 0.9775
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "bomb": 2
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 2,
+   "seed": 135,
+   "bingos": 2.16575,
+   "se": 0.0057330767808394115,
+   "coins": 142.4973,
+   "blackouts": 0.00001,
+   "uses": 0.99156,
+   "anyBingo": 0.82167
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "lightning": 1
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 1,
+   "seed": 139,
+   "bingos": 2.45449,
+   "se": 0.0055246075334814525,
+   "coins": 158.8534,
+   "blackouts": 0,
+   "uses": 0.99068,
+   "anyBingo": 0.88881
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "lightning": 5
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 5,
+   "seed": 143,
+   "bingos": 3.88033,
+   "se": 0.006719307323749973,
+   "coins": 233.9927,
+   "blackouts": 0.00002,
+   "uses": 0.99222,
+   "anyBingo": 0.97065
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "line": 4
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 4,
+   "seed": 147,
+   "bingos": 2.27674,
+   "se": 0.00545601958610854,
+   "coins": 148.9797,
+   "blackouts": 0,
+   "uses": 1.11731,
+   "anyBingo": 0.87215
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "chain": 3
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 3,
+   "seed": 151,
+   "bingos": 2.95023,
+   "se": 0.007058833435561431,
+   "coins": 182.5505,
+   "blackouts": 0.00008,
+   "uses": 1.13181,
+   "anyBingo": 0.87522
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "meteor": 2
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 2,
+   "seed": 155,
+   "bingos": 3.31864,
+   "se": 0.010678196734655154,
+   "coins": 212.9219,
+   "blackouts": 0.02194,
+   "uses": 0,
+   "anyBingo": 0.84388
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "lightning",
+    "bomb",
+    "chain"
+   ],
+   "label": "ALL L5: wild+lightning+bomb+chain",
+   "tlevel": 5,
+   "seed": 159,
+   "bingos": 11.6413,
+   "se": 0.017479311860024698,
+   "coins": 1161.1478,
+   "blackouts": 0.17981,
+   "uses": 1.87017,
+   "anyBingo": 0.99935
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {},
+   "label": "none",
+   "tlevel": 0,
+   "seed": 163,
+   "bingos": 3.36247,
+   "se": 0.00661728456324798,
+   "coins": 234.7632,
+   "blackouts": 0.00001,
+   "uses": 0,
+   "anyBingo": 0.94736
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 3
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 3,
+   "seed": 167,
+   "bingos": 3.36353,
+   "se": 0.006628164104109072,
+   "coins": 254.8177,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94759
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "magnet": 2
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 2,
+   "seed": 171,
+   "bingos": 3.37225,
+   "se": 0.0066103857205914995,
+   "coins": 306.376,
+   "blackouts": 0,
+   "uses": 3.05452,
+   "anyBingo": 0.94808
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "golden": 1
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 1,
+   "seed": 175,
+   "bingos": 3.36307,
+   "se": 0.006604975529931962,
+   "coins": 346.0363,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94797
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "golden": 5
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 5,
+   "seed": 179,
+   "bingos": 3.37605,
+   "se": 0.006633292091789716,
+   "coins": 791.0123,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94739
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "patience": 4
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 4,
+   "seed": 183,
+   "bingos": 3.36745,
+   "se": 0.006613131253422996,
+   "coins": 473.9784,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94736
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "midas": 3
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 3,
+   "seed": 187,
+   "bingos": 3.36335,
+   "se": 0.006618721007490797,
+   "coins": 545.8706,
+   "blackouts": 0,
+   "uses": 4.8872,
+   "anyBingo": 0.94727
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "extra": 2
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 2,
+   "seed": 191,
+   "bingos": 3.9664,
+   "se": 0.007223552477832494,
+   "coins": 267.3802,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.96802
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "peek": 1
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 1,
+   "seed": 195,
+   "bingos": 3.35916,
+   "se": 0.006590071391419064,
+   "coins": 234.6586,
+   "blackouts": 0,
+   "uses": 4.88831,
+   "anyBingo": 0.94721
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "peek": 5
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 5,
+   "seed": 199,
+   "bingos": 3.35922,
+   "se": 0.006603181802434338,
+   "coins": 234.6703,
+   "blackouts": 0,
+   "uses": 6.67995,
+   "anyBingo": 0.94764
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "wild": 4
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 4,
+   "seed": 203,
+   "bingos": 9.91496,
+   "se": 0.014083099161193172,
+   "coins": 579.6724,
+   "blackouts": 0.0008,
+   "uses": 4.14358,
+   "anyBingo": 0.99921
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "redraw": 3
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 3,
+   "seed": 207,
+   "bingos": 3.96878,
+   "se": 0.007244201344247686,
+   "coins": 267.4235,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.96813
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "sleight": 2
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 2,
+   "seed": 211,
+   "bingos": 7.06857,
+   "se": 0.008168199406907247,
+   "coins": 423.5992,
+   "blackouts": 0.00018,
+   "uses": 3.99089,
+   "anyBingo": 0.99998
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "bomb": 1
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 1,
+   "seed": 215,
+   "bingos": 4.23654,
+   "se": 0.00800165534648925,
+   "coins": 280.4269,
+   "blackouts": 0.00018,
+   "uses": 2.03913,
+   "anyBingo": 0.96787
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "bomb": 5
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 5,
+   "seed": 219,
+   "bingos": 9.6019,
+   "se": 0.021296825207058445,
+   "coins": 577.7953,
+   "blackouts": 0.03663,
+   "uses": 2.00525,
+   "anyBingo": 0.98159
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "lightning": 4
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 4,
+   "seed": 223,
+   "bingos": 6.54819,
+   "se": 0.00911795905008352,
+   "coins": 404.3703,
+   "blackouts": 0.00011,
+   "uses": 1.99838,
+   "anyBingo": 0.99674
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "line": 3
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 3,
+   "seed": 227,
+   "bingos": 4.89194,
+   "se": 0.00797744510253753,
+   "coins": 315.8042,
+   "blackouts": 0,
+   "uses": 2.98193,
+   "anyBingo": 0.98591
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "chain": 2
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 2,
+   "seed": 231,
+   "bingos": 5.88748,
+   "se": 0.010007596739277615,
+   "coins": 364.1198,
+   "blackouts": 0.0001,
+   "uses": 3.01848,
+   "anyBingo": 0.98168
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "meteor": 1
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 1,
+   "seed": 235,
+   "bingos": 5.60541,
+   "se": 0.013260953484534965,
+   "coins": 365.5093,
+   "blackouts": 0.02983,
+   "uses": 0,
+   "anyBingo": 0.96798
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "meteor": 5
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 5,
+   "seed": 239,
+   "bingos": 9.44851,
+   "se": 0.018535670686516847,
+   "coins": 597.1998,
+   "blackouts": 0.09664,
+   "uses": 0,
+   "anyBingo": 0.98714
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "bomb",
+    "lightning",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: bomb+lightning+line+chain",
+   "tlevel": 5,
+   "seed": 243,
+   "bingos": 15.82629,
+   "se": 0.02000245355847627,
+   "coins": 1747.8002,
+   "blackouts": 0.14877,
+   "uses": 2.95751,
+   "anyBingo": 0.99995
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 2
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 2,
+   "seed": 247,
+   "bingos": 0.3479,
+   "se": 0.003985383231258946,
+   "coins": 920.31145,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.30535
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "magnet": 1
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 1,
+   "seed": 251,
+   "bingos": 0.35115,
+   "se": 0.0040382154319699185,
+   "coins": 940.67505,
+   "blackouts": 0,
+   "uses": 7.03355,
+   "anyBingo": 0.3048
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "magnet": 5
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 5,
+   "seed": 255,
+   "bingos": 0.3496,
+   "se": 0.0039929928625030125,
+   "coins": 992.5738,
+   "blackouts": 0,
+   "uses": 7.0364,
+   "anyBingo": 0.3071
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "golden": 4
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 4,
+   "seed": 259,
+   "bingos": 0.35755,
+   "se": 0.0040565255915623166,
+   "coins": 1064.22005,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3111
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "patience": 3
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 3,
+   "seed": 263,
+   "bingos": 0.3616,
+   "se": 0.0040733612655889,
+   "coins": 3016.1778,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.31525
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "midas": 2
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 2,
+   "seed": 267,
+   "bingos": 0.3561,
+   "se": 0.004039757356574773,
+   "coins": 2499.0468,
+   "blackouts": 0,
+   "uses": 10.83645,
+   "anyBingo": 0.31105
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "extra": 1
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 1,
+   "seed": 271,
+   "bingos": 0.36085,
+   "se": 0.004078218223072424,
+   "coins": 939.08865,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.31385
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "extra": 5
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 5,
+   "seed": 275,
+   "bingos": 0.41445,
+   "se": 0.004373678071714927,
+   "coins": 1062.43345,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.35085
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "peek": 4
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 4,
+   "seed": 279,
+   "bingos": 0.35545,
+   "se": 0.0040143822532240254,
+   "coins": 924.90595,
+   "blackouts": 0,
+   "uses": 11.6101,
+   "anyBingo": 0.31225
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "wild": 3
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 3,
+   "seed": 283,
+   "bingos": 1.6649,
+   "se": 0.009636928945468052,
+   "coins": 3752.505,
+   "blackouts": 0,
+   "uses": 9.1181,
+   "anyBingo": 0.79825
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "redraw": 2
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 2,
+   "seed": 287,
+   "bingos": 0.37035,
+   "se": 0.004118803694642414,
+   "coins": 960.40665,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.32145
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "sleight": 1
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 1,
+   "seed": 291,
+   "bingos": 2.07825,
+   "se": 0.005878889935608588,
+   "coins": 4413.1134,
+   "blackouts": 0,
+   "uses": 6.90325,
+   "anyBingo": 0.9812
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "sleight": 5
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 5,
+   "seed": 295,
+   "bingos": 3.64095,
+   "se": 0.00754961289570531,
+   "coins": 7587.62465,
+   "blackouts": 0,
+   "uses": 6.72315,
+   "anyBingo": 0.9997
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "bomb": 4
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 4,
+   "seed": 299,
+   "bingos": 2.64445,
+   "se": 0.018433168742107257,
+   "coins": 5776.7458,
+   "blackouts": 0,
+   "uses": 4.65735,
+   "anyBingo": 0.82595
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "lightning": 3
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 3,
+   "seed": 303,
+   "bingos": 1.0287,
+   "se": 0.007023447550882686,
+   "coins": 2404.18285,
+   "blackouts": 0,
+   "uses": 4.78535,
+   "anyBingo": 0.6502
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "line": 2
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 2,
+   "seed": 307,
+   "bingos": 0.5036,
+   "se": 0.004901974296138241,
+   "coins": 1261.3524,
+   "blackouts": 0,
+   "uses": 6.85285,
+   "anyBingo": 0.404
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "chain": 1
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 1,
+   "seed": 311,
+   "bingos": 1.1437,
+   "se": 0.007151399548340172,
+   "coins": 2534.69245,
+   "blackouts": 0,
+   "uses": 6.96895,
+   "anyBingo": 0.703
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "chain": 5
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 5,
+   "seed": 315,
+   "bingos": 2.9963,
+   "se": 0.012852405047305344,
+   "coins": 6377.66735,
+   "blackouts": 0,
+   "uses": 6.5729,
+   "anyBingo": 0.94235
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "meteor": 4
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 4,
+   "seed": 319,
+   "bingos": 1.73705,
+   "se": 0.012532572157183057,
+   "coins": 3902.66585,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.7272
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "peek",
+    "midas",
+    "magnet",
+    "wild"
+   ],
+   "label": "ALL L5: peek+midas+magnet+wild",
+   "tlevel": 5,
+   "seed": 323,
+   "bingos": 2.51235,
+   "se": 0.015198268778877413,
+   "coins": 7730.5951,
+   "blackouts": 0,
+   "uses": 9.2649,
+   "anyBingo": 0.83745
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 2
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 2,
+   "seed": 4,
+   "bingos": 0.84943,
+   "se": 0.0032554549222804487,
+   "coins": 62.4423,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.53167
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "magnet": 1
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 1,
+   "seed": 8,
+   "bingos": 0.84359,
+   "se": 0.003244943623393171,
+   "coins": 61.3019,
+   "blackouts": 0,
+   "uses": 0.29335,
+   "anyBingo": 0.53069
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "magnet": 5
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 5,
+   "seed": 12,
+   "bingos": 0.84642,
+   "se": 0.0032460640529724614,
+   "coins": 63.619,
+   "blackouts": 0,
+   "uses": 0.29424,
+   "anyBingo": 0.53161
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "golden": 4
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 4,
+   "seed": 16,
+   "bingos": 0.8407,
+   "se": 0.0032449399224022623,
+   "coins": 170.0009,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52872
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "patience": 3
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 3,
+   "seed": 20,
+   "bingos": 0.8432,
+   "se": 0.003244216022400481,
+   "coins": 58.8008,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.52994
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "midas": 2
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 2,
+   "seed": 24,
+   "bingos": 0.84316,
+   "se": 0.0032491556047687217,
+   "coins": 91.6496,
+   "blackouts": 0,
+   "uses": 0.96571,
+   "anyBingo": 0.52902
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "extra": 1
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 1,
+   "seed": 28,
+   "bingos": 0.91586,
+   "se": 0.0033959394287884468,
+   "coins": 62.8019,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.55837
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "extra": 5
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 5,
+   "seed": 32,
+   "bingos": 1.25634,
+   "se": 0.004032405987000813,
+   "coins": 81.0249,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.66852
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "peek": 4
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 4,
+   "seed": 36,
+   "bingos": 0.84003,
+   "se": 0.0032308816120371845,
+   "coins": 58.677,
+   "blackouts": 0,
+   "uses": 0.96751,
+   "anyBingo": 0.52907
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "wild": 3
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 3,
+   "seed": 40,
+   "bingos": 2.098,
+   "se": 0.00496211245338112,
+   "coins": 125.191,
+   "blackouts": 0,
+   "uses": 0.9654,
+   "anyBingo": 0.85399
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "redraw": 2
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 2,
+   "seed": 44,
+   "bingos": 0.95229,
+   "se": 0.003448265877075026,
+   "coins": 64.7762,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.57389
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "sleight": 1
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 1,
+   "seed": 48,
+   "bingos": 1.26441,
+   "se": 0.004662528661466866,
+   "coins": 80.1891,
+   "blackouts": 0,
+   "uses": 0.29179,
+   "anyBingo": 0.57379
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "sleight": 5
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 5,
+   "seed": 52,
+   "bingos": 1.62887,
+   "se": 0.006204701864795761,
+   "coins": 98.7828,
+   "blackouts": 0,
+   "uses": 0.29076,
+   "anyBingo": 0.57395
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "bomb": 4
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 4,
+   "seed": 56,
+   "bingos": 0.84088,
+   "se": 0.003260277328081156,
+   "coins": 58.7677,
+   "blackouts": 0.00011,
+   "uses": 0.00148,
+   "anyBingo": 0.52779
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "lightning": 3
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 3,
+   "seed": 60,
+   "bingos": 0.8506,
+   "se": 0.003527434818674896,
+   "coins": 59.9587,
+   "blackouts": 0.00152,
+   "uses": 0.00152,
+   "anyBingo": 0.52712
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "line": 2
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 2,
+   "seed": 64,
+   "bingos": 0.90928,
+   "se": 0.003575429878490138,
+   "coins": 62.2828,
+   "blackouts": 0,
+   "uses": 0.29314,
+   "anyBingo": 0.53726
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "chain": 1
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 1,
+   "seed": 68,
+   "bingos": 0.91704,
+   "se": 0.0038441353233204475,
+   "coins": 62.6137,
+   "blackouts": 0,
+   "uses": 0.29146,
+   "anyBingo": 0.53015
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "chain": 5
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 5,
+   "seed": 72,
+   "bingos": 1.02799,
+   "se": 0.004657731808402025,
+   "coins": 68.4276,
+   "blackouts": 0.00022,
+   "uses": 0.29404,
+   "anyBingo": 0.53148
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "meteor": 4
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 4,
+   "seed": 76,
+   "bingos": 2.1759,
+   "se": 0.009061710208343676,
+   "coins": 136.6189,
+   "blackouts": 0.01796,
+   "uses": 0,
+   "anyBingo": 0.65167
+  },
+  {
+   "mode": "classic",
+   "cards": 1,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "peek",
+    "midas",
+    "magnet",
+    "wild"
+   ],
+   "label": "ALL L5: peek+midas+magnet+wild",
+   "tlevel": 5,
+   "seed": 80,
+   "bingos": 3.3759,
+   "se": 0.010373176557834153,
+   "coins": 438.6521,
+   "blackouts": 0.03013,
+   "uses": 0.88363,
+   "anyBingo": 0.83081
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 1
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 1,
+   "seed": 84,
+   "bingos": 1.68527,
+   "se": 0.004632726008626023,
+   "coins": 121.0171,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77594
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 5
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 5,
+   "seed": 88,
+   "bingos": 1.68,
+   "se": 0.0046137836967070755,
+   "coins": 134.0596,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77497
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "magnet": 4
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 4,
+   "seed": 92,
+   "bingos": 1.68027,
+   "se": 0.004595653084274313,
+   "coins": 167.24278,
+   "blackouts": 0,
+   "uses": 1.17294,
+   "anyBingo": 0.77646
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "golden": 3
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 3,
+   "seed": 96,
+   "bingos": 1.68293,
+   "se": 0.004609768557205449,
+   "coins": 283.9178,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.77691
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "patience": 2
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 2,
+   "seed": 100,
+   "bingos": 1.68455,
+   "se": 0.00463445929694069,
+   "coins": 160.9468,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.7733
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "midas": 1
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 1,
+   "seed": 104,
+   "bingos": 1.677,
+   "se": 0.00460815689837054,
+   "coins": 213.2558,
+   "blackouts": 0,
+   "uses": 2.16337,
+   "anyBingo": 0.77437
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "midas": 5
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 5,
+   "seed": 108,
+   "bingos": 1.68931,
+   "se": 0.004630660561842122,
+   "coins": 271.6865,
+   "blackouts": 0,
+   "uses": 2.16306,
+   "anyBingo": 0.77751
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "extra": 4
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 4,
+   "seed": 112,
+   "bingos": 2.32731,
+   "se": 0.005507847278111476,
+   "coins": 152.1361,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.86984
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "peek": 3
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 3,
+   "seed": 116,
+   "bingos": 1.68478,
+   "se": 0.004627090178070879,
+   "coins": 117.5423,
+   "blackouts": 0,
+   "uses": 2.16369,
+   "anyBingo": 0.776
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "wild": 2
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 2,
+   "seed": 120,
+   "bingos": 3.3325,
+   "se": 0.007170916085131662,
+   "coins": 205.1519,
+   "blackouts": 0.00005,
+   "uses": 2.0153,
+   "anyBingo": 0.94398
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "redraw": 1
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 1,
+   "seed": 124,
+   "bingos": 1.8303,
+   "se": 0.004835950692469889,
+   "coins": 125.4673,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.80241
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "redraw": 5
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 5,
+   "seed": 128,
+   "bingos": 2.15125,
+   "se": 0.005241405763247107,
+   "coins": 142.716,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.85157
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "sleight": 4
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 4,
+   "seed": 132,
+   "bingos": 5.11161,
+   "se": 0.01112482503588259,
+   "coins": 302.197,
+   "blackouts": 0.01921,
+   "uses": 4.17738,
+   "anyBingo": 0.988
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "bomb": 3
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 3,
+   "seed": 136,
+   "bingos": 2.3959,
+   "se": 0.006547353045315335,
+   "coins": 154.5172,
+   "blackouts": 0.00014,
+   "uses": 0.99109,
+   "anyBingo": 0.82837
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "lightning": 2
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 2,
+   "seed": 140,
+   "bingos": 2.76153,
+   "se": 0.00579775996320993,
+   "coins": 175.1585,
+   "blackouts": 0,
+   "uses": 0.99133,
+   "anyBingo": 0.91858
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "line": 1
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 1,
+   "seed": 144,
+   "bingos": 1.91852,
+   "se": 0.005001540772202102,
+   "coins": 130.0565,
+   "blackouts": 0,
+   "uses": 1.14612,
+   "anyBingo": 0.81718
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "line": 5
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 5,
+   "seed": 148,
+   "bingos": 2.50111,
+   "se": 0.005670977665182609,
+   "coins": 160.8453,
+   "blackouts": 0,
+   "uses": 1.09869,
+   "anyBingo": 0.89745
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "chain": 4
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 4,
+   "seed": 152,
+   "bingos": 3.27931,
+   "se": 0.007598062860953441,
+   "coins": 199.7191,
+   "blackouts": 0.00013,
+   "uses": 1.11927,
+   "anyBingo": 0.89585
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "meteor": 3
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 3,
+   "seed": 156,
+   "bingos": 3.81017,
+   "se": 0.011673617507482418,
+   "coins": 241.8738,
+   "blackouts": 0.02923,
+   "uses": 0,
+   "anyBingo": 0.86074
+  },
+  {
+   "mode": "classic",
+   "cards": 2,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "sleight",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: wild+sleight+line+chain",
+   "tlevel": 5,
+   "seed": 160,
+   "bingos": 11.61693,
+   "se": 0.01751580639739432,
+   "coins": 1159.8749,
+   "blackouts": 0.18071,
+   "uses": 1.87,
+   "anyBingo": 0.99965
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {},
+   "label": "none (no corners)",
+   "tlevel": 0,
+   "noCorners": true,
+   "seed": 164,
+   "bingos": 3.00041,
+   "se": 0.005850256260968403,
+   "coins": 216.6626,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94014
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 4
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 4,
+   "seed": 168,
+   "bingos": 3.36509,
+   "se": 0.006608478865745128,
+   "coins": 261.7373,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94763
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "magnet": 3
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 3,
+   "seed": 172,
+   "bingos": 3.37082,
+   "se": 0.006622229630268042,
+   "coins": 324.09754,
+   "blackouts": 0,
+   "uses": 3.05458,
+   "anyBingo": 0.9479
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "golden": 2
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 2,
+   "seed": 176,
+   "bingos": 3.35998,
+   "se": 0.006602207509310804,
+   "coins": 456.8781,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94742
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "patience": 1
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 1,
+   "seed": 180,
+   "bingos": 3.36766,
+   "se": 0.006623598813635984,
+   "coins": 404.3266,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.9483
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "patience": 5
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 5,
+   "seed": 184,
+   "bingos": 3.37793,
+   "se": 0.006647434779747747,
+   "coins": 483.3829,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.94775
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "midas": 4
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 4,
+   "seed": 188,
+   "bingos": 3.37101,
+   "se": 0.006627851522099752,
+   "coins": 586.9079,
+   "blackouts": 0,
+   "uses": 4.89234,
+   "anyBingo": 0.94803
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "extra": 3
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 3,
+   "seed": 192,
+   "bingos": 4.30966,
+   "se": 0.00754784120421197,
+   "coins": 285.8061,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.9757
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "peek": 2
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 2,
+   "seed": 196,
+   "bingos": 3.36818,
+   "se": 0.006637743206542416,
+   "coins": 235.104,
+   "blackouts": 0,
+   "uses": 4.88833,
+   "anyBingo": 0.94716
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "wild": 1
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 1,
+   "seed": 200,
+   "bingos": 5.66812,
+   "se": 0.009167690911892701,
+   "coins": 357.7033,
+   "blackouts": 0.00001,
+   "uses": 4.58992,
+   "anyBingo": 0.99057
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "wild": 5
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 5,
+   "seed": 204,
+   "bingos": 11.50249,
+   "se": 0.01492460847054287,
+   "coins": 662.8587,
+   "blackouts": 0.00268,
+   "uses": 4.03517,
+   "anyBingo": 0.99947
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "redraw": 4
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 4,
+   "seed": 208,
+   "bingos": 4.1299,
+   "se": 0.007422187002494615,
+   "coins": 276.1751,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.97211
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "sleight": 3
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 3,
+   "seed": 212,
+   "bingos": 8.74394,
+   "se": 0.010249064970230206,
+   "coins": 510.7293,
+   "blackouts": 0.00349,
+   "uses": 5.87074,
+   "anyBingo": 1
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "bomb": 2
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 2,
+   "seed": 216,
+   "bingos": 4.77049,
+   "se": 0.008817241722840539,
+   "coins": 307.9112,
+   "blackouts": 0.00056,
+   "uses": 2.03395,
+   "anyBingo": 0.97528
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "lightning": 1
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 1,
+   "seed": 220,
+   "bingos": 4.76594,
+   "se": 0.00801291202772126,
+   "coins": 310.0382,
+   "blackouts": 0,
+   "uses": 2.01264,
+   "anyBingo": 0.98515
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "lightning": 5
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 5,
+   "seed": 224,
+   "bingos": 7.26693,
+   "se": 0.00952241480670738,
+   "coins": 441.8846,
+   "blackouts": 0.00005,
+   "uses": 1.99515,
+   "anyBingo": 0.99763
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "line": 4
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 4,
+   "seed": 228,
+   "bingos": 5.07548,
+   "se": 0.008119743080664562,
+   "coins": 325.2275,
+   "blackouts": 0,
+   "uses": 2.97658,
+   "anyBingo": 0.98744
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "chain": 3
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 3,
+   "seed": 232,
+   "bingos": 6.8176,
+   "se": 0.011145927615052955,
+   "coins": 412.2109,
+   "blackouts": 0.00042,
+   "uses": 3.00585,
+   "anyBingo": 0.98885
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "meteor": 2
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 2,
+   "seed": 236,
+   "bingos": 6.61715,
+   "se": 0.015072330900527628,
+   "coins": 425.0348,
+   "blackouts": 0.04435,
+   "uses": 0,
+   "anyBingo": 0.97383
+  },
+  {
+   "mode": "classic",
+   "cards": 4,
+   "games": 100000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "wild",
+    "lightning",
+    "bomb",
+    "chain"
+   ],
+   "label": "ALL L5: wild+lightning+bomb+chain",
+   "tlevel": 5,
+   "seed": 240,
+   "bingos": 23.66855,
+   "se": 0.02393147527786367,
+   "coins": 2296.6631,
+   "blackouts": 0.25916,
+   "uses": 4.07273,
+   "anyBingo": 1
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {},
+   "label": "none",
+   "tlevel": 0,
+   "seed": 244,
+   "bingos": 0.3487,
+   "se": 0.003961743997282005,
+   "coins": 912.2846,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3085
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 3
+   },
+   "loadout": [],
+   "label": "purse",
+   "tlevel": 3,
+   "seed": 248,
+   "bingos": 0.3523,
+   "se": 0.00401425404029192,
+   "coins": 933.6852,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3081
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "magnet": 2
+   },
+   "loadout": [
+    "magnet"
+   ],
+   "label": "magnet",
+   "tlevel": 2,
+   "seed": 252,
+   "bingos": 0.3521,
+   "se": 0.004010147067128586,
+   "coins": 957.2615,
+   "blackouts": 0,
+   "uses": 7.03425,
+   "anyBingo": 0.30905
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "golden": 1
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 1,
+   "seed": 256,
+   "bingos": 0.353,
+   "se": 0.004030452828157154,
+   "coins": 954.37435,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3085
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "golden": 5
+   },
+   "loadout": [],
+   "label": "golden",
+   "tlevel": 5,
+   "seed": 260,
+   "bingos": 0.3502,
+   "se": 0.003999124654221221,
+   "coins": 1082.9499,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.3073
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "patience": 4
+   },
+   "loadout": [],
+   "label": "patience",
+   "tlevel": 4,
+   "seed": 264,
+   "bingos": 0.3503,
+   "se": 0.004018021341406737,
+   "coins": 3033.03175,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.30585
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "midas": 3
+   },
+   "loadout": [
+    "midas"
+   ],
+   "label": "midas",
+   "tlevel": 3,
+   "seed": 268,
+   "bingos": 0.35515,
+   "se": 0.004061517435023516,
+   "coins": 2749.68215,
+   "blackouts": 0,
+   "uses": 10.83715,
+   "anyBingo": 0.30905
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "extra": 2
+   },
+   "loadout": [],
+   "label": "extra",
+   "tlevel": 2,
+   "seed": 272,
+   "bingos": 0.3757,
+   "se": 0.00414939459439567,
+   "coins": 972.863,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.32475
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "peek": 1
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 1,
+   "seed": 276,
+   "bingos": 0.3583,
+   "se": 0.00408363263528932,
+   "coins": 931.12545,
+   "blackouts": 0,
+   "uses": 10.84105,
+   "anyBingo": 0.3109
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "peek": 5
+   },
+   "loadout": [
+    "peek"
+   ],
+   "label": "peek",
+   "tlevel": 5,
+   "seed": 280,
+   "bingos": 0.3471,
+   "se": 0.0039945061647217416,
+   "coins": 908.80725,
+   "blackouts": 0,
+   "uses": 12.58025,
+   "anyBingo": 0.30415
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "wild": 4
+   },
+   "loadout": [
+    "wild"
+   ],
+   "label": "wild",
+   "tlevel": 4,
+   "seed": 284,
+   "bingos": 2.31075,
+   "se": 0.011216693892364184,
+   "coins": 5102.9372,
+   "blackouts": 0,
+   "uses": 8.8086,
+   "anyBingo": 0.8896
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "redraw": 3
+   },
+   "loadout": [],
+   "label": "redraw",
+   "tlevel": 3,
+   "seed": 288,
+   "bingos": 0.37935,
+   "se": 0.004172790298469359,
+   "coins": 980.7512,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.32745
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "sleight": 2
+   },
+   "loadout": [
+    "sleight"
+   ],
+   "label": "sleight",
+   "tlevel": 2,
+   "seed": 292,
+   "bingos": 2.6085,
+   "se": 0.006993667671544025,
+   "coins": 5490.1261,
+   "blackouts": 0,
+   "uses": 9.1346,
+   "anyBingo": 0.99255
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "bomb": 1
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 1,
+   "seed": 296,
+   "bingos": 0.53855,
+   "se": 0.005107415674781131,
+   "coins": 1345.77285,
+   "blackouts": 0,
+   "uses": 5.007,
+   "anyBingo": 0.42155
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "bomb": 5
+   },
+   "loadout": [
+    "bomb"
+   ],
+   "label": "bomb",
+   "tlevel": 5,
+   "seed": 300,
+   "bingos": 5.9049,
+   "se": 0.04421971053161701,
+   "coins": 12663.39005,
+   "blackouts": 0.0216,
+   "uses": 4.36775,
+   "anyBingo": 0.91225
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "lightning": 4
+   },
+   "loadout": [
+    "lightning"
+   ],
+   "label": "lightning",
+   "tlevel": 4,
+   "seed": 304,
+   "bingos": 1.2417,
+   "se": 0.008179795565905054,
+   "coins": 2854.87995,
+   "blackouts": 0,
+   "uses": 4.6261,
+   "anyBingo": 0.69135
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "line": 3
+   },
+   "loadout": [
+    "line"
+   ],
+   "label": "line",
+   "tlevel": 3,
+   "seed": 308,
+   "bingos": 0.62995,
+   "se": 0.0055277165154338365,
+   "coins": 1549.12185,
+   "blackouts": 0,
+   "uses": 6.60185,
+   "anyBingo": 0.4736
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "chain": 2
+   },
+   "loadout": [
+    "chain"
+   ],
+   "label": "chain",
+   "tlevel": 2,
+   "seed": 312,
+   "bingos": 1.6873,
+   "se": 0.009037197325498654,
+   "coins": 3656.8993,
+   "blackouts": 0,
+   "uses": 6.90055,
+   "anyBingo": 0.82175
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "meteor": 1
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 1,
+   "seed": 316,
+   "bingos": 0.801,
+   "se": 0.007301366310492851,
+   "coins": 1912.1195,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.5085
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "meteor": 5
+   },
+   "loadout": [],
+   "label": "meteor",
+   "tlevel": 5,
+   "seed": 320,
+   "bingos": 2.06595,
+   "se": 0.01388776547451029,
+   "coins": 4594.1366,
+   "blackouts": 0,
+   "uses": 0,
+   "anyBingo": 0.7781
+  },
+  {
+   "mode": "big",
+   "cards": 1,
+   "games": 20000,
+   "talents": {
+    "purse": 5,
+    "magnet": 5,
+    "golden": 5,
+    "patience": 5,
+    "midas": 5,
+    "extra": 5,
+    "peek": 5,
+    "wild": 5,
+    "redraw": 5,
+    "sleight": 5,
+    "bomb": 5,
+    "lightning": 5,
+    "line": 5,
+    "chain": 5,
+    "meteor": 5
+   },
+   "loadout": [
+    "bomb",
+    "lightning",
+    "line",
+    "chain"
+   ],
+   "label": "ALL L5: bomb+lightning+line+chain",
+   "tlevel": 5,
+   "seed": 324,
+   "bingos": 3.6294,
+   "se": 0.01775606324611399,
+   "coins": 8073.8707,
+   "blackouts": 0,
+   "uses": 5.4936,
+   "anyBingo": 0.93195
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
-  "version": "1.0.3",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.3.apk",
-  "sha256": "ab36fc1e990b619ae025df5498b1cd560b4694d5df8156a4d6276df135038bd6",
+  "version": "1.0.4",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.4.apk",
+  "sha256": "021f4e856f0acfaed4d76816c168b9e481bc6bcf8a4e73f14771779843991d5c",
   "size": 2803683,
-  "notes": "Ultimate Bingo now lives on the DragonFireGamesX GitHub account. Check for updates looks there from this version on. No gameplay changes.",
+  "notes": "The four corners now count as a bingo, in Classic and on the Big Board.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

@@ -437,7 +437,7 @@
     dialog(`<h2>How to play</h2><div style="text-align:left;font-size:14px">
       <p><b>Draw</b> by tapping the spinning wheel. There's no timer, so take your time.</p>
       <p><b>Daub</b> a drawn number by tapping it on your cards (or turn on Auto-daub in Settings).</p>
-      <p><b>Every full line is a bingo</b>: rows, columns and both diagonals. A card keeps playing after a bingo, so one card can win many times. Fill a whole card for a <b>Blackout</b> bonus.</p>
+      <p><b>Every full line is a bingo</b>: rows, columns and both diagonals. <b>The four corners</b> count as a bingo too. A card keeps playing after a bingo, so one card can win many times. Fill a whole card for a <b>Blackout</b> bonus.</p>
       <p><b>Classic</b>: numbers 1–99, ${D.ballsFor('classic', P.level)} balls, 1, 2 or 4 cards. <b>Big Board</b>: 13×13, numbers 1–350 placed anywhere, ${D.ballsFor('big', P.level)} balls. Rarer bingos, but each one pays 2,000 coins, and every 5 in a row pays a little too. From level 100 and 200 there are fewer balls.</p>
       <p>🪙 <b>Coin squares</b>: 3 on every card pay coins when daubed.</p>
       <p>⚡ <b>Energy</b>: every number you daub from a real ball adds 5%. 20 hits fills the bar. Light talents cost 50%, strong ones 75%, ultimates 100%. Save it up or spend it whenever you like. Before each game you pick up to 4 active talents to bring; passives are always on.</p>

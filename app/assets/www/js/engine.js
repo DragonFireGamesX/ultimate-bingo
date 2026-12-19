@@ -271,6 +271,8 @@
     for (let c = 0; c < n; c++) L.push({ id: 'c' + c, cells: Array.from({ length: n }, (_, r) => r * n + c) });
     L.push({ id: 'd1', cells: Array.from({ length: n }, (_, k) => k * n + k) });
     L.push({ id: 'd2', cells: Array.from({ length: n }, (_, k) => k * n + (n - 1 - k)) });
+    // Four corners also count as a bingo.
+    L.push({ id: 'x4', cells: [0, n - 1, n * (n - 1), n * n - 1] });
     this._lineCache = L;
     return L;
   };

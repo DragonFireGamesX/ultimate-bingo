@@ -14,6 +14,8 @@ The game itself is an HTML/JS app (`app/assets/www`) inside a small native WebVi
 | `version.properties` | Version name/code and the GitHub repo used for updates |
 | `tools/build.sh` | Builds and signs the APK (no Gradle needed) |
 | `tools/make_config.py` | Writes `js/config.js` from `version.properties` |
+| `tools/sim.js` | Balance simulator that plays the real engine (`--matrix` runs every talent x level x mode) |
+| `docs/BALANCE.md` | Latest talent balance report |
 | `release/` | Latest APK + `update.json` (fallback update source) |
 
 ## Building
@@ -38,7 +40,7 @@ and falls back to `release/update.json` on `main`. The repo must stay **public**
 
 ## Game rules (summary)
 
-- Fully random draws, no tailored odds. Every completed line is a win; cards keep playing.
+- Fully random draws, no tailored odds. Every completed line (rows, columns, diagonals) and the four corners is a win; cards keep playing.
 - 5x5 cards use numbers 1-99; Big Board is 13x13 with 168 numbers from 1-350 placed randomly.
 - Balls per game: 55 (5x5) / 235 (Big Board); after level 100: 50/220; after level 200: 45/202.
 - 3 coin squares per card (6 with Lucky Purse). Level 2 after 3 games, then prime numbers of wins per level.
