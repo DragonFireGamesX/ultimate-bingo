@@ -37,9 +37,12 @@
     this.maxNum = R.maxNum;
     this.cardCount = opts.mode === 'big' ? 1 : (opts.cards || 1);
     this.talents = Object.assign({}, T);
+    // Level reward perks (every 10 levels). opts.perks overrides them (used by the simulator).
+    const PK = this.perks = opts.perks || (D.perksFor ? D.perksFor(opts.level || 1) : {});
+    const big = opts.mode === 'big';
     this.autoDaub = !!opts.autoDaub;
     // Big Board has far more balls, so Extra Balls and Redraw are stronger there (x5 and x3).
-    this.ballsTotal = D.ballsFor(opts.mode, opts.level || 1) + (T.extra || 0) * (opts.mode === 'big' ? 5 : 1);
+    this.ballsTotal = D.ballsFor(opts.mode, opts.level || 1) + ((T.extra || 0) + (PK.second || 0)) * (big ? 5 : 1);
     this.ballsUsed = 0;
     this.pool = shuffle(Array.from({ length: R.maxNum }, (_, i) => i + 1), rnd);
     this.drawn = [];
@@ -58,9 +61,17 @@
     this.buryLeft = 0;        // Peek: balls the player may still send to the bottom
     this.energyPerHit = D.energyPerHitFor(opts.mode, this.cardCount);
     this.sleight = 0;         // swaps waiting for a square tap
+    this.wildBalls = PK.wildball || 0;   // Wild Ball perk: free "daub any number" uses left
+    this.wildArmed = false;
+    this.gildLeft = PK.gilded || 0;      // Gilded Ball perk
+    this.gildAt = PK.gilded ? (big ? 20 + Math.floor(rnd() * 80) : 4 + Math.floor(rnd() * 16)) : 0;
+    this.doubleLeft = PK.double || 0;    // Double Daub perk: first N balls each daub a bonus square
+    this.streakDue = 0;                  // Lucky Streak perk: free abilities waiting to go off
+    this.energy = PK.head || 0;
     this.over = false;
     this.stats = { coinSquares: 0, goldenHits: 0, bombs: 0, strikes: 0, meteors: 0, abilities: 0, purseProcs: 0,
-      jackpots: 0, doubleBingos: 0, goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, fullHouses: 0, blackouts: 0, redraws: 0 };
+      jackpots: 0, doubleBingos: 0, goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, fullHouses: 0, blackouts: 0, redraws: 0,
+      gilded: 0, streaks: 0 };
     // Redraw budget
     const rl = T.redraw || 0;
     this.redraws = [0, 1, 1 + (rnd() < 0.5 ? 1 : 0), 2, 2 + (rnd() < 0.5 ? 1 : 0), 3][rl] * (opts.mode === 'big' ? 3 : 1);
@@ -69,6 +80,11 @@
     this.cards = [];
     for (let k = 0; k < this.cardCount; k++) this.cards.push(this._makeCard(k, rnd, R, T));
     this.rnd = rnd;
+    // Lucky Start: squares already daubed when the game begins (plain squares, so no coins or lines)
+    if (PK.lucky) this.cards.forEach(cd => sample(cd.cells.filter(x => !x.marked && !x.coin && !x.golden), PK.lucky * (big ? 5 : 1), rnd)
+      .forEach(x => { x.marked = true; x.lucky = true; }));
+    // Jackpot Row: one row per card pays double
+    if (PK.jackrow) this.cards.forEach(cd => { cd.jackRow = 'r' + Math.floor(rnd() * this.size); });
   }
 
   Game.prototype._makeCard = function (k, rnd, R, T) {
@@ -173,6 +189,27 @@
         this._checkJackpot(this.cards[x._card], ev);
       } else ev.push({ t: 'magnet', none: true });
     }
+    // Double Daub: each of the first few balls also daubs a random open square
+    if (this.doubleLeft > 0 && !isRedraw) {
+      this.doubleLeft--;
+      const open = this.openCells().filter(x => !(x.n === num));
+      if (open.length) { const x = pick(open, this.rnd); ev.push({ t: 'double', card: x._card, i: x.i }); this.daub(x._card, x.i, 'perk', ev); }
+    }
+    // Gilded Ball: once a game (after a few draws) a ball that hits turns gold and daubs around itself
+    if (this.gildLeft > 0 && hits.length && this.ballsUsed >= this.gildAt) {
+      this.gildLeft--; this.stats.gilded++;
+      this.gildAt = this.ballsUsed + (this.mode === 'big' ? 40 : 12);
+      ev.push({ t: 'gilded', n: num, hits });
+      const before = this.bingos;
+      hits.forEach(h => {
+        const card = this.cards[h.card], x = card.cells[h.i];
+        this.daub(h.card, h.i, 'draw', ev);
+        // the squares either side of it, along a random row or column
+        DIRS[this.rnd() < 0.5 ? 'h' : 'v'].forEach(([dr, dc]) => { const y = this.at(card, x.r + dr, x.c + dc); if (y) this.daub(h.card, y.i, 'perk', ev); });
+      });
+      this._afterBall(before, false, false);
+      return;
+    }
     if (hits.length === 0) {
       if (this.redraws > 0 && this.pool.length) {
         this.redraws--; this.stats.redraws++;
@@ -204,6 +241,12 @@
     const ev = [];
     const x = this.cell(cardId, i);
     if (!x || x.marked) return { ok: false, ev };
+    if (this.wildArmed) {
+      this.wildArmed = false;
+      ev.push({ t: 'wildball', card: cardId, i });
+      this.daub(cardId, i, 'wildball', ev);
+      return { ok: true, ev };
+    }
     if (this.sleight > 0) {
       this.sleight--;
       ev.push({ t: 'sleight', card: cardId, i });
@@ -272,6 +315,34 @@
     }
     // meteor (only from real balls so they don't snowball)
     if (source === 'draw' && this.meteorChance && this.rnd() < this.meteorChance) this._meteor(ev);
+    // Lucky Streak: free abilities earned by bingos go off once this daub has finished
+    if (this.streakDue > 0 && !this._inStreak) {
+      this._inStreak = true;
+      while (this.streakDue > 0) { this.streakDue--; this._freeAbility(ev); }
+      this._inStreak = false;
+    }
+  };
+
+  // A free ability from Lucky Streak: one that needs no aiming, at the player's level (level 1 if not owned)
+  Game.prototype._freeAbility = function (ev) {
+    const id = pick(Game.STREAK_ABILITIES, this.rnd), lvl = 1; // always level 1 so it can't snowball
+    this.stats.streaks++;
+    ev.push({ t: 'streak', id });
+    if (id === 'wild') sample(this.openCells(), lvl + 1, this.rnd).forEach(x => this.daub(x._card, x.i, 'wild', ev));
+    else if (id === 'lightning') {
+      const spots = sample(this.openCells(), 2 + lvl, this.rnd);
+      this.stats.strikes += spots.length;
+      ev.push({ t: 'lightning', hits: spots.map(x => ({ card: x._card, i: x.i })) });
+      spots.forEach(x => this.daub(x._card, x.i, 'lightning', ev));
+    } else if (id === 'midas') this.midas += 4 + lvl;
+    else if (id === 'magnet') { this.magnet = 5; this.magnetMult = Math.max(this.magnetMult || 0, [0, 1, 1.5, 2, 2.5, 3][lvl]); }
+  };
+
+  /** Wild Ball perk: the next square tapped is daubed, whatever its number. */
+  Game.prototype.useWildBall = function () {
+    if (this.over || this.wildBalls <= 0 || this.wildArmed) return false;
+    this.wildBalls--; this.wildArmed = true;
+    return true;
   };
 
   Game.prototype._checkJackpot = function (card, ev) {
@@ -315,11 +386,15 @@
       if (card.lines[l.id] || !touches(l)) return;
       if (l.cells.every(k => card.cells[k].marked)) {
         card.lines[l.id] = true; card.bingos++; this.bingos++;
-        this.coins += R.bingo;
+        const pk = this.perks || {};
+        const jack = pk.jackrow && card.jackRow === l.id;
+        const pay = Math.round(R.bingo * (jack ? 2 : 1) * (1 + (pk.fortune || 0)));
+        this.coins += pay;
+        if (pk.streak && this.bingos % pk.streak === 0 && this.stats.streaks + this.streakDue < Game.STREAK_MAX) this.streakDue++;
         if (this.ballsUsed <= 15 && this.mode === 'classic') this.stats.quick15 = 1;
         if (this.ballsUsed <= 10 && this.mode === 'classic') this.stats.quick10 = 1;
         if (this.ballsLeft() === 0) this.stats.lastBall = 1;
-        ev.push({ t: 'bingo', card: card.id, line: l.id, cells: l.cells, coins: R.bingo });
+        ev.push({ t: 'bingo', card: card.id, line: l.id, cells: l.cells, coins: pay, jack });
       }
     });
     if (this.mode === 'big') this._segments().forEach(s => {
@@ -518,6 +593,8 @@
 
   Game.DIR_KEYS = DIR_KEYS;
   Game.BOMBS_PER_USE = 1;
+  Game.STREAK_ABILITIES = ['wild', 'lightning', 'midas', 'magnet'];
+  Game.STREAK_MAX = 2; // Lucky Streak goes off at most this many times a game
   // Line Blast per level: blasts per use, squares each side, whether the player picks the direction
   Game.LINE_LEVELS = [null,
     { shots: 1, reach: 1, choose: false, self: false }, { shots: 1, reach: 2, choose: false, self: false },

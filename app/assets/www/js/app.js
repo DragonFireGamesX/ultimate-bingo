@@ -57,7 +57,7 @@
         goldTouch: 0, quick15: 0, quick10: 0, lastBall: 0, bullseye: 0, cardsPlayed: 0, gamesWithBingo: 0, redraws: 0, bestGameCoins: 0, classicGames: 0, pusherRounds: 0, pusherWon: 0 },
       lastLogin: '', streak: 0, cardPref: 4,
       settings: { music: true, sound: true, vibrate: true, autoDaub: false, pusher: true },
-      guide: { home: false, game: false }, created: Date.now(), talentReset: TALENT_RESET,
+      guide: { home: false, game: false }, created: Date.now(), talentReset: TALENT_RESET, milestones: [],
     };
   }
   let P;
@@ -101,7 +101,7 @@
     return `--cbg:linear-gradient(160deg,${s.frame[0]},${s.frame[1]});--pat:${pattern(s)};--cell:${s.cell};--ink:${s.ink};--daub:${s.daub === 'rainbow' ? '#ff2d87' : s.daub};` +
       h.map((c, i) => `--h${i + 1}:${c}`).join(';') + ';';
   }
-  function skinClass(s) { return (s.style === 'vintage' ? ' vintage' : '') + (s.checker ? ' checker' : '') + (s.pixel ? ' pixel' : '') + (s.daub === 'rainbow' ? ' rainbowdaub' : ''); }
+  function skinClass(s) { return (s.style === 'vintage' ? ' vintage' : '') + (s.checker ? ' checker' : '') + (s.pixel ? ' pixel' : '') + (s.daub === 'rainbow' ? ' rainbowdaub' : '') + (s.legend ? ' legend' : ''); }
   const cardSkin = k => skinOf(game && game.cardSkins ? game.cardSkins[k] : 'candy');
 
   // ---------- navigation ----------
@@ -261,11 +261,11 @@
     const cats = [];
     D.SKINS.forEach(s => { if (cats.indexOf(s.cat) < 0) cats.push(s.cat); });
     $('#skinList').innerHTML = `<p class="skinnote">Every skin you own goes into your <b>lucky pool</b>. Each card gets a random skin from the pool at the start of every game. Tap <b>In pool</b> to leave one out. (${pool.length} in pool)</p>` +
-      cats.map(cat => `<div class="section" style="grid-column:1/-1">${{ Classic: '🎱', Events: '🎉', Sports: '🏆', Food: '🍩', Nature: '🌿', Cars: '🏎️', Luxury: '💎' }[cat] || ''} ${cat}</div>` +
+      cats.map(cat => `<div class="section" style="grid-column:1/-1">${{ Classic: '🎱', Events: '🎉', Sports: '🏆', Food: '🍩', Nature: '🌿', Cars: '🏎️', Luxury: '💎', 'Level rewards': '🏅' }[cat] || ''} ${cat}</div>` +
         D.SKINS.filter(s => s.cat === cat).map(s => {
           const own = P.skins.includes(s.id), inPool = own && P.skinOff.indexOf(s.id) < 0;
           return `<div class="skin ${inPool ? 'equipped' : ''}"><div class="prev" style="background:linear-gradient(150deg,${s.frame[0]},${s.frame[1]})">${miniCard(s)}</div>
-            <div class="nm">${esc(s.name)}</div>${own ? `<button class="btn ${inPool ? 'gold' : 'ghost'}" data-pool="${s.id}">${inPool ? '✓ In pool' : 'Not in pool'}</button>` : `<button class="btn pink" data-buy="${s.id}">${coin(s.price)}</button>`}</div>`;
+            <div class="nm">${esc(s.name)}</div>${own ? `<button class="btn ${inPool ? 'gold' : 'ghost'}" data-pool="${s.id}">${inPool ? '✓ In pool' : 'Not in pool'}</button>` : s.level ? `<button class="btn ghost" disabled>🔒 Level ${s.level}</button>` : `<button class="btn pink" data-buy="${s.id}">${coin(s.price)}</button>`}</div>`;
         }).join('')).join('');
     $$('[data-pool]').forEach(b => b.onclick = () => {
       A.play('click');
@@ -336,7 +336,7 @@
       const unit = { level: 'Lv', bingos: '🎉', coinsEarned: '🪙' }[lbField];
       L.innerHTML = rows.map((r, i) => `<div class="row lb ${r.uid === me ? 'me' : ''}"><div class="rank">${['🥇', '🥈', '🥉'][i] || i + 1}</div>
         <div class="avatar" style="${r.avatar && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(r.avatar) ? `background-image:url(${r.avatar})` : ''}">${r.avatar ? '' : esc((r.name || '?')[0].toUpperCase())}</div>
-        <div class="grow"><div class="t">${esc(r.name)}${r.uid === me ? ' (you)' : ''}</div><div class="s">Level ${fmt(r.level)} · ${fmt(r.bingos)} bingos · ${fmt(r.games)} games</div></div>
+        <div class="grow"><div class="t">${r.level >= 100 ? '👑 ' : ''}${esc(r.name)}${r.uid === me ? ' (you)' : ''}</div><div class="s">Level ${fmt(r.level)} · ${fmt(r.bingos)} bingos · ${fmt(r.games)} games</div></div>
         <div class="t">${unit === 'Lv' ? 'Lv ' + fmt(r.level) : fmt(lbField === 'bingos' ? r.bingos : r.coinsEarned)}</div></div>`).join('') || '<p style="text-align:center">No players yet. Be the first!</p>';
     } catch (e) {
       L.innerHTML = `<p style="text-align:center">Couldn't reach the leaderboard.<br><small>${esc(e.message)}</small></p>`;
@@ -362,6 +362,35 @@
       ['Talent levels', talentLevels() + '/75'], ['Skins owned', P.skins.length + '/' + D.SKINS.length],
     ];
     $('#statGrid').innerHTML = items.map(([k, v]) => `<div class="stat"><b>${typeof v === 'number' ? fmt(v) : esc(v)}</b><span>${k}</span></div>`).join('');
+    $('#rewardList').innerHTML = rewardsHTML();
+  }
+  // ---------- level rewards (every 10 levels) ----------
+  function rewardsHTML() {
+    return D.MILESTONES.map(m => {
+      const got = P.level >= m.level;
+      return `<div class="lvlbox reward ${got ? 'got' : ''}"><b>${m.icon} Level ${m.level}: ${esc(m.name)}${got ? ' ✓' : ' 🔒'}</b><br>${esc(m.desc)}<br><small>+${fmt(m.coins)} coins · ${esc(D.SKIN[m.skin].name)} skin</small></div>`;
+    }).join('');
+  }
+  /** Gives every level reward the player has reached but not collected yet. Returns them. */
+  function claimMilestones() {
+    P.milestones = P.milestones || [];
+    const out = D.MILESTONES.filter(m => P.level >= m.level && P.milestones.indexOf(m.level) < 0);
+    out.forEach(m => {
+      P.milestones.push(m.level);
+      P.coins += m.coins; P.stats.coinsEarned += m.coins;
+      if (P.skins.indexOf(m.skin) < 0) P.skins.push(m.skin);
+    });
+    if (out.length) save();
+    return out;
+  }
+  async function showMilestones(list) {
+    for (const m of list) {
+      const sk = D.SKIN[m.skin];
+      A.play('level'); vibrate('level'); confetti(true);
+      await dialog(`<div class="big">${m.icon}</div><h2>Level ${m.level} reward!</h2><p><b>${esc(m.name)}</b><br>${esc(m.desc)}. It's on in every game from now on.</p>
+        <div class="prevbig" style="background:linear-gradient(150deg,${sk.frame[0]},${sk.frame[1]})">${miniCard(sk)}</div><p>New skin: <b>${esc(sk.name)}</b></p><p style="font-size:24px">+${coin(m.coins)}</p>`,
+        [{ label: 'Awesome!', cls: 'pink', value: 1 }]);
+    }
   }
   async function askName(first) {
     const v = await dialog(`${first ? '<div class="big">👋</div><h2>Welcome to Ultimate Bingo!</h2><p>What should we call you? It shows on the leaderboard.</p>' : '<h2>Your name</h2>'}
@@ -396,7 +425,7 @@
   };
 
   // ---------- coin pusher bonus ----------
-  const PUSHER_CHANCE = 1 / 8, PUSHER_FREE = 6, PUSHER_COIN = 10, PUSHER_PACK = 5, PUSHER_MAX_BUY = 20;
+  const PUSHER_CHANCE = 1 / 8, PUSHER_CHANCE_FORTUNE = 1 / 6, PUSHER_FREE = 6, PUSHER_COIN = 10, PUSHER_PACK = 5, PUSHER_MAX_BUY = 20;
   async function coinPusher() {
     const go = await dialog(`<div class="big">🎰</div><h2>Bonus: Coin Pusher!</h2><p>You've got <b>${PUSHER_FREE} free coins</b> to drop.
       Every coin pushed off the front is yours: ★ coins pay ${PUSHER_COIN}, golden coins pay ${PUSHER_COIN * 5}, and a coin stack pays for every coin in it.</p>
@@ -526,6 +555,7 @@
       <p>⚡ <b>Energy</b>: every number you daub from a real ball adds energy: 10% with 1 card, 7% with 2 cards, 5% with 4 cards or the Big Board. Light talents cost 50%, strong ones 75%, ultimates 100%. Save it up or spend it whenever you like. Before each game you pick up to 4 active talents to bring; passives are always on.</p>
       <p>🎨 <b>Skins</b>: every skin you own goes into a pool, and each card gets a random one every game.</p>
       <p>⭐ <b>Levels</b>: play 3 games to reach level 2. After that each level needs the next prime number of bingos: 2, 3, 5, 7, 11, 13…</p>
+      <p>🏅 <b>Level rewards</b>: every 10 levels you unlock a perk that's on in every game, plus a coin bundle and a special skin. See them all on your Profile.</p>
       <p>🎁 100 coins every day you play. Coins buy talents and skins. No real money, ever.</p>
       ${tal}</div>`, [{ label: 'Got it', cls: 'pink', value: 1 }]);
   }
@@ -614,7 +644,8 @@
     let wm = '';
     if (x.bomb && !x.marked) wm = '💣'; else if (x.coin && !x.marked) wm = '🪙'; else if (x.golden && !x.marked) wm = '⭐';
     el.className = 'cell' + (x.free ? ' free' : '') + (x.marked ? ' marked' : '') + (quiet ? ' nomark' : '') + (x.coin && !x.marked ? ' coin' : '') +
-      (x.golden && !x.marked ? ' golden' : '') + (x.bomb && !x.marked ? ' bomb' : '') + (x.link >= 0 && !x.marked ? ' linked' : '');
+      (x.golden && !x.marked ? ' golden' : '') + (x.bomb && !x.marked ? ' bomb' : '') + (x.link >= 0 && !x.marked ? ' linked' : '') +
+      (!x.marked && game.cards[k].jackRow === 'r' + x.r ? ' jackrow' : '');
     if (x.link >= 0) el.style.setProperty('--lc', LINKCOL[x.link % LINKCOL.length]);
     el.dataset.mark = skin.icon || '';
     el.innerHTML = (wm ? `<span class="wm">${wm}</span>` : '') + `<span class="num">${x.free ? (skin.free || 'FREE') : x.n}</span>` + (x.link >= 0 && !x.marked ? `<span style="position:absolute;top:0;right:2px;font-size:.5em">🔗</span>` : '');
@@ -640,11 +671,18 @@
     const passives = D.TALENTS.filter(t => !t.tier && game.talents[t.id]);
     $('#abilities').innerHTML = owned.map(t => `<button class="ab ${game.canUse(t.id) ? 'ready' : ''}" data-ab="${t.id}" ${game.canUse(t.id) ? '' : 'disabled'}><b>${t.icon}</b>${t.name.split(' ')[0]}<small>${t.tier}% · L${game.talents[t.id]}</small></button>`).join('') +
       passives.map(t => `<div class="ab passive" title="${t.name}"><b>${t.icon}</b>${t.name.split(' ')[0]}<small>passive</small></div>`).join('') +
-      (owned.length + passives.length ? '' : '<div class="hint" style="flex:1">Unlock talents with coins to use your energy!</div>');
+      (game.wildBalls > 0 || game.wildArmed ? `<button class="ab ready wildball ${game.wildArmed ? 'armed' : ''}" id="wildBallBtn"><b>🔮</b>Wild Ball<small>${game.wildArmed ? 'tap a square' : 'free · ' + game.wildBalls + ' left'}</small></button>` : '') +
+      (owned.length + passives.length || game.wildBalls ? '' : '<div class="hint" style="flex:1">Unlock talents with coins to use your energy!</div>');
     $$('[data-ab]').forEach(b => b.onclick = () => useAbility(b.dataset.ab));
+    { const wb = $('#wildBallBtn'); if (wb) wb.onclick = () => {
+      if (busy || target) return;
+      if (game.wildArmed) { game.wildArmed = false; game.wildBalls++; refresh(); return; } // tap again to cancel
+      if (game.useWildBall()) { A.play('ability'); vibrate('ability'); toast('Wild Ball! Tap any open number to daub it.', '🔮'); saveGame(); refresh(); }
+    }; }
     // hints
     let hint = '';
-    if (game.sleight > 0) hint = '🃏 Tap any open number to swap the ball into it';
+    if (game.wildArmed) hint = '🔮 Wild Ball: tap any open number to daub it';
+    else if (game.sleight > 0) hint = '🃏 Tap any open number to swap the ball into it';
     else if (game.lineBlasts.length) hint = `💥 Line Blast ready on your next ${game.lineBlasts.length > 1 ? game.lineBlasts.length + ' daubs' : 'daub'}`;
     else if (game.magnet > 0) hint = `🧲 Coin Magnet: ${game.magnet} draw${game.magnet > 1 ? 's' : ''} left`;
     else if (game.midas > 0) hint = `👑 Midas Touch: ${game.midas} daub${game.midas > 1 ? 's' : ''} left`;
@@ -739,7 +777,7 @@
           setTimeout(() => e.cells.forEach(i => cellEls[e.card][i] && cellEls[e.card][i].classList.remove('inline')), 1500);
           const c = document.querySelectorAll('.card')[e.card]; c.classList.remove('won'); void c.offsetWidth; c.classList.add('won');
           if (bingoShown === 1) { banner('BINGO!', `+${fmt(e.coins)} coins`); confetti(); A.play('bingo'); vibrate('bingo'); }
-          floater(e.card, e.cells[Math.floor(e.cells.length / 2)], `+${fmt(e.coins)} 🎉`);
+          floater(e.card, e.cells[Math.floor(e.cells.length / 2)], `+${fmt(e.coins)} ${e.jack ? '💰 x2' : '🎉'}`);
         }); t += 250; break;
         case 'segment': break;
         case 'blackout': at(t + 600, () => { banner('BLACKOUT!', `+${fmt(e.coins)} coins`); confetti(true); A.play('level'); vibrate('big'); }); t += 1200; break;
@@ -758,6 +796,10 @@
         case 'ability': at(t, () => { A.play('ability'); vibrate('ability'); }); break;
         case 'refund': at(t + 300, () => toast('Sleight of Hand: your energy came back!', '🃏')); break;
         case 'sleight': break;
+        case 'wildball': at(t, () => { fxAt(e.card, e.i, 'boom', '🔮', 600); A.play('blast'); }); break;
+        case 'gilded': at(t, () => { banner('✨ GILDED BALL ✨', `${e.n} daubs the squares beside it too`); A.play('golden'); vibrate('ability'); e.hits.forEach(h => fxAt(h.card, h.i, 'boom', '✨', 700)); }); t += 500; break;
+        case 'double': at(t, () => fxAt(e.card, e.i, 'boom', '✌️', 500)); t += 120; break;
+        case 'streak': at(t, () => { const tt = D.TALENT[e.id]; toast(`Lucky Streak! Free ${tt.name}`, '🔥'); A.play('ability'); vibrate('ability'); }); t += 400; break;
         case 'lastball': at(t + 300, () => toast('That was the last ball!', '🎱')); break;
       }
     });
@@ -933,7 +975,9 @@
         await dialog(`<div class="big">⭐</div><h2>Level ${P.level}!</h2><p>You levelled up${P.level - before > 1 ? ` ${P.level - before} times` : ''}!</p><p style="font-size:24px">+${coin(lvlCoins)}</p>
           ${P.level === 100 || P.level === 200 ? `<p><b>Heads up:</b> from now on games have fewer balls (${D.ballsFor('classic', P.level)} classic, ${D.ballsFor('big', P.level)} Big Board).</p>` : ''}`, [{ label: 'Awesome!', cls: 'pink', value: 1 }]);
       }
-      if (P.settings.pusher && Math.random() < PUSHER_CHANCE) await coinPusher();
+      const mile = claimMilestones();
+      if (mile.length) await showMilestones(mile);
+      if (P.settings.pusher && Math.random() < (D.perksFor(P.level).fortune ? PUSHER_CHANCE_FORTUNE : PUSHER_CHANCE)) await coinPusher();
       checkAch();
       pushScore();
       game = null;
@@ -1048,6 +1092,7 @@
       delete P.resetNotice; save();
       await dialog(`<div class="big">🔄</div><h2>Talents reset!</h2><p>The talents have been rebalanced, so yours have been reset and every coin you spent on them has come back: <b>${fmt(refund)} coins</b>.</p><p>Open Talents to choose again.</p>`, [{ label: 'Great!', cls: 'pink', value: true }]);
     }
+    { const mile = claimMilestones(); if (mile.length) await showMilestones(mile); }
     await daily();
     checkAch();
     renderHome();

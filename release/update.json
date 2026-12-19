@@ -1,8 +1,8 @@
 {
-  "version": "1.0.8",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.8.apk",
-  "sha256": "522053cf7d59a036b70febf82fb96691b067d5c4426c7979eff622212225f8e6",
-  "size": 2811944,
-  "notes": "Coin stacks on the Coin Pusher! Push a stack off the front and every coin in it is yours.",
+  "version": "1.0.9",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.9.apk",
+  "sha256": "09df146dbcfdd994dde7901f70e125b32bc8125f29a8a91d433a0c49d7c2d296",
+  "size": 2816040,
+  "notes": "Level rewards! Every 10 levels you unlock a perk for every game, a coin bundle and a special skin. Already past level 10? You get your rewards straight away.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

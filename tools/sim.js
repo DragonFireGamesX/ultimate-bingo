@@ -110,6 +110,8 @@ function play(opts, rnd) {
   while (g.canDraw()) {
     g.draw();
     resolveBombs(g);
+    // Wild Ball perk: keep it until the second half, then daub the most useful square
+    if (g.wildBalls > 0 && g.ballsUsed >= g.ballsTotal / 2 && g.useWildBall()) { const b = bestCells(g, 1)[0]; if (b) g.tap(b.card, b.i); else g.wildArmed = false; }
     for (const id of actives) {
       if (g.energy >= D.TALENT[id].tier && g.canUse(id)) {
         if (useAbility(g, id)) uses++;
@@ -127,7 +129,7 @@ function run(cfg) {
   const rnd = rng(cfg.seed || 12345);
   const acc = { bingos: 0, bingos2: 0, coins: 0, blackouts: 0, uses: 0, any: 0 };
   for (let k = 0; k < cfg.games; k++) {
-    const r = play({ mode: cfg.mode, cards: cfg.cards, talents: cfg.talents, loadout: cfg.loadout, level: cfg.level || 1 }, rnd);
+    const r = play({ mode: cfg.mode, cards: cfg.cards, talents: cfg.talents, loadout: cfg.loadout, level: cfg.level || 1, perks: cfg.perks }, rnd);
     acc.bingos += r.bingos; acc.bingos2 += r.bingos * r.bingos; acc.coins += r.coins; acc.blackouts += r.blackouts; acc.uses += r.uses; acc.any += r.any;
   }
   const n = cfg.games, mean = acc.bingos / n;
@@ -182,7 +184,8 @@ if (require.main === module) {
     });
   } else {
     const r = run({ mode: a.mode || 'classic', cards: +(a.cards || 1), games: +(a.games || 10000), talents: parseTalents(a.talents),
-      loadout: a.loadout ? String(a.loadout).split(',') : undefined, noCorners: !!a['no-corners'], seed: +(a.seed || 12345), level: +(a.level || 1) });
+      loadout: a.loadout ? String(a.loadout).split(',') : undefined, noCorners: !!a['no-corners'], seed: +(a.seed || 12345), level: +(a.level || 1),
+      perks: a.perks ? JSON.parse(a.perks) : (a.level ? undefined : {}) });
     console.log(JSON.stringify(r, null, 1));
   }
 }

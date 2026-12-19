@@ -122,7 +122,43 @@
     { id: 'rainbow', name: 'Rainbow Rush', cat: 'Luxury', price: 30000, frame: ['#ff0080', '#7928ca'], deco: ['🌈', '🦄', '✨'], hdr: H.rainbow, cell: '#ffffff', ink: '#5a1a8a', daub: 'rainbow', icon: '🦄', free: '🌈' },
     { id: 'final', name: 'Grand Final', cat: 'Sports', price: 40000, frame: ['#ffd700', '#b8860b'], deco: ['🏆', '🎊', '🥇'], hdr: ['#111', '#ffd700', '#111', '#ffd700', '#111'], cell: '#fffbe6', ink: '#5a4000', daub: '#ffb300', icon: '🏆', free: '🥇' },
   ];
+  // Level reward skins: can't be bought, you get each one when you reach its level (see MILESTONES).
+  SKINS.push(
+    { id: 'm10', name: 'Bronze Star', cat: 'Level rewards', level: 10, frame: ['#e0a46b', '#8c5a2b'], deco: ['🥉', '⭐'], hdr: ['#7a4a1d', '#c98a4b', '#7a4a1d', '#c98a4b', '#7a4a1d'], cell: '#fff6ec', ink: '#6b3d12', daub: '#cd7f32', icon: '⭐', free: '🥉' },
+    { id: 'm20', name: 'Silver Lining', cat: 'Level rewards', level: 20, frame: ['#e9edf3', '#9aa5b5'], deco: ['🥈', '☁️'], hdr: ['#5b6577', '#8f9bb0', '#5b6577', '#8f9bb0', '#5b6577'], cell: '#ffffff', ink: '#3b4455', daub: '#8f9bb0', icon: '✦', free: '🥈' },
+    { id: 'm30', name: 'Golden Hour', cat: 'Level rewards', level: 30, frame: ['#ffd86b', '#ff8a00'], deco: ['🥇', '🌅'], hdr: ['#b35c00', '#ffb300', '#b35c00', '#ffb300', '#b35c00'], cell: '#fffbe9', ink: '#7a3d00', daub: '#ffb300', icon: '🌅', free: '🥇' },
+    { id: 'm40', name: 'Emerald City', cat: 'Level rewards', level: 40, frame: ['#2ecc71', '#0b5d32'], deco: ['💚', '✨'], hdr: ['#0b5d32', '#2ecc71', '#0b5d32', '#2ecc71', '#0b5d32'], cell: '#f0fff6', ink: '#0b5d32', daub: '#16a35a', icon: '💚', free: '🏰' },
+    { id: 'm50', name: 'Ruby Jubilee', cat: 'Level rewards', level: 50, frame: ['#ff4d6d', '#7a0019'], deco: ['❤️', '🎖️'], hdr: ['#7a0019', '#ff4d6d', '#7a0019', '#ff4d6d', '#7a0019'], cell: '#fff1f3', ink: '#7a0019', daub: '#e0103a', icon: '❤️', free: '🎖️' },
+    { id: 'm60', name: 'Sapphire Sky', cat: 'Level rewards', level: 60, frame: ['#4facfe', '#0a2a8a'], deco: ['💙', '🌠'], hdr: ['#0a2a8a', '#4facfe', '#0a2a8a', '#4facfe', '#0a2a8a'], cell: '#eef6ff', ink: '#0a2a8a', daub: '#2f6dff', icon: '💙', free: '🌠' },
+    { id: 'm70', name: 'Lucky Sevens', cat: 'Level rewards', level: 70, frame: ['#d4145a', '#fbb03b'], deco: ['7️⃣', '🎰', '🍀'], hdr: ['#fff', '#ffe066', '#fff', '#ffe066', '#fff'], cell: '#fffaf0', ink: '#8a0b3c', daub: '#d4145a', icon: '7', free: '🎰' },
+    { id: 'm80', name: 'Platinum', cat: 'Level rewards', level: 80, frame: ['#f5f7fa', '#b8c6db'], deco: ['💿', '✨'], hdr: ['#4b5d78', '#9fb3cf', '#4b5d78', '#9fb3cf', '#4b5d78'], cell: '#ffffff', ink: '#2c3a52', daub: '#7d93b5', icon: '◆', free: '💿' },
+    { id: 'm90', name: 'Cosmic Crown', cat: 'Level rewards', level: 90, frame: ['#3a0ca3', '#7209b7'], deco: ['👑', '🌌', '⭐'], hdr: ['#ffd60a', '#f72585', '#ffd60a', '#f72585', '#ffd60a'], cell: '#24104d', ink: '#ffe9a8', daub: '#f72585', icon: '👑', free: '🌌' },
+    { id: 'm100', name: 'Bingo Legend', cat: 'Level rewards', level: 100, legend: true, frame: ['#ffd700', '#ff2d87'], deco: ['👑', '💎', '🏆', '✨'], hdr: H.rainbow, cell: '#fffdf2', ink: '#5a1a8a', daub: 'rainbow', icon: '👑', free: '🏆' },
+  );
   const SKIN = {}; SKINS.forEach(s => SKIN[s.id] = s);
+
+  // ---------- Level rewards: a new perk, a coin bundle and a skin every 10 levels ----------
+  const MILESTONES = [
+    { level: 10, id: 'lucky', name: 'Lucky Start', icon: '🍀', desc: 'Every card starts with 1 random square already daubed (5 on the Big Board)' },
+    { level: 20, id: 'gilded', name: 'Gilded Ball', icon: '✨', desc: 'Once a game a ball turns gold: it daubs its number and the squares either side of it' },
+    { level: 30, id: 'second', name: 'Second Chance', icon: '🎱', desc: '+1 bonus ball every game (+5 on the Big Board)' },
+    { level: 40, id: 'jackrow', name: 'Jackpot Row', icon: '💰', desc: 'One row on every card is a jackpot row: a bingo on it pays double coins' },
+    { level: 50, id: 'head', name: 'Head Start', icon: '🚀', desc: 'Every game starts with your energy meter half full' },
+    { level: 60, id: 'wildball', name: 'Wild Ball', icon: '🔮', desc: 'Once a game, tap Wild Ball and daub any number you like' },
+    { level: 70, id: 'fortune', name: 'Fortune', icon: '🍀', desc: 'Bingos pay 25% more coins, and the Coin Pusher bonus comes up more often' },
+    { level: 80, id: 'double', name: 'Double Daub', icon: '✌️', desc: 'Each of the first 3 balls also daubs a random open square' },
+    { level: 90, id: 'streak', name: 'Lucky Streak', icon: '🔥', desc: 'Your 3rd and 6th bingos in a game each set off a free ability (Wild Daub, Lightning, Midas or Magnet)' },
+    { level: 100, id: 'legend', name: 'Bingo Legend', icon: '👑', desc: 'Lucky Start, Gilded Ball and Second Chance all double, plus a crown on the leaderboard' },
+  ];
+  MILESTONES.forEach(m => { m.coins = m.level * 100; m.skin = 'm' + m.level; });
+  /** The perks a player of this level gets in every game. */
+  function perksFor(level) {
+    const has = l => (level || 0) >= l, L = has(100) ? 2 : 1;
+    return {
+      lucky: has(10) ? L : 0, gilded: has(20) ? L : 0, second: has(30) ? L : 0, jackrow: has(40), head: has(50) ? 50 : 0,
+      wildball: has(60) ? 1 : 0, fortune: has(70) ? 0.25 : 0, double: has(80) ? 3 : 0, streak: has(90) ? 3 : 0,
+    };
+  }
 
   // ---------- Achievements (100) ----------
   // stat: the counter in profile.stats that is compared with `goal`.
@@ -180,7 +216,7 @@
   a('bullseye', 'Bullseye', 'A meteor lands on the centre square of a 5x5 card', 'bullseye', 1, 2500);
   if (ACH.length !== 100) console.warn('Achievements: expected 100, have ' + ACH.length);
 
-  const api = { RULES, energyPerHitFor, ballsFor, PRIMES, winsForLevel, TALENTS, TALENT, ROWS, talentCost, SKINS, SKIN, ACH };
+  const api = { RULES, energyPerHitFor, ballsFor, PRIMES, winsForLevel, TALENTS, TALENT, ROWS, talentCost, SKINS, SKIN, ACH, MILESTONES, perksFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.UBData = api;
 })(typeof window !== 'undefined' ? window : globalThis);

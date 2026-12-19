@@ -327,3 +327,12 @@ input { font-family: inherit; user-select: text; -webkit-user-select: text; }
 .pubar { display: flex; gap: 10px; padding: 8px 14px 4px; }
 .pubar .btn { flex: 1; font-size: 16px; padding: 12px 10px; }
 .pu-hint { text-align: center; font-size: 13px; opacity: .8; padding: 2px 0 12px; }
+
+/* level rewards */
+.cell.jackrow:not(.marked) { box-shadow: inset 0 0 0 2px #ffc531; }
+.ab.wildball { background: linear-gradient(160deg, #a66bff, #5a1a8a); color: #fff; }
+.ab.wildball.armed { animation: pulse 0.8s infinite alternate; box-shadow: 0 0 12px #e0b3ff; }
+.lvlbox.reward { opacity: .75; }
+.lvlbox.reward.got { opacity: 1; border-color: #ffc531; }
+.card.legend { animation: legendGlow 3s linear infinite; }
+@keyframes legendGlow { 0% { box-shadow: 0 0 10px #ffd700; } 33% { box-shadow: 0 0 14px #ff2d87; } 66% { box-shadow: 0 0 14px #31d1ff; } 100% { box-shadow: 0 0 10px #ffd700; } }
