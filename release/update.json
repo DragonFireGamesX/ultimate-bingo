@@ -1,8 +1,8 @@
 {
-  "version": "1.0.10",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.10.apk",
-  "sha256": "7a7ae676f6bee5674b6cf5ce7c79c2a6ad7ecfcbab97cc51a1fa62be4c4095bf",
+  "version": "1.0.11",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.11.apk",
+  "sha256": "e325300be075ba64669c654465f887762fb84c860f8e0c2b4e269c8bb5614261",
   "size": 2816040,
-  "notes": "Big Board numbers are now in order down 13 coloured columns, and each ball matches its column's colour.",
+  "notes": "Fix: Redraw no longer uses up all its free redraws at once on the first draw. You now get at most one free redraw per draw.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

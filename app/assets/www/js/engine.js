@@ -211,7 +211,8 @@
       return;
     }
     if (hits.length === 0) {
-      if (this.redraws > 0 && this.pool.length) {
+      // at most one free redraw per DRAW tap, so redraws don't all go at once on the first draw
+      if (this.redraws > 0 && this.pool.length && !isRedraw) {
         this.redraws--; this.stats.redraws++;
         ev.push({ t: 'redraw', missed: num });
         this._drawOne(ev, true);
