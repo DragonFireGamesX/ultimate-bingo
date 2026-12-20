@@ -336,3 +336,9 @@ input { font-family: inherit; user-select: text; -webkit-user-select: text; }
 .lvlbox.reward.got { opacity: 1; border-color: #ffc531; }
 .card.legend { animation: legendGlow 3s linear infinite; }
 @keyframes legendGlow { 0% { box-shadow: 0 0 10px #ffd700; } 33% { box-shadow: 0 0 14px #ff2d87; } 66% { box-shadow: 0 0 14px #31d1ff; } 100% { box-shadow: 0 0 10px #ffd700; } }
+
+/* Big Board columns: a coloured tab per column and a matching stripe on every square */
+.bigcols { display: grid; gap: 2px; margin-bottom: 2px; }
+.bigcols b { color: #fff; font-size: 8px; text-align: center; border-radius: 3px 3px 0 0; padding: 1px 0; text-shadow: 0 1px 0 #0006; }
+.cards.big .cell { box-shadow: inset 0 -3px 0 var(--colc, transparent); }
+.cards.big .cell.jackrow:not(.marked) { box-shadow: inset 0 -3px 0 var(--colc, transparent), inset 0 0 0 2px #ffc531; }

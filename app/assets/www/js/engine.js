@@ -92,7 +92,7 @@
     const mid = (n - 1) / 2;
     const cols = [];
     let scattered = null;
-    if (R.randomPlace) {
+    if (R.randomPlace) { // (old 1.0.x Big Board: numbers anywhere; every board now uses sorted columns)
       // Big Board: numbers picked from the whole range and scattered anywhere on the card
       scattered = sample(Array.from({ length: R.maxNum }, (_, i) => i + 1), n * n - 1, rnd);
     } else for (let c = 0; c < n; c++) {

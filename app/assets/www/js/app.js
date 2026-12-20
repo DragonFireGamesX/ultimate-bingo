@@ -550,7 +550,7 @@
       <p><b>Draw</b> by tapping the spinning wheel. There's no timer, so take your time.</p>
       <p><b>Daub</b> a drawn number by tapping it on your cards (or turn on Auto-daub in Settings).</p>
       <p><b>Every full line is a bingo</b>: rows, columns and both diagonals. <b>The four corners</b> count as a bingo too. A card keeps playing after a bingo, so one card can win many times. Fill a whole card for a <b>Blackout</b> bonus.</p>
-      <p><b>Classic</b>: numbers 1–99, ${D.ballsFor('classic', P.level)} balls, 1, 2 or 4 cards. <b>Big Board</b>: 13×13, numbers 1–350 placed anywhere, ${D.ballsFor('big', P.level)} balls. Rarer bingos, but each one pays 2,000 coins, and every 5 in a row pays a little too. From level 100 and 200 there are fewer balls.</p>
+      <p><b>Classic</b>: numbers 1–99, ${D.ballsFor('classic', P.level)} balls, 1, 2 or 4 cards. <b>Big Board</b>: 13×13, numbers 1–350 in 13 coloured columns (1–26 in the first, and so on), the balls match their column's colour, ${D.ballsFor('big', P.level)} balls. Rarer bingos, but each one pays 2,000 coins, and every 5 in a row pays a little too. From level 100 and 200 there are fewer balls.</p>
       <p>🪙 <b>Coin squares</b>: 3 on every card pay coins when daubed.</p>
       <p>⚡ <b>Energy</b>: every number you daub from a real ball adds energy: 10% with 1 card, 7% with 2 cards, 5% with 4 cards or the Big Board. Light talents cost 50%, strong ones 75%, ultimates 100%. Save it up or spend it whenever you like. Before each game you pick up to 4 active talents to bring; passives are always on.</p>
       <p>🎨 <b>Skins</b>: every skin you own goes into a pool, and each card gets a random one every game.</p>
@@ -564,7 +564,11 @@
   let game = null, cellEls = [], busy = false, target = null;
   const COLCOL = ['#ff2d87', '#ff8a00', '#1fbf4a', '#13a3ff', '#8a3dff'];
   // same column bands as the engine uses to fill cards (classic: 1-19, 20-39, 40-59, 60-79, 80-99)
+  // Big Board: 13 columns, each its own colour (hues round the colour wheel, alternating light/dark)
+  const BIGCOL = Array.from({ length: 13 }, (_, c) => `hsl(${Math.round(c * 360 / 13)},${c % 2 ? 70 : 85}%,${c % 2 ? 42 : 52}%)`);
+  const bigCol = n => { let c = 0; while (c < 12 && n > Math.floor((c + 1) * 350 / 13)) c++; return c; };
   function ballColor(n) {
+    if (game && game.mode === 'big') return BIGCOL[bigCol(n)];
     const max = game ? D.RULES[game.mode].maxNum : 99;
     let c = 0; while (c < 4 && n > Math.floor((c + 1) * max / 5)) c++;
     return COLCOL[c];
@@ -620,9 +624,10 @@
       else if (game.cardCount === 2) { c.style.maxWidth = Math.min(innerWidth - 16, (availH - 8) / 2 - 38) + 'px'; c.style.margin = '0 auto'; c.style.width = '100%'; }
       else c.style.maxWidth = Math.min((innerWidth - 24) / 2, (availH - 8) / 2 - 38) + 'px';
       if (game.cardCount === 1 && game.mode !== 'big') { c.style.margin = '0 auto'; c.style.width = '100%'; }
-      let html = game.mode === 'classic' ? '<div class="hdr"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div>' : `<div class="bighdr">${sk.deco && sk.deco[0] || '★'} BIG BOARD · ${esc(sk.name)} ${sk.deco && sk.deco[0] || '★'}</div>`;
+      let html = game.mode === 'classic' ? '<div class="hdr"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div>' : `<div class="bighdr">${sk.deco && sk.deco[0] || '★'} BIG BOARD · ${esc(sk.name)} ${sk.deco && sk.deco[0] || '★'}</div>` +
+        `<div class="bigcols" style="grid-template-columns:repeat(${n},1fr)">${BIGCOL.map((col, c) => `<b style="background:${col}">${Math.floor(c * 350 / 13) + 1}</b>`).join('')}</div>`;
       html += `<div class="grid" style="grid-template-columns:repeat(${n},1fr)">`;
-      card.cells.forEach(x => { html += `<div class="cell" data-i="${x.i}"></div>`; });
+      card.cells.forEach(x => { html += `<div class="cell" data-i="${x.i}"${game.mode === 'big' ? ` style="--colc:${BIGCOL[x.c]}"` : ''}></div>`; });
       html += '</div>';
       if (card.purse) html += '<div class="pursebadge">👛</div>';
       html += '<div class="cardbadge" style="display:none"></div>';

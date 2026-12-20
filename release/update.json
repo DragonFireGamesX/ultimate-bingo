@@ -1,8 +1,8 @@
 {
-  "version": "1.0.9",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.9.apk",
-  "sha256": "09df146dbcfdd994dde7901f70e125b32bc8125f29a8a91d433a0c49d7c2d296",
+  "version": "1.0.10",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.10.apk",
+  "sha256": "7a7ae676f6bee5674b6cf5ce7c79c2a6ad7ecfcbab97cc51a1fa62be4c4095bf",
   "size": 2816040,
-  "notes": "Level rewards! Every 10 levels you unlock a perk for every game, a coin bundle and a special skin. Already past level 10? You get your rewards straight away.",
+  "notes": "Big Board numbers are now in order down 13 coloured columns, and each ball matches its column's colour.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

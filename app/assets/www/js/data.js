@@ -4,7 +4,7 @@
 
   const RULES = {
     classic: { size: 5, maxNum: 99, balls: 55, coinSquare: 10, bingo: 50, blackout: 500 },
-    big:     { size: 13, maxNum: 350, balls: 235, randomPlace: true, coinSquare: 25, bingo: 2000, blackout: 10000, segment: 3 },
+    big:     { size: 13, maxNum: 350, balls: 235, coinSquare: 25, bingo: 2000, blackout: 10000, segment: 3 },
     coinSquaresPerCard: 3,        // doubled to 6 when Lucky Purse triggers on a card
     energyPerHit: 5,              // Big Board and 4 cards; fewer cards charge faster (energyPerHitFor)
     maxActive: 4,                 // active talents you can take into one game              // 20 natural hits = full bar
