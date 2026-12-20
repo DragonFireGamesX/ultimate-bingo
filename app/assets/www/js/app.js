@@ -425,22 +425,27 @@
   };
 
   // ---------- coin pusher bonus ----------
-  const PUSHER_CHANCE = 1 / 8, PUSHER_CHANCE_FORTUNE = 1 / 6, PUSHER_FREE = 6, PUSHER_COIN = 10, PUSHER_PACK = 5, PUSHER_MAX_BUY = 20;
+  // PUSHER_COIN: game coins per point of value on the table (gold 1, silver 2, chip 3, ruby 5, gift 10).
+  // A bought coin costs PUSHER_BUY. Sims (tools/pusher-sim.js): a bought coin returns about 77%, a free round about 125 coins.
+  const PUSHER_CHANCE = 1 / 8, PUSHER_CHANCE_FORTUNE = 1 / 6, PUSHER_FREE = 6, PUSHER_COIN = 5, PUSHER_BUY = 20, PUSHER_PACK = 5, PUSHER_MAX_BUY = 20;
   async function coinPusher() {
     const go = await dialog(`<div class="big">🎰</div><h2>Bonus: Coin Pusher!</h2><p>You've got <b>${PUSHER_FREE} free coins</b> to drop.
-      Every coin pushed off the front is yours: ★ coins pay ${PUSHER_COIN}, golden coins pay ${PUSHER_COIN * 5}, and a coin stack pays for every coin in it.</p>
+      Everything pushed off the front is yours: gold ★ coins pay ${PUSHER_COIN}, silver coins ${PUSHER_COIN * 2}, chips ${PUSHER_COIN * 3}, rubies ${PUSHER_COIN * 5} and gift boxes ${PUSHER_COIN * 10}.</p>
       <p style="font-size:13px;opacity:.8">You can add more of your own coins once you're out. Turn this bonus off any time in Settings.</p>`,
       [{ label: 'Skip', cls: 'ghost', value: false }, { label: 'Play!', cls: 'pink', value: true }]);
     if (!go) return;
     const U = window.UBPusher;
-    const model = new U.PusherModel();
     show('pusher');
+    $('#puHint').textContent = 'Filling the machine…';
+    await new Promise(r => setTimeout(r, 60)); // let the screen paint before the pile is built
+    const model = new U.PusherModel({ cfg: { unit: PUSHER_COIN } });
+    $('#puHint').textContent = 'Tap the machine to drop a coin where you tap';
     const cv = $('#puCanvas'), view = new U.PusherView(cv, model);
     let left = PUSHER_FREE, bought = 0, spent = 0, aim = 50, lastDrop = -10, running = true, lastT = performance.now(), ending = false;
     const ui = () => {
       $('#puWon span:last-child').textContent = fmt(model.won * PUSHER_COIN);
       $('#puLeft').textContent = left ? `${left} coin${left > 1 ? 's' : ''} to drop` : 'Out of coins';
-      const canBuy = !left && bought < PUSHER_MAX_BUY && P.coins >= PUSHER_PACK * PUSHER_COIN;
+      const canBuy = !left && bought < PUSHER_MAX_BUY && P.coins >= PUSHER_PACK * PUSHER_BUY;
       $('#puBuy').style.display = left || bought >= PUSHER_MAX_BUY ? 'none' : '';
       $('#puBuy').disabled = !canBuy;
       $('#puDone').textContent = left ? 'Leave' : 'Collect';
@@ -449,12 +454,12 @@
     cv.onpointermove = e => { aim = tableX(e); };
     cv.onpointerdown = e => {
       aim = tableX(e);
-      if (!left || ending || model.t - lastDrop < 0.25) return;
+      if (!left || ending || model.t - lastDrop < 0.3) return;
       model.drop(aim); left--; lastDrop = model.t; A.play('click'); ui();
     };
     $('#puBuy').onclick = async () => {
       if (left || bought >= PUSHER_MAX_BUY) return;
-      const cost = PUSHER_PACK * PUSHER_COIN;
+      const cost = PUSHER_PACK * PUSHER_BUY;
       if (P.coins < cost) { toast('Not enough coins', '🪙'); return; }
       P.coins -= cost; spent += cost; bought += PUSHER_PACK; left += PUSHER_PACK; save(); A.play('buy'); ui();
     };
@@ -490,7 +495,7 @@
     save();
     A.play(won ? 'bingo' : 'coin');
     await dialog(`<div class="big">${won ? '💰' : '🪙'}</div><h2>${won ? 'You won ' + fmt(won) + ' coins!' : 'No luck this time'}</h2>
-      <p>${model.wonCount} coin${model.wonCount === 1 ? '' : 's'} fell off the front${spent ? `, and you put in ${fmt(spent)} of your own` : ''}.</p>`, [{ label: 'Nice!', cls: 'pink', value: 1 }]);
+      <p>${model.wonCount} prize${model.wonCount === 1 ? '' : 's'} fell off the front${spent ? `, and you put in ${fmt(spent)} of your own` : ''}.</p>`, [{ label: 'Nice!', cls: 'pink', value: 1 }]);
     $('#puHint').textContent = 'Tap the machine to drop a coin where you tap';
   }
 

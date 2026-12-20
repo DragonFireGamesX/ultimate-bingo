@@ -1,8 +1,8 @@
 {
-  "version": "1.0.11",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.11.apk",
-  "sha256": "e325300be075ba64669c654465f887762fb84c860f8e0c2b4e269c8bb5614261",
-  "size": 2816040,
-  "notes": "Fix: Redraw no longer uses up all its free redraws at once on the first draw. You now get at most one free redraw per draw.",
+  "version": "1.0.12",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.12.apk",
+  "sha256": "0dd4e76673a5fd99ccbffd3bc23039c6f189e9e915d86c5c4f266993bcc4e72e",
+  "size": 2820136,
+  "notes": "A brand new Coin Pusher: a real pile of gold and silver coins, casino chips, rubies and gift boxes that stack, slide and topple.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }

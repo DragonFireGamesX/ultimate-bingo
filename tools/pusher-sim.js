@@ -6,7 +6,7 @@ const path = require('path');
 const { PusherModel, rng } = require(path.join(__dirname, '..', 'app', 'assets', 'www', 'js', 'pusher.js'));
 const a = {}; process.argv.slice(2).forEach((v, i, arr) => { if (v.startsWith('--')) a[v.slice(2)] = arr[i + 1]; });
 const rounds = +(a.rounds || 2000), drops = (a.drops || '5,10,20').split(',').map(Number), cfg = a.cfg ? JSON.parse(a.cfg) : {};
-const AIM = !!a.center, DT = 1 / 30, GAP = +(a.gap || 0.9), SETTLE = +(a.settle || 6);
+const AIM = !!a.center, DT = 1 / 60, GAP = +(a.gap || 0.9), SETTLE = +(a.settle || 6);
 for (const n of drops) {
   const R = rng(1234 + n); let won = 0, won2 = 0, wonCoins = 0, lost = 0, zero = 0;
   for (let k = 0; k < rounds; k++) {
