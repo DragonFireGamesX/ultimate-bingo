@@ -320,7 +320,7 @@
   // ---------- leaderboard ----------
   let lbField = 'level', pushTimer = null;
   function pushScore() {
-    if (!O.ready()) return;
+    if (!O.ready() || !P.stats.games) return; // nothing to show until the first game is finished
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => O.submit(P).catch(e => console.warn('leaderboard', e.message)), 800);
   }
@@ -330,8 +330,8 @@
     if (!O.ready()) { L.innerHTML = '<p style="text-align:center">The online leaderboard isn\'t set up in this version.</p>'; return; }
     L.innerHTML = '<p style="text-align:center;opacity:.8">Loading…</p>';
     try {
-      await O.submit(P).catch(() => {});
-      const rows = await O.top(lbField, 50);
+      if (P.stats.games) await O.submit(P).catch(() => {});
+      const rows = (await O.top(lbField, 100)).filter(r => (r.games || 0) > 0).slice(0, 50); // hide profiles that never finished a game (tests, fresh installs)
       const me = O.uid();
       const unit = { level: 'Lv', bingos: '🎉', coinsEarned: '🪙' }[lbField];
       L.innerHTML = rows.map((r, i) => `<div class="row lb ${r.uid === me ? 'me' : ''}"><div class="rank">${['🥇', '🥈', '🥉'][i] || i + 1}</div>

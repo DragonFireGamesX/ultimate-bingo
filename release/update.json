@@ -1,8 +1,8 @@
 {
-  "version": "1.0.12",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.12.apk",
-  "sha256": "0dd4e76673a5fd99ccbffd3bc23039c6f189e9e915d86c5c4f266993bcc4e72e",
+  "version": "1.0.13",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.13.apk",
+  "sha256": "c53ce00e4c0141a601dd00932809829197b57aefc315cb1bce6ff6fef77cacb9",
   "size": 2820136,
-  "notes": "A brand new Coin Pusher: a real pile of gold and silver coins, casino chips, rubies and gift boxes that stack, slide and topple.",
+  "notes": "Leaderboard tidy-up: players who haven't finished a game yet no longer show up.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }
