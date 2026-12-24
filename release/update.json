@@ -1,8 +1,8 @@
 {
-  "version": "1.0.13",
-  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.13.apk",
-  "sha256": "c53ce00e4c0141a601dd00932809829197b57aefc315cb1bce6ff6fef77cacb9",
-  "size": 2820136,
-  "notes": "Leaderboard tidy-up: players who haven't finished a game yet no longer show up.",
+  "version": "1.0.14",
+  "apk": "https://raw.githubusercontent.com/DragonFireGamesX/ultimate-bingo/main/release/UltimateBingo-1.0.14.apk",
+  "sha256": "231f0f154ba5623e6b6b88c17ab19fdc029ecc4ee5cd8a00bf7a394661e030a9",
+  "size": 2824232,
+  "notes": "Fewer abilities charge your energy faster. Redraw now brings out an unused ball, and Sleight of Hand is a passive that lets you pick the redraw number yourself.",
   "page": "https://github.com/DragonFireGamesX/ultimate-bingo/releases"
 }
