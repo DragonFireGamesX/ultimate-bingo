@@ -54,9 +54,9 @@
     { row: 'manip', id: 'wild', name: 'Wild Daub', icon: '🎯', tier: 50,
       levels: ['Daubs 2 random open squares across your cards', 'Daubs 3 squares', 'Daubs 4 squares', 'Daubs 5 squares', 'Daubs 6 squares'] },
     { row: 'manip', id: 'redraw', name: 'Redraw', icon: '🔁', tier: 0,
-      levels: ['If a ball hits nothing, draw again for free (once a game, 3 times on the Big Board)', 'Once, plus a 50% chance of a second redraw (all x3 on the Big Board)', '2 redraws a game (6 on the Big Board)', '2 redraws, plus a 50% chance of a third (all x3 on the Big Board)', '3 redraws a game (9 on the Big Board)'] },
-    { row: 'manip', id: 'sleight', name: 'Sleight of Hand', icon: '🃏', tier: 75,
-      levels: ['Swap the last ball for any number on your cards', '20% chance your energy comes back', '35% chance your energy comes back', '50% chance your energy comes back', 'Two swaps for one use, and a 20% chance your energy comes back'] },
+      levels: ['If a ball hits nothing, a free ball comes out from the unused ones (once a game, 3 times on the Big Board)', 'Once, plus a 50% chance of a second redraw (all x3 on the Big Board)', '2 redraws a game (6 on the Big Board)', '2 redraws, plus a 50% chance of a third (all x3 on the Big Board)', '3 redraws a game (9 on the Big Board)'] },
+    { row: 'manip', id: 'sleight', name: 'Sleight of Hand', icon: '🃏', tier: 0, needs: 'redraw',
+      levels: ['When Redraw goes off, 40% of the time you choose: tap any open number on your cards, or take a random ball. A number you pick may still be waiting in the stack, and then that ball is wasted', 'You choose on 55% of Redraws', 'You choose on 70% of Redraws', 'You choose on 85% of Redraws', 'You choose on every Redraw'] },
 
     { row: 'destroy', id: 'bomb', name: 'Bomb', icon: '💣', tier: 100,
       levels: ['Plants a bomb on a card you pick. When it is daubed, or after 6 draws, it blasts 4 random squares around it', 'When a bomb goes off, you pick the blast: + shape or X shape', 'Blasts all 8 squares around it, plus shrapnel hits 1 random square', 'All 8, plus shrapnel hits 2 random squares', 'All 8, plus shrapnel hits 4 random squares'] },

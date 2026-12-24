@@ -237,7 +237,7 @@
     if (lvl >= 5) note = '<p><b>Maxed out!</b></p>';
     else if (locked) note = `<p>🔒 Unlock <b>${ts[k - 1].name}</b> first.</p>`;
     else btns.push({ label: `${lvl ? 'Upgrade' : 'Unlock'} · ${fmt(cost)}`, cls: 'pink', value: 1 });
-    const v = await dialog(`<div class="big">${t.icon}</div><h2>${t.name}</h2><p>${t.tier ? `Active · uses <b>${t.tier}%</b> energy` : 'Passive · always on'}</p>${rows}${note}`, btns);
+    const v = await dialog(`<div class="big">${t.icon}</div><h2>${t.name}</h2><p>${t.tier ? `Active · uses <b>${t.tier}%</b> energy` : t.needs ? `Passive · works with <b>${D.TALENT[t.needs].name}</b>` : 'Passive · always on'}</p>${rows}${note}`, btns);
     if (v === 1) {
       if (P.coins < cost) { toast(`You need ${fmt(cost - P.coins)} more coins.`, '🪙'); A.play('miss'); return; }
       P.coins -= cost; P.purchases++; P.talents[id] = lvl + 1; save(); A.play('buy'); vibrate('ability');
@@ -290,13 +290,15 @@
     const owned = D.TALENTS.filter(t => t.tier && P.talents[t.id]).map(t => t.id);
     const max = D.RULES.maxActive;
     let pick = (P.loadout || []).filter(id => owned.indexOf(id) >= 0).slice(0, max);
-    if (owned.length <= max) pick = owned.slice();
-    else {
-      if (!pick.length) pick = owned.slice(0, max);
+    // abilities bought since the last pick join in if there's room
+    const known = P.loadoutKnown || [];
+    owned.forEach(id => { if (known.indexOf(id) < 0 && pick.indexOf(id) < 0 && pick.length < max) pick.push(id); });
+    if (owned.length) {
       const passives = D.TALENTS.filter(t => !t.tier && P.talents[t.id]);
-      const html = () => `<h2>Pick your abilities</h2><p>Take up to <b>${max}</b> active talents into this game. Passives are always on.</p>
+      const boostTxt = () => { const b = Game.ENERGY_BOOST[pick.length] || 0; return pick.length && b ? `⚡ Energy charges <b>${Math.round(b * 100)}% faster</b> with ${pick.length}` : pick.length ? '⚡ Normal energy speed with 4' : 'No abilities: energy still fills for Patience Pays'; };
+      const html = () => `<h2>Pick your abilities</h2><p>Take up to <b>${max}</b> active talents into this game. Take fewer and your energy charges faster: 3 = +15%, 2 = +30%, 1 = +45%. Passives are always on.</p>
         <div class="choicegrid abpick">${owned.map(id => { const t = D.TALENT[id]; return `<button class="${pick.indexOf(id) >= 0 ? 'on' : ''}" data-pk="${id}"><b>${t.icon}</b> ${t.name}<small>${t.tier}% · L${P.talents[id]}</small></button>`; }).join('')}</div>
-        ${passives.length ? `<p style="font-size:13px;margin-top:10px">Always on: ${passives.map(t => t.icon + ' ' + t.name).join(' · ')}</p>` : ''}<p class="pkcount" style="font-weight:700">${pick.length}/${max} chosen</p>`;
+        ${passives.length ? `<p style="font-size:13px;margin-top:10px">Always on: ${passives.map(t => t.icon + ' ' + t.name).join(' · ')}</p>` : ''}<p class="pkcount" style="font-weight:700">${pick.length}/${max} chosen</p><p class="pkboost" style="font-size:13px">${boostTxt()}</p>`;
       const v = await dialog(html(), [{ label: 'Back', cls: 'ghost', value: 0 }, { label: 'Start game', cls: 'pink', value: 1 }], {
         onOpen: d => {
           const wire = () => d.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => {
@@ -307,12 +309,13 @@
             A.play('click');
             d.querySelectorAll('[data-pk]').forEach(x => x.classList.toggle('on', pick.indexOf(x.dataset.pk) >= 0));
             d.querySelector('.pkcount').textContent = `${pick.length}/${max} chosen`;
+            d.querySelector('.pkboost').innerHTML = boostTxt();
           });
           wire();
         },
       });
       if (!v) return;
-      P.loadout = pick.slice(); save();
+      P.loadout = pick.slice(); P.loadoutKnown = owned.slice(); save();
     }
     startGame(mode, cards, pick);
   }
@@ -681,9 +684,15 @@
     const passives = D.TALENTS.filter(t => !t.tier && game.talents[t.id]);
     $('#abilities').innerHTML = owned.map(t => `<button class="ab ${game.canUse(t.id) ? 'ready' : ''}" data-ab="${t.id}" ${game.canUse(t.id) ? '' : 'disabled'}><b>${t.icon}</b>${t.name.split(' ')[0]}<small>${t.tier}% · L${game.talents[t.id]}</small></button>`).join('') +
       passives.map(t => `<div class="ab passive" title="${t.name}"><b>${t.icon}</b>${t.name.split(' ')[0]}<small>passive</small></div>`).join('') +
+      (game.redrawChoice ? `<button class="ab ready sleightbtn" id="sleightRandom"><b>🎲</b>Random<small>unused ball</small></button>` : '') +
       (game.wildBalls > 0 || game.wildArmed ? `<button class="ab ready wildball ${game.wildArmed ? 'armed' : ''}" id="wildBallBtn"><b>🔮</b>Wild Ball<small>${game.wildArmed ? 'tap a square' : 'free · ' + game.wildBalls + ' left'}</small></button>` : '') +
       (owned.length + passives.length || game.wildBalls ? '' : '<div class="hint" style="flex:1">Unlock talents with coins to use your energy!</div>');
     $$('[data-ab]').forEach(b => b.onclick = () => useAbility(b.dataset.ab));
+    { const sb = $('#sleightRandom'); if (sb) sb.onclick = () => {
+      if (busy || !game.redrawChoice) return;
+      A.play('click'); const ev = game.randomRedraw(); saveGame(); play(ev);
+    }; }
+    $$('.card').forEach(c => c.classList.toggle('choosing', !!game.redrawChoice));
     { const wb = $('#wildBallBtn'); if (wb) wb.onclick = () => {
       if (busy || target) return;
       if (game.wildArmed) { game.wildArmed = false; game.wildBalls++; refresh(); return; } // tap again to cancel
@@ -691,7 +700,8 @@
     }; }
     // hints
     let hint = '';
-    if (game.wildArmed) hint = '🔮 Wild Ball: tap any open number to daub it';
+    if (game.redrawChoice) hint = '🃏 Tap an open number for your redraw, or 🎲 Random';
+    else if (game.wildArmed) hint = '🔮 Wild Ball: tap any open number to daub it';
     else if (game.sleight > 0) hint = '🃏 Tap any open number to swap the ball into it';
     else if (game.lineBlasts.length) hint = `💥 Line Blast ready on your next ${game.lineBlasts.length > 1 ? game.lineBlasts.length + ' daubs' : 'daub'}`;
     else if (game.magnet > 0) hint = `🧲 Coin Magnet: ${game.magnet} draw${game.magnet > 1 ? 's' : ''} left`;
@@ -710,6 +720,7 @@
     if (!game || busy) return;
     A.unlock();
     if (target) { toast('Finish choosing first (or Cancel).', '👆'); return; }
+    if (game.redrawChoice) { toast('Sleight of Hand: tap an open number, or Random ball.', '🃏'); A.play('miss'); return; }
     if (game.pendingBombs && game.pendingBombs.length) { askBombs(); return; }
     if (!game.canDraw()) { askFinish(); return; }
     busy = true;
@@ -806,6 +817,9 @@
         case 'ability': at(t, () => { A.play('ability'); vibrate('ability'); }); break;
         case 'refund': at(t + 300, () => toast('Sleight of Hand: your energy came back!', '🃏')); break;
         case 'sleight': break;
+        case 'redrawchoice': at(t, () => { $('#ballNote').textContent = '🃏 Your pick!'; banner('🃏 SLEIGHT OF HAND', 'Tap an open number or take a random ball'); A.play('ability'); vibrate('ability'); }); t += 300; break;
+        case 'sleightpick': at(t + 140, () => { $('#ballNote').textContent = `🃏 You picked ${e.n}`; }); at(t, () => { if (e.stacked) toast(`${e.n} was still in the stack, so that ball will be wasted.`, '🃏'); }); break;
+        case 'dud': at(t, () => { $('#ballNote').textContent = `${e.n} was already picked: wasted ball`; A.play('miss'); }); t += 300; break;
         case 'wildball': at(t, () => { fxAt(e.card, e.i, 'boom', '🔮', 600); A.play('blast'); }); break;
         case 'gilded': at(t, () => { banner('✨ GILDED BALL ✨', `${e.n} daubs the squares beside it too`); A.play('golden'); vibrate('ability'); e.hits.forEach(h => fxAt(h.card, h.i, 'boom', '✨', 700)); }); t += 500; break;
         case 'double': at(t, () => fxAt(e.card, e.i, 'boom', '✌️', 500)); t += 120; break;

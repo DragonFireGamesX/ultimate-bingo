@@ -107,8 +107,16 @@ function play(opts, rnd) {
   // spend on the most expensive affordable ability first, so 100-tier ones get used
   actives.sort((a, b) => D.TALENT[b].tier - D.TALENT[a].tier);
   let uses = 0;
-  while (g.canDraw()) {
-    g.draw();
+  const SLEIGHT = process.env.SLEIGHT || 'pick'; // pick | random | smart
+  while (g.canDraw() || g.redrawChoice) {
+    if (!g.redrawChoice) g.draw();
+    if (g.redrawChoice) {
+      // Sleight of Hand: pick the most useful open number, or take a random unused ball
+      const b = bestCells(g, 1)[0];
+      let pickIt = SLEIGHT !== 'random' && b;
+      if (pickIt && SLEIGHT === 'smart' && b.v < 1000 && g.inStack(g.cards[b.card].cells[b.i].n)) pickIt = false;
+      if (pickIt) g.pickRedraw(g.cards[b.card].cells[b.i].n); else g.randomRedraw();
+    }
     resolveBombs(g);
     // Wild Ball perk: keep it until the second half, then daub the most useful square
     if (g.wildBalls > 0 && g.ballsUsed >= g.ballsTotal / 2 && g.useWildBall()) { const b = bestCells(g, 1)[0]; if (b) g.tap(b.card, b.i); else g.wildArmed = false; }

@@ -59,8 +59,13 @@
     this.peeked = {};         // number -> energy multiplier (old saves)
     this.peekShown = [];      // numbers Peek is showing
     this.buryLeft = 0;        // Peek: balls the player may still send to the bottom
-    this.energyPerHit = D.energyPerHitFor(opts.mode, this.cardCount);
-    this.sleight = 0;         // swaps waiting for a square tap
+    // Fewer active abilities in the game = the meter charges faster (4: normal, 3: +15%, 2: +30%, 1: +45%)
+    this.activeCount = Object.keys(T).filter(id => D.TALENT[id].tier).length;
+    this.energyBoost = Game.ENERGY_BOOST[this.activeCount] || 0;
+    this.energyPerHit = D.energyPerHitFor(opts.mode, this.cardCount) * (1 + this.energyBoost);
+    this.sleight = 0;         // (old saves) swaps waiting for a square tap
+    this.redrawChoice = null; // Sleight of Hand: a Redraw waiting for the player to pick a number or a random ball
+    this.sleightChance = Game.SLEIGHT_CHANCE[T.sleight || 0] || 0;
     this.wildBalls = PK.wildball || 0;   // Wild Ball perk: free "daub any number" uses left
     this.wildArmed = false;
     this.gildLeft = PK.gilded || 0;      // Gilded Ball perk
@@ -130,6 +135,13 @@
     return out;
   };
   Game.prototype.ballsLeft = function () { return Math.max(0, this.ballsTotal - this.ballsUsed); };
+  // The pool is drawn from the end. The top ballsLeft() balls are this game's stack; the rest were never
+  // going to come out, and Redraw takes its ball from those unused ones.
+  Game.prototype.unusedCount = function () { return Math.max(0, this.pool.length - this.ballsLeft()); };
+  Game.prototype.inStack = function (num) {
+    const k = this.pool.indexOf(num);
+    return k >= 0 && k >= this.unusedCount();
+  };
   Game.prototype.canDraw = function () { return !this.over && this.ballsLeft() > 0 && this.pool.length > 0; };
   Game.prototype.hitsFor = function (num) {
     const out = [];
@@ -144,7 +156,7 @@
   /** Draws the next ball. Returns a list of events for the screen to animate. */
   Game.prototype.draw = function () {
     const ev = [];
-    if (!this.canDraw()) return ev;
+    if (!this.canDraw() || this.redrawChoice) return ev;
     // Patience Pays: drawing while the meter is full sprinkles coin squares
     if (this.talents.patience && this.energy >= 100) {
       const k = this.talents.patience + 1;
@@ -165,8 +177,18 @@
     return ev;
   };
 
-  Game.prototype._drawOne = function (ev, isRedraw) {
-    const num = this.pool.pop();
+  Game.prototype._drawOne = function (ev, isRedraw, chosen) {
+    let num;
+    if (chosen) num = chosen;
+    else if (isRedraw) num = this.pool.splice(Math.floor(this.rnd() * this.unusedCount()), 1)[0]; // a random unused ball
+    else num = this.pool.pop();
+    // a ball already called by a Sleight of Hand pick: wasted, and it doesn't trigger a Redraw
+    if (!isRedraw && this.called[num]) {
+      this.drawn.push(num); this.lastBall = num;
+      ev.push({ t: 'ball', n: num, dud: true });
+      ev.push({ t: 'dud', n: num });
+      return;
+    }
     this.drawn.push(num);
     this.called[num] = true;
     this.lastBall = num;
@@ -212,10 +234,15 @@
     }
     if (hits.length === 0) {
       // at most one free redraw per DRAW tap, so redraws don't all go at once on the first draw
-      if (this.redraws > 0 && this.pool.length && !isRedraw) {
+      if (this.redraws > 0 && this.unusedCount() > 0 && !isRedraw) {
         this.redraws--; this.stats.redraws++;
         ev.push({ t: 'redraw', missed: num });
-        this._drawOne(ev, true);
+        if (this.sleightChance && this.rnd() < this.sleightChance) {
+          // Sleight of Hand: the game waits for the player to pick a number on their cards or a random ball
+          this.redrawChoice = { missed: num };
+          this.stats.sleights = (this.stats.sleights || 0) + 1;
+          ev.push({ t: 'redrawchoice', missed: num });
+        } else this._drawOne(ev, true);
       }
       return;
     }
@@ -248,6 +275,7 @@
       this.daub(cardId, i, 'wildball', ev);
       return { ok: true, ev };
     }
+    if (this.redrawChoice && !this.called[x.n] && !x.free) return { ok: true, ev: this.pickRedraw(x.n) };
     if (this.sleight > 0) {
       this.sleight--;
       ev.push({ t: 'sleight', card: cardId, i });
@@ -260,6 +288,30 @@
     this.daub(cardId, i, 'draw', ev);
     this._afterBall(before, golden, coin);
     return { ok: true, ev };
+  };
+
+  /** Sleight of Hand: the Redraw ball becomes this number (an open, uncalled number on the cards).
+   *  If it was still to come in the stack, that ball will be wasted when it comes out. */
+  Game.prototype.pickRedraw = function (num) {
+    const ev = [];
+    if (!this.redrawChoice || this.called[num] || !this.onField(num)) return ev;
+    this.redrawChoice = null;
+    const k = this.pool.indexOf(num), stacked = k >= this.unusedCount();
+    if (k >= 0 && !stacked) this.pool.splice(k, 1); // it came from the unused balls
+    if (stacked) this.stats.sleightStacked = (this.stats.sleightStacked || 0) + 1;
+    ev.push({ t: 'sleightpick', n: num, stacked });
+    const auto = this.autoDaub; this.autoDaub = true; // the picked number is daubed straight away
+    this._drawOne(ev, true, num);
+    this.autoDaub = auto;
+    return ev;
+  };
+  /** Sleight of Hand: take a random unused ball instead of picking. */
+  Game.prototype.randomRedraw = function () {
+    const ev = [];
+    if (!this.redrawChoice) return ev;
+    this.redrawChoice = null;
+    if (this.unusedCount() > 0) this._drawOne(ev, true);
+    return ev;
   };
 
   /** Called numbers that are still open on the cards (only happens with auto-daub off). */
@@ -569,6 +621,7 @@
 
   /** Ends the game and returns a summary. */
   Game.prototype.finish = function () {
+    if (this.redrawChoice) this.randomRedraw();
     while (this.pendingBombs && this.pendingBombs.length) this.detonate('plus');
     this.over = true;
     if (this.cardCount === 4 && this.cards.every(c => c.bingos > 0)) this.stats.fullHouses = 1;
@@ -595,7 +648,9 @@
   Game.DIR_KEYS = DIR_KEYS;
   Game.BOMBS_PER_USE = 1;
   Game.STREAK_ABILITIES = ['wild', 'lightning', 'midas', 'magnet'];
-  Game.STREAK_MAX = 2; // Lucky Streak goes off at most this many times a game
+  Game.STREAK_MAX = 2;
+  Game.ENERGY_BOOST = [0, 0.45, 0.30, 0.15, 0]; // by number of active abilities taken into the game
+  Game.SLEIGHT_CHANCE = [0, 0.40, 0.55, 0.70, 0.85, 1]; // Sleight of Hand: chance a Redraw lets you choose // Lucky Streak goes off at most this many times a game
   // Line Blast per level: blasts per use, squares each side, whether the player picks the direction
   Game.LINE_LEVELS = [null,
     { shots: 1, reach: 1, choose: false, self: false }, { shots: 1, reach: 2, choose: false, self: false },
